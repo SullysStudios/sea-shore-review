@@ -72,12 +72,12 @@ nav ul, .steps, .steps-grid, .prop-index, .link-index, .prop-spec-list { list-st
 
 /* Interior titles and breadcrumb */
 .page-head, .hero, .lost {
-  padding-block: clamp(2.6rem, 4.4vw, 4.6rem);
+  padding-block: clamp(2.25rem, 3.3vw, 3.5rem);
   background: var(--mist);
 }
 .page-head h1, .hero h1, .lost h1 { max-width: 23ch; line-height: 1.08; }
 .page-head .lede, .hero .lede { max-width: 52ch; font-size: clamp(1.12rem,1.55vw,1.4rem); }
-.crumbs { margin-bottom: 1.6rem; font-size: .95rem; }
+.crumbs { margin-bottom: 1.15rem; font-size: .95rem; }
 .crumbs span[aria-hidden] { margin: 0 .5rem; }
 .sec, .band { padding-block: var(--section); }
 .sec--sand { background: var(--honey); }
@@ -286,8 +286,8 @@ input:not([type=radio]), select, details:not(.menu) summary { border-radius: .55
 .edition article a { font-weight: 550; }
 @media (max-width: 46rem) {
   .page-head .lede { max-width: 100%; }
-  .page-head { padding-block: 1.85rem; }
-  .crumbs { margin-bottom: 1.25rem; }
+  .page-head { padding-block: 1.6rem; }
+  .crumbs { margin-bottom: .9rem; }
 }
 .page-head .skyline { width: min(35vw, 32rem); flex: none; }
 .page-head__inner > div { min-width: 0; }

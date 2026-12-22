@@ -14,7 +14,7 @@ const groups = (Object.keys(policyGroups) as (keyof typeof policyGroups)[]).map(
 }));
 ---
 <Base
-  title="Policies and procedures"
+  title="Housing policies and customer handbook"
   description="Read or download Sea Shore Housing's policies and procedures, including the customer handbook, complaints, safeguarding and referrals."
 >
   <PageHead
@@ -22,7 +22,7 @@ const groups = (Object.keys(policyGroups) as (keyof typeof policyGroups)[]).map(
     lede="Open a summary or download the full policy as a PDF. Ask us if you need one in large print, another language or another format."
   />
 
-  <p class="wrap">The PDFs list old contact details. Use our <a href="/contact/">current numbers</a> and check <a href="/find-housing/">who can apply and what you pay</a> before applying.</p>
+  <p class="wrap">Some documents list older office contacts. Use our <a href="/contact/">current phone numbers</a> for enquiries and repairs.</p>
   <nav class="wrap topic-links" aria-label="Policy categories">
     {groups.map(group => <a href={`#docs-${group.key}`}>{group.label}</a>)}
   </nav>

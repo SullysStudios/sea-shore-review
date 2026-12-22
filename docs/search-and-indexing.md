@@ -4,28 +4,30 @@ Status: drafted 8 December 2026 (Stage 1). Covers backlog items B-19, B-20 and B
 
 ## 1. Titles and canonical settings (B-19, built with the public pages)
 
-### Page titles
+### Search and sharing previews
 
-Pattern: `<Page task> | <Public name>`. The home page is `<Public name>: <one-line service description>`.
-Page titles are public copy, so the named editor (D-03) approves every final title. The public name waits on D-01. The working titles below come from the task labels in the plans. They are **proposals only**.
+Each indexable page supplies a task-specific title and description. The shared layout adds the public name to the title, outputs the canonical URL and uses a photo of a shared lounge from the site for link previews. This is an example room. Do not substitute an identifiable property, resident photo or availability claim.
 
-| Path | Proposed working title | Status |
-|------|------------------------|--------|
-| `/` | `<Public name>: supported housing in <area>` | Needs D-01 and approved areas (D-04) |
-| `/find-housing/` | Find housing | Proposal |
-| `/refer-someone/` | Refer someone | Proposal |
-| `/residents/` | I live here: repairs, help and complaints | Proposal |
-| `/accommodation/` | Accommodation | Proposal |
-| `/support/` | Support | Proposal |
-| `/about/` | About us | Proposal |
-| `/faqs/` | Questions and answers | Proposal |
-| `/contact/` | Contact us | Proposal (keeps old-site path) |
-| `/request-a-callback/` | Request a callback | Proposal |
-| `/privacy/` | Privacy notice | Needs D-05, D-06 |
-| `/accessibility/` | Accessibility statement | Needs tested status |
-| `/cookies/` | Cookies | Proposal |
+The [Google SEO starter guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide) and [snippet guidance](https://developers.google.com/search/docs/appearance/snippet) recommend clear titles, useful page text and distinct descriptions. Google may choose its own wording. The home page describes supported housing for adults in Birmingham. The application and referral routes explain different processes. The area index lets people compare travel and services. Individual guides draw on the sources in [area-data.md](area-data.md).
 
-Each page also gets a unique meta description, written by the editor and kept to about 150 characters. A page that is missing approved copy is withheld from both the build and the sitemap.
+The home page identifies the [website](https://developers.google.com/search/docs/appearance/site-names) and [organisation](https://developers.google.com/search/docs/appearance/structured-data/organization) in JSON-LD. Other indexable pages use [breadcrumbs](https://developers.google.com/search/docs/appearance/structured-data/breadcrumb) that match the visible path. Keep the public office line and legal name in `src/data/site.ts`. Leave addresses, ratings and prices out of the metadata.
+
+Some policy documents have older office contacts. Keep the current contact route on the policy index. The [Cloudflare static asset header](https://developers.cloudflare.com/workers/static-assets/headers/) in `public/_headers` requests [noindex for documents](https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag) so visitors can reach the policy summaries and current contacts first. This does not secure a document or prevent downloads. Verify the response header on the actual host after release.
+
+### Local checks before release
+
+Run the site tests and then the following commands with Chromium installed. Set `CHROMIUM_PATH` for a system browser. These checks inspect local files and make no submissions to Google.
+
+```sh
+pnpm build
+node scripts/check-search.mjs preview
+PUBLIC_SHOW_DRAFTS=true pnpm build
+node scripts/check-search.mjs preview
+PUBLIC_PREVIEW=0 pnpm build
+node scripts/check-search.mjs release
+```
+
+Keep the draft flag unset for a public build. A draft flag forces preview indexing rules even when the release flag is set. The release-mode check verifies titles, descriptions, canonical and social URLs, structured data, robots instructions and sitemap membership. It cannot establish Google indexing, ranking or real-user performance. After launch, check [Core Web Vitals](https://developers.google.com/search/docs/appearance/core-web-vitals) for both mobile and desktop and compare search clicks by landing page in Search Console. Keep questionnaire responses, postcodes and personal information out of analytics.
 
 ### Making sure search engines find the right version
 

@@ -15,7 +15,9 @@ const first = locations[0];
         </li>
       ))}
     </ul>
-    <a class="text-link" href="/areas/">See what is near each area <Icon name="arrow" size={18} /></a>
+    {Astro.url.pathname === '/areas/'
+      ? <a class="text-link" href="#finder-h">Back to area guides <Icon name="up" size={18} /></a>
+      : <a class="text-link" href="/areas/">See what is near each area <Icon name="arrow" size={18} /></a>}
   </div>
   <figure>
     <div class="plot">

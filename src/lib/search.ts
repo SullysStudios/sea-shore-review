@@ -1,0 +1,45 @@
+import { company, site } from '../data/site';
+
+export function homeSchema(origin: URL) {
+  const home = new URL('/', origin).href;
+  const name = site.name.value;
+  const id = new URL('#organisation', home).href;
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': id,
+        name,
+        legalName: company.name,
+        identifier: company.number,
+        url: home,
+        sameAs: [company.register],
+        logo: new URL('/brand/sea-shore-supported-living.png', home).href,
+        telephone: site.phone.href.replace('tel:0', '+44'),
+        areaServed: { '@type': 'City', name: 'Birmingham, England' },
+      },
+      { '@type': 'WebSite', name, url: home, publisher: { '@id': id } },
+    ],
+  };
+}
+
+// Use the same labels and hierarchy as the links displayed above the heading.
+export function breadcrumbs(origin: URL, title: string, parent?: { href: string; label: string }) {
+  const trail = [{ href: '/', label: 'Home' }, ...(parent ? [parent] : []), { href: '', label: title }];
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: trail.map(({ href, label }, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: label,
+      ...(href && { item: new URL(href, origin).href }),
+    })),
+  };
+}
+
+// Inline JSON must not allow a content field to close its script element.
+export function jsonLd(value: unknown) {
+  return JSON.stringify(value).replaceAll('<', '\\u003c');
+}

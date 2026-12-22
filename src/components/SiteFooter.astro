@@ -68,8 +68,8 @@ const year = new Date().getUTCFullYear();
     font-size: 1rem;
   }
 
-  .site-footer a { color: inherit; }
-  .site-footer a:is(:hover, [aria-current]) { color: var(--foam); }
+  .site-footer :global(a) { color: inherit; }
+  .site-footer :global(a:is(:hover, [aria-current])) { color: var(--foam); }
 
   .footer-grid {
     display: grid;

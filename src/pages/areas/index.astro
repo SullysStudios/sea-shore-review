@@ -14,28 +14,19 @@ import '../../styles/areas.css';
 const rows = locations.map((l) => ({ miles: l.miles, ...areaGuides.find((g) => g.slug === areaSlug(l.name))! }));
 const near = (place: { name: string; miles: number }) => `${place.name}, ${place.miles.toFixed(1)} mi`;
 ---
-<Base title="Find your area" description="Compare the eight Birmingham areas where Sea Shore Housing has homes: trains, buses, Jobcentre Plus, doctors, libraries and parks nearby.">
-  <PageHead title="Find your area" lede="We have homes in eight parts of Birmingham. See what is close to each one before you call." />
+<Base title="Birmingham area guides for supported housing" description="Compare eight areas of Birmingham by distance to the city centre, trains, buses, libraries and parks. Find the areas closest to a postcode district.">
+  <PageHead title="Find your area" lede="Compare eight Birmingham neighbourhoods by transport, local services and distance from the city centre." />
 
-  <Section labelledby="finder-h" tone="sand">
-    <div class="index-split index-split--tight">
-      <div>
-        <h2 id="finder-h">Close to the places you need</h2>
-        <p>Put in a postcode you need to get to, and we will order the areas from nearest to furthest.</p>
-      </div>
-      <div>
-        <AreaFinder />
-        <noscript><p>Sorting needs JavaScript. The comparison below works without it.</p></noscript>
-      </div>
-    </div>
+  <Section labelledby="finder-h">
+    <AreaFinder />
   </Section>
 
-  <Section labelledby="compare-h">
+  <Section labelledby="compare-h" tone="sand">
     <div class="sec__head">
       <h2 id="compare-h">Compare the areas</h2>
-      <p>Straight-line distances in miles from the middle of each area. They are not walking distances, and not from any home.</p>
+      <p>Distances are straight lines from the middle of each area. Walking routes will differ. <a href="#areas-h">See the map</a>.</p>
     </div>
-    <table class="compare">
+    <table class="compare" aria-labelledby="compare-h">
       <thead>
         <tr>
           <th scope="col">Area</th>
@@ -64,11 +55,11 @@ const near = (place: { name: string; miles: number }) => `${place.name}, ${place
     <p class="source">Checked <time datetime={checkedOn.iso}>{checkedOn.label}</time>. Stations and bus stops: Department for Transport (NaPTAN). Jobcentres: DWP. Libraries: Birmingham City Council. Parks: OS Open Greenspace. Contains public sector information licensed under the Open Government Licence v3.0. Contains OS data © Crown copyright and database right 2026.</p>
   </Section>
 
-  <Section labelledby="areas-h" tone="sand">
+  <Section labelledby="areas-h">
     <AreaMap />
   </Section>
 
-  <Section labelledby="cta-h">
+  <Section labelledby="cta-h" tone="sand">
     <div class="prop-cta">
       <div>
         <h2 id="cta-h">Not sure which area suits you?</h2>

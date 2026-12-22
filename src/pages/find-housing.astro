@@ -21,14 +21,14 @@ const homes = await getProperties();
 const steps = [
   { title: 'Call the housing team', text: 'Ask questions, request room photos or talk through the paperwork.' },
   { title: 'Discuss your needs', text: 'We assess your housing and support needs and explain our decision. You can appeal if your referral is unsuccessful.' },
-  { title: 'Ask for a viewing', text: 'If a suitable room is available, you can view it and move in quickly. If there is no room, we will refer you to another housing provider.' },
+  { title: 'Ask for a viewing', text: 'Ask about seeing a suitable room and what you would need to move in. If there is no match, ask about other housing options.' },
   { title: 'Get help moving', text: 'We can help you understand the paperwork, including ending an old tenancy and sorting out Universal Credit and Housing Benefit.' },
 ];
 ---
-<Base title="Find housing" description="Looking for supported housing in Birmingham? See who Sea Shore Housing can help, where our homes are, and what happens after you get in touch.">
-  <PageHead title="Find housing" lede="See who can apply, what it costs and how to get in touch." />
+<Base title="How to apply for supported housing in Birmingham" description="Check who we can help, what to ask about housing costs and how to arrange an assessment. Find emergency housing contacts if you need help tonight.">
+  <PageHead title="Find housing" lede="Find out who can apply for supported housing in Birmingham and how to get started." />
 
-  <HomelessTonight />
+  <aside class="wrap tonight" aria-label="Nowhere to stay tonight"><HomelessTonight /></aside>
   <BeforeApplying />
   <nav class="wrap topic-links" aria-label="On this page">
     <a href="#who-h">Who we help</a>
@@ -45,24 +45,25 @@ const steps = [
         <p>We assess adults aged 18 and over in Birmingham who need support with housing. This can include people facing homelessness or finding it difficult to live independently.</p>
         <h3 style="margin-top:2rem">Where we have homes</h3>
         <p>Our homes are in <Fact fact={site.area} />. We do not publish property addresses.</p>
-        <p><a href="/areas/">See what is near each area</a></p>
+        <p><a href="/areas/">Compare all eight Birmingham areas</a> or <a href="/accommodation/">see photos of our rooms</a>.</p>
       </div>
       <figure class="split-photo__fig">
         <div class="frame frame--deep">
-          <Picture src={bedroom2} alt="An example bedroom, with a double bed and vertical blinds." formats={['avif', 'webp']} widths={[500, 800, 1100]} sizes="(min-width: 64rem) 34vw, 100vw" loading="lazy" decoding="async" />
+          <Picture src={bedroom2} alt="An example bedroom, with a double bed and vertical blinds." formats={['avif', 'webp']} widths={[500, 800, 1100]} sizes="(min-width: 92rem) 600px, (min-width: 48rem) 42vw, 92vw" loading="lazy" decoding="async" />
         </div>
         <figcaption class="fig">An example bedroom</figcaption>
       </figure>
     </div>
   </Section>
 
-  <Section labelledby="check-h" tone="sand">
+  <Section labelledby="check-h" tone="sand" class="journey check-band">
     <div class="sec__head">
       <h2 id="check-h">Check before you call</h2>
-      <p>Five quick questions about you, or the person you are helping. It takes about a minute.</p>
+      <p>Answer five questions to see what to discuss with us. You can also call directly. This check does not decide whether you can apply.</p>
+      <a class="text-link" href={site.phone.href}><Icon name="phone" size={18} />Call {site.phone.value}</a>
     </div>
     <ApplyCheck />
-    <noscript><p>The questions need JavaScript. Call <a href={site.phone.href}>{site.phone.value}</a> and we can go through them with you.</p></noscript>
+    <noscript><p>The questions need JavaScript. We can go through them with you by phone. You can also read <a href="#costs-h">what to ask about costs</a> and <a href="#next-h">how to apply</a>.</p></noscript>
   </Section>
 
   {homes.length > 0 && (
@@ -77,8 +78,8 @@ const steps = [
 
   <Section labelledby="costs-h">
     <div class="sec__head">
-      <h2 id="costs-h">What you pay</h2>
-      <p>The service charge is £25 a week. There is no rent or deposit to pay. For questions about costs, call <Fact fact={site.phone} />.</p>
+      <h2 id="costs-h">What to ask about costs</h2>
+      <p>Before you agree to move in, ask for a breakdown of any rent or licence fee, deposit and weekly service charge. Ask what Housing Benefit may cover and what you would pay yourself. Call <Fact fact={site.phone} />.</p>
     </div>
   </Section>
 
@@ -103,10 +104,17 @@ const steps = [
         </div>
       </div>
       <div>
-        <Faq items={[{ q: 'Who can apply?', a: 'Our referral policy covers adults aged 18 and over in Birmingham. You must already be claiming Universal Credit.' }, { q: 'Can I see a room first?', a: 'Ask the Housing Team about arranging a visit. You can also browse example rooms on Our homes.' }, { q: 'How long can I stay?', a: 'Your agreement sets out the conditions of your stay.' }, { q: 'Can I bring my belongings?', a: 'Check with the Housing Team before you move so you know what is provided and what will fit.' }, { q: 'Are there house rules?', a: 'Yes. Weapons, violence and threats are not allowed. Illicit substances, alcohol and smoking are not allowed in our homes. Pets and visitors need our written permission.' }, { q: 'What will I need to move in?', a: 'Identification, and details of your benefits or income for your accommodation or Housing Benefit claim. We will tell you if we need anything else.' }]} />
+        <Faq items={[
+          { q: 'Who can apply?', a: 'Adults aged 18 or over in Birmingham who need support with housing. Ask us how your benefits affect your application.' },
+          { q: 'Can I see a room first?', a: 'Ask the Housing Team about arranging a visit. You can also browse example rooms on Our homes.' },
+          { q: 'How long can I stay?', a: 'Your agreement sets out the conditions of your stay.' },
+          { q: 'Can I bring my belongings?', a: 'Check with the Housing Team before you move so you know what is provided and what will fit.' },
+          { q: 'Are there house rules?', a: 'Yes. Weapons, violence and threats are not allowed. Illicit substances, alcohol and smoking are not allowed in our homes. Pets and visitors need our written permission unless your agreement says otherwise.' },
+          { q: 'What will I need to move in?', a: 'Identification, and details of your benefits or income for your accommodation or Housing Benefit claim. We will tell you if we need anything else.' },
+        ]} />
       </div>
     </div>
   </Section>
 
-  <QuickExit />
+  <QuickExit slot="safety" />
 </Base>

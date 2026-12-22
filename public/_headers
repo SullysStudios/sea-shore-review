@@ -1,0 +1,3 @@
+# Direct search visitors to the policy summaries with current contact details.
+/documents/*
+  X-Robots-Tag: noindex

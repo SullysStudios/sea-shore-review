@@ -8,54 +8,64 @@ import { areaNames } from '../data/areas';
 type Item = { q: string; a: string; href: string; link: string };
 const groups: { title: string; items: Item[] }[] = [
   { title: 'Applying', items: [
-    { q: 'Who can apply?', a: 'Adults aged 18 and over in Birmingham who need support with housing. You must already be claiming Universal Credit.', href: '/find-housing/#check-h', link: 'Check before you call' },
-    { q: 'What does it cost?', a: 'The service charge is £25 a week. There is no rent or deposit to pay.', href: '/find-housing/#costs-h', link: 'Costs and benefits' },
+    { q: 'Who can apply?', a: 'Adults aged 18 and over in Birmingham who need support with housing. Ask us how your benefits affect your application.', href: '/find-housing/#check-h', link: 'Check before you call' },
+    { q: 'What does it cost?', a: 'Ask for a breakdown of any rent or licence fee, deposit and weekly service charge before you decide. Check what you would pay after benefits.', href: '/find-housing/#costs-h', link: 'Costs and benefits' },
     { q: 'Where are the homes?', a: `In ${areaNames}. We never publish addresses.`, href: '/areas/', link: 'Compare the areas' },
     { q: 'Can I see a room first?', a: 'Ask the Housing Team about arranging a viewing.', href: '/accommodation/', link: 'See photos' },
     { q: 'Can I refer someone?', a: 'Yes. Referrals ideally come through Birmingham City Council, and we also take direct referrals.', href: '/refer-someone/', link: 'How to refer' },
-    { q: 'What if my referral is turned down?', a: 'You can appeal in writing to the Head of Service within 14 days of the decision. We reply within 10 working days.', href: '/refer-someone/#how-h', link: 'The referral steps' },
-    { q: 'I have nowhere to stay tonight. Can you help?', a: 'Call Birmingham City Council first. We talk with each person before offering a room, so we cannot promise somewhere for tonight.', href: '/help/#homeless', link: 'Numbers to call tonight' },
+    { q: 'What if my referral is turned down?', a: 'You can appeal in writing to the Head of Service within 14 days of receiving the decision. The policy sets a response time of 10 working days.', href: '/refer-someone/#how-h', link: 'The referral steps' },
+    { q: 'I have nowhere to stay tonight. Can you help?', a: 'If you are 24 or under and have no children, contact St Basils. Otherwise, contact Birmingham City Council. Use the link below for daytime and out-of-hours numbers. We cannot guarantee a room tonight.', href: '/help/#homeless', link: 'Numbers to call tonight' },
   ] },
   { title: 'Living here', items: [
     { q: 'What support will I get?', a: 'A support worker, who agrees goals and a support plan with you. Support can cover budgeting, benefits, health appointments, training, work and moving on.', href: '/support/', link: 'About support' },
     { q: 'What do I need when I move in?', a: 'Identification, and benefit or income details for your accommodation or Housing Benefit claim.', href: '/support/#moving-in', link: 'Moving in checklist' },
     { q: 'Can I have visitors or a pet?', a: 'Only with our written permission, unless your agreement says otherwise.', href: '/residents/#rules', link: 'House rules' },
     { q: 'Can I smoke or drink?', a: 'Alcohol, smoking and illicit substances are not allowed in our properties.', href: '/residents/#rules', link: 'House rules' },
-    { q: 'How do I report a repair?', a: 'Call the Housing Team. Report emergencies immediately.', href: '/residents/#repairs', link: 'Repairs and response targets' },
+    { q: 'How do I report a repair?', a: 'Call the Housing Team for routine work. Use the emergency repairs number for urgent help outside office hours or an emergency at any time.', href: '/residents/#repairs', link: 'Repairs and response targets' },
     { q: 'How do I make a complaint?', a: 'By phone, email, in writing or in person. You can also contact the council’s Supported Exempt Accommodation team.', href: '/residents/#complaints', link: 'Make a complaint' },
     { q: 'How long can I stay?', a: 'Your agreement sets out the conditions of your stay. Support is there to help you move on when you are ready.', href: '/support/#moving-on', link: 'Moving on' },
   ] },
 ];
 ---
-<Base title="Questions and answers" description="Answers to common questions about Sea Shore Housing: who can apply, costs, viewing a room, house rules, support, repairs and complaints.">
-  <PageHead title="Questions and answers" />
+<Base title="Supported housing questions and answers" description="Find answers about applying for supported housing, costs, benefits, viewings, visitors, house rules, repairs and appeals.">
+  <PageHead title="Housing questions" lede="Find answers about applying, moving in and living with us." />
   <section class="band">
-    <div class="wrap">
-      <div class="reading">
-        <div class="faq" data-answers data-fx="accordion">
-          <label hidden>Search questions <input type="search" /></label>
-          <button class="clear-search" type="button" hidden>Clear search</button>
-          <output class="visually-hidden"></output>
-          <p hidden role="status">No matching questions. Try another word or <a href="/contact/">contact us</a>.</p>
-          {groups.map((g) => (
-            <section data-group>
-              <h2>{g.title}</h2>
-              {g.items.map((item) => (
-                <details>
-                  <summary>{item.q}</summary>
-                  <div class="faq-body"><p>{item.a}</p><p><a href={item.href}>{item.link}</a></p></div>
-                </details>
-              ))}
-            </section>
-          ))}
-        </div>
-        <p style="margin-top:2rem">Something else? Call <a href={site.phone.href}>{site.phone.value}</a>.</p>
+    <div class="wrap faq" data-answers data-fx="accordion">
+      <div class="faq-search">
+        <label hidden>Search questions <input type="search" placeholder="Try repairs, costs or visitors" autocomplete="off" /></label>
+        <button class="clear-search" type="button" hidden>Clear search</button>
+        <output class="visually-hidden"></output>
+        <p>Can’t find your answer? <a href={site.phone.href}>Call {site.phone.value}</a></p>
+      </div>
+      <div>
+        <p hidden role="status">No matching questions. Try another word or <a href="/contact/">contact us</a>.</p>
+        {groups.map((g) => (
+          <section data-group>
+            <h2>{g.title}</h2>
+            {g.items.map((item) => (
+              <details>
+                <summary>{item.q}</summary>
+                <div class="faq-body"><p>{item.a}</p><p><a href={item.href}>{item.link}</a></p></div>
+              </details>
+            ))}
+          </section>
+        ))}
       </div>
     </div>
   </section>
 </Base>
 <style>
-  [data-group] h2 { font-size: 1.6rem; margin: 2rem 0 .75rem; }
+  .faq { display: grid; gap: 2rem 5vw; align-items: start; }
+  .faq-search { background: var(--honey); border-radius: var(--curve); padding: clamp(1rem, 2vw, 2rem); }
+  .faq-search input { max-width: 100%; }
+  .faq-search p { font-size: 1rem; }
+  .faq-search a { font-weight: bold; white-space: nowrap; }
+  [data-group] h2 { font-size: 1.8rem; margin-bottom: 1rem; }
+  [data-group]:not([hidden]) + [data-group] { margin-top: 2.5rem; }
+  @media (min-width: 55rem) {
+    .faq { grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); }
+    .faq-search { position: sticky; top: 2rem; }
+  }
 </style>
 <script>
   // Swayform FAQ filtering preserves the open state of each answer.
@@ -66,7 +76,7 @@ const groups: { title: string; items: Item[] }[] = [
     const empty = answers.querySelector<HTMLElement>('p[role=status]')!;
     const entries = Array.from(answers.querySelectorAll('details'));
     label.hidden = false;
-    const clear = answers.querySelector('button')!;
+    const clear = answers.querySelector('.clear-search') as HTMLButtonElement;
     clear.onclick = () => {
       input.value = '';
       input.dispatchEvent(new Event('input'));

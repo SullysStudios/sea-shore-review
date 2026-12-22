@@ -4,19 +4,19 @@
 // page: nothing is sent or saved. Hidden without JavaScript; the page text
 // states the same rules.
 import Icon from './Icon.astro';
-import { homeless, tel } from '../data/helplines';
+import HomelessTonight from './HomelessTonight.astro';
 import { site } from '../data/site';
 
 const questions = [
   { key: 'age', text: 'Are you 18 or over?', unsure: false },
   { key: 'link', text: 'Do you live, work or have family in Birmingham?', unsure: true },
-  { key: 'uc', text: 'Are you already claiming Universal Credit?', unsure: true },
+  { key: 'costs', text: 'Would you like to discuss benefits or housing costs?', unsure: true },
   { key: 'need', text: 'Do you need help with housing, for example you are homeless, at risk, or finding it hard to live on your own?', unsure: true },
   { key: 'tonight', text: 'Do you have somewhere to stay tonight?', unsure: false },
 ];
 ---
 <div class="check" data-check hidden>
-  <form class="check__form">
+  <form class="check__form" autocomplete="off">
     {questions.map((q) => (
       <fieldset>
         <legend>{q.text}</legend>
@@ -32,23 +32,23 @@ const questions = [
     <p class="hint">Your answers stay on this device. They are not sent to us or saved.</p>
   </form>
 
-  <div class="check__result" tabindex="-1" hidden>
-    <div class="urgent" data-when="tonight">
-      <p><strong>Get help for tonight first.</strong> Call Birmingham City Council on <a href={tel(homeless[0].number)}>{homeless[0].number}</a> (option 3, weekdays 9am to 5pm), or out of hours on <a href={tel(homeless[1].number)}>{homeless[1].number}</a> if you are 18 or over.</p>
+  <div class="check__result" role="region" aria-label="Your next steps" tabindex="-1" hidden>
+    <div class="urgent tonight" data-when="tonight">
+      <HomelessTonight />
     </div>
     <div data-when="young">
       <h3>We can only assess adults aged 18 and over</h3>
-      <p>If you are 17 or under and need somewhere to stay, call the council on <a href={tel(homeless[0].number)}>{homeless[0].number}</a> (option 3) in office hours, or <a href={tel(homeless[2].number)}>{homeless[2].number}</a> out of hours.</p>
+      <p><a href="/help/#homeless">Find housing help for young people</a>, including out-of-hours numbers.</p>
     </div>
     <div data-when="good">
       <h3>It is worth calling us</h3>
-      <p>Your answers match what we look for. This is not a decision: we talk with each person before anything is agreed.</p>
+      <p>Tell the Housing Team about your circumstances. We assess each person before making a decision.</p>
     </div>
     <div data-when="talk">
-      <h3>Call us before you rule yourself out</h3>
+      <h3>What to discuss when you call</h3>
       <ul class="check__notes">
-        <li data-when="uc">We ask applicants to be claiming Universal Credit already. You can <a href="https://www.gov.uk/universal-credit" rel="noreferrer">apply on GOV.UK</a>, or ask us about it first.</li>
-        <li data-when="link">We look for a link to Birmingham, such as living, working or family here. Tell us your situation.</li>
+        <li data-when="costs">Ask which benefits you may need to claim and what help is available with housing costs.</li>
+        <li data-when="link">Explain why you need housing in Birmingham. A local connection is one factor we consider.</li>
         <li data-when="need">We provide housing with support. If you are not sure that is what you need, we can talk it through.</li>
         <li data-when="unsure">“Not sure” is fine. We can check with you on the phone.</li>
       </ul>
@@ -60,20 +60,20 @@ const questions = [
   for (const root of document.querySelectorAll<HTMLElement>('[data-check]')) {
     const form = root.querySelector('form')!;
     const result = root.querySelector<HTMLElement>('.check__result')!;
-    root.hidden = false;
     form.addEventListener('submit', (event) => {
       event.preventDefault();
       const answer = new FormData(form);
       const adult = answer.get('age') === 'yes';
-      const notes = ['uc', 'link', 'need'].filter((key) => answer.get(key) === 'no');
-      const unsure = ['uc', 'link', 'need'].some((key) => answer.get(key) === 'unsure');
+      const notes = ['link', 'need'].filter((key) => answer.get(key) === 'no');
+      if (answer.get('costs') === 'yes') notes.push('costs');
+      const unsure = ['costs', 'link', 'need'].some((key) => answer.get(key) === 'unsure');
       const show: Record<string, boolean> = {
-        tonight: answer.get('tonight') === 'no' && adult,
+        tonight: answer.get('tonight') === 'no',
         young: !adult,
         adult,
         good: adult && !notes.length && !unsure,
         talk: adult && (notes.length > 0 || unsure),
-        uc: notes.includes('uc'),
+        costs: notes.includes('costs'),
         link: notes.includes('link'),
         need: notes.includes('need'),
         unsure,
@@ -82,6 +82,12 @@ const questions = [
       result.hidden = false;
       result.focus();
     });
-    form.addEventListener('reset', () => { result.hidden = true; });
+    // Editing any answer invalidates the previous advice, including urgent guidance.
+    form.addEventListener('change', () => { result.hidden = true; });
+    form.addEventListener('reset', () => {
+      result.hidden = true;
+      form.querySelector('input')?.focus();
+    });
+    root.hidden = false;
   }
 </script>

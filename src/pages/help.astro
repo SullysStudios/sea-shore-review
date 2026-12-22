@@ -17,15 +17,18 @@ const groups = [
   { id: 'wellbeing', title: 'Someone to talk to, health and police', intro: '', lines: wellbeing },
   { id: 'money', title: 'Money and benefits', intro: '', lines: money },
 ];
-const sources = [...new Map(groups.flatMap((g) => g.lines).map((l) => [l.source, l])).values()];
+const sources = new Map<string, string[]>();
+for (const line of groups.flatMap((group) => group.lines)) {
+  sources.set(line.source, [...(sources.get(line.source) ?? []), line.name]);
+}
 ---
-<Base title="Help and useful numbers" description="Urgent and everyday help numbers for people in Birmingham: homelessness, domestic abuse, safeguarding, mental health, money and benefits.">
-  <PageHead title="Help and useful numbers" lede="Where to get help in Birmingham, whether or not you live with us." />
+<Base title="Birmingham homelessness and crisis helplines" description="Find phone numbers for emergency housing in Birmingham, domestic abuse support, adult safeguarding, mental health and debt advice.">
+  <PageHead title="Help and useful numbers" lede="Birmingham helplines for housing, safety, health and money worries." />
 
   <div class="wrap">
     <div class="urgent">
       <p><strong>If someone is in immediate danger, call <a href="tel:999">999</a>.</strong></p>
-      <p>Living with us and need an emergency repair? Call <Fact fact={site.urgent} /></p>
+      <p>For emergency and out-of-hours repairs, call <Fact fact={site.urgent} /></p>
     </div>
     <p style="margin-top:1rem">The services below are run by other organisations, not by Sea Shore Housing.</p>
   </div>
@@ -52,11 +55,11 @@ const sources = [...new Map(groups.flatMap((g) => g.lines).map((l) => [l.source,
     <details>
       <summary>Where each number comes from</summary>
       <ul class="ruled-list">
-        {sources.map((l) => <li><a href={l.source} rel="noreferrer">{l.name}</a></li>)}
+        {[...sources].map(([url, names]) => <li><a href={url} rel="noreferrer">{names.join(' · ')}</a></li>)}
       </ul>
     </details>
-    <p>“Leave this site” takes you to a weather page. It does not delete your browsing history.</p>
+    <p>“Leave this site” opens a weather page. It does not delete your history. If JavaScript is off, Back can return to this page.</p>
   </Section>
 
-  <QuickExit />
+  <QuickExit slot="safety" />
 </Base>

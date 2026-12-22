@@ -6,11 +6,11 @@ import Section from '../components/Section.astro';
 import Icon from '../components/Icon.astro';
 import { homeTypes, mission, services } from '../data/handbook';
 import { areaGuides } from '../data/nearby';
-import { site } from '../data/site';
+import { company, site } from '../data/site';
 import lounge from '../assets/rooms/lounge-2.jpg';
 import '../styles/areas.css';
 ---
-<Base title="About us" description="About Sea Shore Housing, a supported housing provider for adults in Birmingham: our mission, what we offer and where our homes are.">
+<Base title="About our supported housing in Birmingham" description="Learn how Sea Shore Housing supports adults in Birmingham, the types of home we offer, how we work and where to find our policies.">
   <PageHead title="About us" lede="Supported housing for adults in Birmingham." />
 
   <Section labelledby="mission-h">
@@ -21,7 +21,7 @@ import '../styles/areas.css';
         <p>We arrange viewings, move-ins and repairs, and help people understand the paperwork involved in moving.</p>
       </div>
       <figure class="split-photo__fig">
-        <div class="frame frame--deep"><Picture src={lounge} alt="A shared lounge" formats={['avif', 'webp']} widths={[500, 800, 1100]} sizes="(min-width: 56rem) 45vw, 92vw" loading="lazy" decoding="async" /></div>
+        <div class="frame frame--deep"><Picture src={lounge} alt="A shared lounge" formats={['avif', 'webp']} widths={[500, 800, 1100]} sizes="(min-width: 92rem) 600px, (min-width: 48rem) 42vw, 92vw" loading="eager" decoding="async" /></div>
         <figcaption class="fig">Example shared lounge</figcaption>
       </figure>
     </div>
@@ -49,7 +49,8 @@ import '../styles/areas.css';
     <div class="index-split index-split--tight">
       <div>
         <h2 id="standards-h">How we work</h2>
-        <p>Our policies explain how we assess referrals, keep people safe and handle complaints. You can read them all.</p>
+        <p>Our policies explain how we assess referrals, keep people safe and handle complaints.</p>
+        <p>Sea Shore Housing is run by {company.name}. <a href={company.register} rel="noreferrer">View company {company.number} on Companies House</a>.</p>
       </div>
       <ul class="link-index">
         <li><a href="/policies/"><Icon name="file" /> Policies and procedures <Icon name="arrow" class="link-index__arrow" /></a></li>

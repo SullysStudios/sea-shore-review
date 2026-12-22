@@ -10,8 +10,8 @@ import { handbook, houseRules, repairTargets } from '../data/handbook';
 import { site } from '../data/site';
 import '../styles/areas.css';
 ---
-<Base title="I live here: repairs, help and complaints" description="Already living with Sea Shore Housing? Get urgent help, report a repair, raise a safeguarding concern, read the house rules or make a complaint.">
-  <PageHead title="I live here" lede="Report a repair, get urgent help or make a complaint." />
+<Base title="Resident help, repairs and complaints" description="Report an emergency repair, check repair times, get safeguarding help, read house rules or make a complaint to Sea Shore Housing.">
+  <PageHead title="Help for residents" lede="Report a repair, get urgent help or make a complaint." />
 
   <nav class="wrap topic-links" aria-label="Help for residents">
     <a href="#urgent">Urgent help</a>
@@ -21,11 +21,11 @@ import '../styles/areas.css';
     <a href="#complaints">Make a complaint</a>
   </nav>
 
-  <section class="band">
+  <section class="band resident-band">
     <div class="wrap split split--wide-left" style="align-items:start">
       <div class="resident-guide">
         <h2 id="urgent">Urgent help</h2>
-        <div class="urgent" style="margin-top:0"><p><strong>If someone is in immediate danger, call <a href="tel:999">999</a>.</strong></p><p>For emergency repairs, call <Fact fact={site.urgent} /></p></div>
+        <div class="urgent" style="margin-top:0"><p><strong>If someone is in immediate danger, call <a href="tel:999">999</a>.</strong></p><p>For emergency or out-of-hours repairs, call <Fact fact={site.urgent} /></p></div>
         <p><a href="/help/">Other help numbers: mental health, domestic abuse, money and more</a>.</p>
 
         <h2 id="repairs">Report a repair</h2>
@@ -54,12 +54,12 @@ import '../styles/areas.css';
         <h2 id="complaints">Make a complaint</h2>
         <p>You can complain by phone, email, in writing or in person. Making a complaint will not, by itself, affect the support you receive. Ask a member of staff or an independent advice service if you need help putting it in writing.</p>
         <p>You can also contact Birmingham City Council’s Supported Exempt Accommodation team, which can speak up for you if there is a problem with your provider: <a href={`mailto:${seaTeam.email}`}>{seaTeam.email}</a> (<a href={seaTeam.source} rel="noreferrer">council page</a>).</p>
-        <p>For current contact details use this page. The PDFs list older numbers. Read our <a href="/documents/complaints-policy-and-procedure.pdf" download>complaints policy and procedure (PDF)</a>, the <a href={handbook} download>customer handbook (PDF)</a> and our other <a href="/policies/">policies and procedures</a>.</p>
+        <p>Use the numbers on this page. Some documents still list older office contacts. Read our <a href="/documents/complaints-policy-and-procedure.pdf" download>complaints policy and procedure (PDF)</a>, the <a href={handbook} download>customer handbook (PDF)</a> and our other <a href="/policies/">policies and procedures</a>.</p>
         <p><a href="/support/#moving-on">Moving on and moving out</a>.</p>
       </div>
       <ContactRoutes heading="Contact the team" />
     </div>
   </section>
 
-  <QuickExit />
+  <QuickExit slot="safety" />
 </Base>

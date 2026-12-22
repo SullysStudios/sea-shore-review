@@ -9,8 +9,8 @@ import { site } from '../data/site';
 import kitchen from '../assets/rooms/kitchen.jpg';
 import '../styles/areas.css';
 ---
-<Base title="Support" description="The support that comes with Sea Shore Housing: a support worker, help with benefits and health appointments, a moving in checklist and move-on support.">
-  <PageHead title="Support" lede="Somewhere to live, with help to keep it and move forward." />
+<Base title="Housing support, moving in and moving on" description="See how a support worker can help with budgeting, benefits, appointments and moving on. Use the checklist to prepare for a move.">
+  <PageHead title="Support" lede="Get help with everyday tasks, prepare to move in and plan your next home." />
 
   <nav class="wrap topic-links" aria-label="On this page">
     <a href="#worker-h">Your support</a>
@@ -24,10 +24,10 @@ import '../styles/areas.css';
         <h2 id="worker-h">Your support worker</h2>
         <p>You will have a support worker. You agree realistic goals together, write them into a support plan and review it as things change.</p>
         <p>Please take part in planned sessions, and tell your support worker early if you cannot make one. You can ask questions about your support, or raise a concern, at any time.</p>
-        <p>Many residents speak other languages. Tell us which parts of the paperwork you need help understanding.</p>
+        <p>If you need help reading or understanding paperwork, tell your support worker which parts are unclear.</p>
       </div>
       <figure class="split-photo__fig">
-        <div class="frame frame--deep"><Picture src={kitchen} alt="A shared kitchen" formats={['avif', 'webp']} widths={[500, 800, 1100]} sizes="(min-width: 56rem) 45vw, 92vw" loading="lazy" decoding="async" /></div>
+        <div class="frame frame--deep"><Picture src={kitchen} alt="A shared kitchen" formats={['avif', 'webp']} widths={[500, 800, 1100]} sizes="(min-width: 92rem) 600px, (min-width: 48rem) 42vw, 92vw" loading="eager" decoding="async" /></div>
         <figcaption class="fig">Example shared kitchen</figcaption>
       </figure>
     </div>
@@ -76,7 +76,7 @@ import '../styles/areas.css';
     <div class="prop-cta">
       <div>
         <h2 id="cta-h">Questions about support?</h2>
-        <p><a href={handbook}>Read the customer handbook (PDF)</a>. It lists older phone numbers, so use the one here.</p>
+        <p><a href={handbook}>Read the customer handbook (PDF)</a>. For general enquiries, use the number on this page.</p>
       </div>
       <a class="button" href={site.phone.href}>Call {site.phone.value} <Icon name="arrow" size={20} /></a>
     </div>

@@ -27,10 +27,10 @@ const rows = locations.map((l) => ({ miles: l.miles, ...areaGuides.find((g) => g
         <h2>Who can apply</h2>
         <ul>
           <li>Adults aged 18 and over in Birmingham who need support with housing.</li>
-          <li>Applicants must already be claiming Universal Credit.</li>
+          <li>Check benefit requirements with the team.</li>
         </ul>
         <h2>Cost to the resident</h2>
-        <ul><li>£25 weekly service charge. No rent or deposit to pay.</li></ul>
+        <ul><li>Ask about rent or licence fees, any service charge, deposit and benefit cover.</li></ul>
       </section>
       <section>
         <h2>How to refer</h2>
@@ -38,13 +38,13 @@ const rows = locations.map((l) => ({ miles: l.miles, ...areaGuides.find((g) => g
           <li>Ideally through Birmingham City Council’s housing service. Direct referrals are sent to the council to confirm.</li>
           <li>Call us first to agree a secure way to share information.</li>
           <li>We assess needs and risks with the applicant.</li>
-          <li>We explain the decision. Appeals: in writing to the Head of Service within 14 days.</li>
+          <li>We explain the decision. Appeal in writing to the Head of Service within 14 days of receiving the decision.</li>
         </ol>
       </section>
     </div>
 
-    <h2>Our areas</h2>
-    <table class="sheet__table">
+    <h2 id="areas-h">Our areas</h2>
+    <table class="sheet__table" aria-labelledby="areas-h">
       <thead><tr><th scope="col">Area</th><th scope="col">City centre</th><th scope="col">Nearest station</th><th scope="col">Jobcentre Plus</th></tr></thead>
       <tbody>
         {rows.map((r) => (

@@ -2,6 +2,10 @@
 // Shared layout: one title pattern; canonical on the production host or noindex, never both.
 import '../styles/global.css';
 import '../styles/coast.css';
+import { isPreview } from '../data/search';
+import { homeSchema, jsonLd } from '../lib/search';
+import { getImage } from 'astro:assets';
+import lounge from '../assets/rooms/lounge-2.jpg';
 import Logo from '../components/Logo.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import Icon from '../components/Icon.astro';
@@ -19,16 +23,34 @@ const siteName = site.name.value;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const path = Astro.url.pathname;
 // Preview builds show a banner; set PUBLIC_PREVIEW=0 for release builds.
-const preview = import.meta.env.PUBLIC_PREVIEW !== '0';
+const preview = isPreview(import.meta.env);
+const indexable = !noindex && !preview;
+const pageTitle = `${title} | ${siteName}`;
+const share = indexable && await getImage({ src: lounge, width: 1200, height: 630, format: 'jpg', fit: 'cover' });
 ---
 <!doctype html>
 <html lang="en-GB">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>{`${title} | ${siteName}`}</title>
+    <title>{pageTitle}</title>
     {description && <meta name="description" content={description} />}
-    {noindex || preview ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    {indexable && share ? (
+      <>
+        <link rel="canonical" href={canonical} />
+        <meta property="og:type" content="website" />
+        <meta property="og:locale" content="en_GB" />
+        <meta property="og:site_name" content={siteName} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:title" content={pageTitle} />
+        <meta property="og:description" content={description} />
+        <meta property="og:image" content={new URL(share.src, Astro.site).href} />
+        <meta property="og:image:alt" content="An example shared lounge at Sea Shore Housing in Birmingham" />
+        <meta name="twitter:card" content="summary_large_image" />
+        {path === '/' && <script type="application/ld+json" is:inline set:html={jsonLd(homeSchema(Astro.site!))} />}
+      </>
+    ) : <meta name="robots" content="noindex" />}
+    {Astro.slots.has('safety') && <meta name="referrer" content="no-referrer" />}
     <meta name="theme-color" content="#2c398b" />
     {path.startsWith('/accommodation/') && (
       <style is:inline>
@@ -45,14 +67,16 @@ const preview = import.meta.env.PUBLIC_PREVIEW !== '0';
   <body id="top">
     <a class="skip" href="#main">Skip to main content</a>
     {preview && (
-      <div class="preview-banner"><div class="wrap"><strong>Preview.</strong> Service information is awaiting final checks.</div></div>
+      <div class="preview-banner" role="region" aria-label="Preview status" data-nosnippet><div class="wrap"><strong>Preview.</strong> Service information is awaiting final checks.</div></div>
     )}
     <header class="site-header">
       <div class="wrap">
+        <slot name="safety">
+          <a class="urgent-link" href="/residents/#urgent"><Icon name="phone" size={17} />Urgent help</a>
+        </slot>
         <a class="brand brand--logo" href="/" aria-label="Sea Shore Housing, home">
           <Logo id="header-logo" />
         </a>
-        <a class="urgent-link" href="/residents/#urgent"><Icon name="phone" size={17} />Urgent help</a>
         {!bare && (
           <>
             <nav class="nav-desktop" aria-label="Main">
@@ -71,6 +95,7 @@ const preview = import.meta.env.PUBLIC_PREVIEW !== '0';
                   ))}
                 </ul>
                 <ul>
+                  <li><a href="/help/">Help and crisis numbers</a></li>
                   <li><a href="/residents/#repairs">Report a repair</a></li>
                   <li><a href="/residents/#complaints">Make a complaint</a></li>
                   <li><a href={site.phone.href}>Call {site.phone.value}</a></li>

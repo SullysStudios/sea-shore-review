@@ -1,5 +1,4 @@
 ---
-import BeforeApplying from '../components/BeforeApplying.astro';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import PageHead from '../components/PageHead.astro';
@@ -13,34 +12,33 @@ const policy = '/documents/referral-initial-assessment-and-allocation-policy.pdf
 // (revised December 2026), except the warning about this website.
 const steps = [
   { title: 'Send the referral', text: 'Referrals should ideally come through Birmingham City Council’s housing service. We can also take a direct referral: we record it and send it to the council to confirm. Call us first and we will tell you how to share details securely.' },
-  { title: 'We follow up', text: 'If information is missing, we aim to contact you within 24 hours to gather it.' },
+  { title: 'We follow up', text: 'The referral policy sets a 24-hour target for following up missing information with the referrer.' },
   { title: 'Assessment', text: 'We look at housing needs, support needs and risks with the applicant, involving their representative where appropriate. We can meet where they are, at our office or at another suitable place in Birmingham.' },
-  { title: 'Decision', text: 'We explain the outcome and next steps. If accepted, we give a date they can expect to move in. Rooms go by level of need, and can be allocated up to five days before they are free.' },
-  { title: 'If the answer is no', text: 'The applicant can appeal in writing to the Head of Service within 14 days of the decision. We reply within 10 working days.' },
+  { title: 'Decision', text: 'We explain the outcome and next steps. We consider need, vulnerability and personal circumstances. If we offer a room, we discuss when the applicant can move in.' },
+  { title: 'If the answer is no', text: 'The applicant can appeal in writing to the Head of Service within 14 days of receiving the decision. The policy sets a response time of 10 working days.' },
 ];
 ---
-<Base title="Refer someone" description="For support workers and other professionals: how to refer someone to Sea Shore Housing supported accommodation in Birmingham.">
+<Base title="Refer an adult for supported housing in Birmingham" description="Check referral criteria, prepare for an assessment and print a one-page guide. Call the housing team to agree how to share information securely.">
   <PageHead title="Refer someone" lede="For support workers, probation, local authorities and other professionals." />
 
-  <BeforeApplying />
-  <section class="band">
+  <section class="band referral">
     <div class="wrap split split--wide-left">
       <div>
         <h2>Referral criteria</h2>
-        <p>Our policy covers adults aged 18 and over in Birmingham who need support with housing. It looks at whether someone:</p>
+        <p>We assess adults aged 18 or over in Birmingham who need housing with support. Tell us if any of these apply.</p>
         <ul class="ruled-list">
-          <li>is homeless or at risk of homelessness</li>
-          <li>has no other accommodation, or cannot get into their current home</li>
-          <li>has mental health issues, substance misuse or another condition that affects living independently</li>
-          <li>has a local connection to Birmingham, such as living, working or family here</li>
+          <li>Homeless or at risk of homelessness</li>
+          <li>No other accommodation or unable to get into their home</li>
+          <li>Mental health issues, substance misuse or another condition that affects living independently</li>
+          <li>A local connection to Birmingham, such as living, working or family here</li>
         </ul>
-        <p><a href={policy}>Referral policy (PDF)</a>. Use the phone number on this page: the PDF lists older contact details.</p>
+        <p><a href="#how-h">How to refer and appeal a decision</a></p>
       </div>
       <aside>
-        <div class="notice"><Icon name="alert" /><p><strong>Please do not send case details, support needs or documents through this website.</strong> We will agree a secure route with you.</p></div>
-        <div class="contact-card" style="margin-top:1.25rem">
+        <div class="contact-card">
           <h2>Start a referral</h2>
-          <p><a class="button" href={site.phone.href} style="width:100%">Call {site.phone.value}</a></p>
+          <p>Call first to agree a secure way to share information. <strong>Do not send case details or documents through this website.</strong></p>
+          <p><a class="button" href={site.phone.href}><Icon name="phone" size={19} />Call {site.phone.value}</a></p>
           <p><a class="text-link" href="/referral-sheet/"><Icon name="download" size={18} /> Print our quick guide</a></p>
         </div>
       </aside>
@@ -48,7 +46,7 @@ const steps = [
   </section>
 
   <Section labelledby="how-h" tone="sand" class="journey">
-    <div class="sec__head"><h2 id="how-h">How to refer</h2><p>From our referral and allocation policy.</p></div>
+    <div class="sec__head"><h2 id="how-h">How to refer</h2><p>See the <a href={policy}>referral policy (PDF)</a>. For current contact details, use this page.</p></div>
     <ol class="steps">
       {steps.map((s, i) => (
         <li class="steps__item">
@@ -70,7 +68,7 @@ const steps = [
         <li>Their support needs</li>
         <li>Any risk of harm</li>
         <li>Any relevant history of substance misuse or mental health issues</li>
-        <li>Whether they are claiming Universal Credit</li>
+        <li>Any questions about benefits and housing costs</li>
       </ul>
     </div>
   </Section>
@@ -86,3 +84,11 @@ const steps = [
     <p style="margin-top:1.5rem"><a class="text-link" href="/areas/">Sort areas by a postcode <Icon name="arrow" size={18} /></a></p>
   </Section>
 </Base>
+<style>
+  .journey .sec__head { display: block; }
+  .referral .ruled-list { margin-block: 1.25rem; padding-left: 1.3rem; }
+  .referral li::marker { color: var(--blue); }
+  @media (max-width: 48rem) {
+    .referral aside { grid-row: 1; }
+  }
+</style>

@@ -18,6 +18,6 @@ const north = 286858;
 const project = (x: number, y: number) => ({ x: (x - 398000) / 60, y: (302000 - y) / 60 });
 export const centre = project(east, north);
 export const locations = areas.map(([name, x, y]) => ({
-  name, ...project(x, y),
+  name, east: x, north: y, ...project(x, y),
   miles: Math.hypot(x - east, y - north) / 1609.344,
 })).sort((a, b) => a.miles - b.miles);

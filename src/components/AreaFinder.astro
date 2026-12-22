@@ -1,71 +1,91 @@
 ---
-// Orders the areas by distance from a postcode district the visitor chooses.
-// Everything happens on their device: nothing is sent, stored or put in the URL.
-// Without JavaScript the form stays hidden and the comparison table is enough.
+// Render all links in distance order. The form only reorders them on this device.
 import { locations } from '../data/areas';
-import { districts } from '../data/districts';
 import { areaSlug } from '../data/nearby';
-
-const points = locations.map((l) => ({
-  name: l.name,
-  slug: areaSlug(l.name),
-  east: l.x * 60 + 398000,
-  north: 302000 - l.y * 60,
-}));
+import Icon from './Icon.astro';
+const onHome = Astro.url.pathname === '/';
 ---
-<div class="finder" data-finder data-points={JSON.stringify(points)} data-districts={JSON.stringify(districts)} hidden>
-  <form class="finder__form" novalidate>
-    <label for="finder-input">Postcode of a place you need to be near</label>
-    <p class="hint" id="finder-hint">Work, college, family or a regular appointment. The first half is enough, for example B12.</p>
-    <div class="finder__row">
-      <input id="finder-input" name="district" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="8" aria-describedby="finder-hint finder-privacy" />
-      <button class="button" type="submit">Sort areas</button>
-    </div>
-    <p class="hint" id="finder-privacy">What you type stays on this device. It is not sent to us or saved.</p>
-  </form>
-  <p class="finder__status" role="status"></p>
-  <ol class="finder__results"></ol>
+<div class="finder" data-finder>
+  <div>
+    <h2 id="finder-h">{onHome ? 'Find your area' : 'Which area is closest?'}</h2>
+    <form hidden novalidate>
+      <label for="finder-input">Postcode of a place you want to be near</label>
+      <p class="hint" id="finder-hint">Enter a Birmingham postcode or its first half. We use the centre of the district, even for a full postcode.</p>
+      <div class="finder__row">
+        <input id="finder-input" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="16" aria-describedby="finder-hint finder-privacy finder-message" />
+        <button class="button" type="submit">Sort areas</button>
+      </div>
+      <p class="hint" id="finder-privacy"><Icon name="shield" size={18} />Your entry stays on this device.</p>
+      <p id="finder-message" role="status"></p>
+    </form>
+    <noscript><p>Choose a guide below. Sorting by postcode needs JavaScript.</p></noscript>
+    <a class="text-link" href={onHome ? '/areas/' : '#compare-h'}>Compare transport and services <Icon name="arrow" size={18} /></a>
+  </div>
+  <div>
+    <h3 id="distance-origin">From Birmingham city centre</h3>
+    <ol class="finder__results" role="list" aria-labelledby="distance-origin">
+      {locations.map((l) => (
+        <li>
+          <a href={`/areas/${areaSlug(l.name)}/`}>
+            <span>{l.name}</span>
+            <b>{l.miles.toFixed(1)} mi</b>
+            <Icon name="arrow" size={17} />
+          </a>
+        </li>
+      ))}
+    </ol>
+    <p class="hint">Straight-line distances to area centres. Select an area for its guide.</p>
+  </div>
 </div>
 <script>
+  import { findDistrict } from '../lib/district';
+  import { locations } from '../data/areas';
+
   for (const root of document.querySelectorAll<HTMLElement>('[data-finder]')) {
-    type Point = { name: string; slug: string; east: number; north: number };
-    const points: Point[] = JSON.parse(root.dataset.points!);
-    const districts: Record<string, [number, number]> = JSON.parse(root.dataset.districts!);
-    const input = root.querySelector('input')!;
-    const status = root.querySelector<HTMLElement>('[role=status]')!;
+    const form = root.querySelector('form')!;
+    const input = form.querySelector('input')!;
+    const status = form.querySelector<HTMLElement>('[role=status]')!;
+    const heading = root.querySelector('h3')!;
+    const initialHeading = heading.textContent;
     const list = root.querySelector('ol')!;
-    root.hidden = false;
-    root.querySelector('form')!.addEventListener('submit', (event) => {
+    const rows = Array.from(list.children);
+    const original = locations.map(({ miles }, i) => ({ miles, row: rows[i] }));
+
+    function display(items: typeof original) {
+      for (const { row, miles } of items) {
+        row.querySelector('b')!.textContent = `${miles.toFixed(1)} mi`;
+        list.appendChild(row);
+      }
+    }
+
+    input.addEventListener('input', () => {
+      if (heading.textContent !== initialHeading) {
+        heading.textContent = initialHeading;
+        display(original);
+      }
+      status.textContent = '';
+      input.removeAttribute('aria-invalid');
+    });
+
+    form.addEventListener('submit', (event) => {
       event.preventDefault();
-      // "b12 8af", "B128AF" and "B12" all mean district B12.
-      const typed = input.value.toUpperCase().replace(/\s+/g, '');
-      const district = typed.length > 4 ? typed.slice(0, -3) : typed;
-      const place = Object.hasOwn(districts, district) ? districts[district] : undefined;
-      list.replaceChildren();
-      input.setAttribute('aria-invalid', String(!place));
-      if (!place) {
-        status.textContent = 'We could not find that one. Type the first half of a B postcode, for example B12.';
+      const result = findDistrict(input.value);
+      input.setAttribute('aria-invalid', String(!result));
+      if (!result) {
+        status.textContent = 'Enter a Birmingham postcode starting with B, or just the first half.';
         return;
       }
-      const ranked = points
-        .map((p) => ({ ...p, miles: Math.hypot(p.east - place[0], p.north - place[1]) / 1609.344 }))
-        .sort((a, b) => a.miles - b.miles);
-      const furthest = ranked.at(-1)!.miles;
-      status.textContent = `Nearest to ${district} first: ${ranked[0].name}, about ${ranked[0].miles.toFixed(1)} miles in a straight line.`;
-      for (const area of ranked) {
-        const item = document.createElement('li');
-        item.style.setProperty('--v', `${(100 * area.miles) / furthest}%`);
-        const link = document.createElement('a');
-        link.href = `/areas/${area.slug}/`;
-        const name = document.createElement('span');
-        name.textContent = area.name;
-        const miles = document.createElement('b');
-        miles.textContent = `${area.miles.toFixed(1)} mi`;
-        link.appendChild(name);
-        link.appendChild(miles);
-        item.appendChild(link);
-        list.appendChild(item);
-      }
+      const [east, north] = result.centre;
+      const ranked = locations.map((area, i) => ({
+        name: area.name,
+        row: rows[i],
+        miles: Math.hypot(area.east - east, area.north - north) / 1609.344,
+      })).sort((a, b) => a.miles - b.miles);
+      display(ranked);
+      heading.textContent = `From the centre of ${result.district}`;
+      const first = ranked[0];
+      status.textContent = `${first.name} is closest, about ${first.miles.toFixed(1)} miles in a straight line.`;
     });
+    form.hidden = false;
   }
 </script>

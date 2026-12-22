@@ -23,7 +23,7 @@ export const policyGroups = {
 } as const;
 
 export const policies: PolicyDoc[] = [
-  { file: 'customer-handbook.pdf', title: 'Customer handbook', summary: 'Moving in, house rules, rent and Housing Benefit, repairs, safety, complaints and moving on.', pages: 15, kb: 471, group: 'residents' },
+  { file: 'customer-handbook.pdf', title: 'Customer handbook', summary: 'Moving in, house rules, rent and Housing Benefit, repairs, safety, complaints and moving on.', pages: 15, kb: 509, group: 'residents' },
   { file: 'referral-initial-assessment-and-allocation-policy.pdf', title: 'Referral, initial assessment and allocation policy', summary: 'How referrals are made, who is eligible, how we assess needs and allocate rooms, and how to appeal.', pages: 3, kb: 283, group: 'residents' },
   { file: 'complaints-policy-and-procedure.pdf', title: 'Complaints policy and procedure', summary: 'How to complain, the two stages and timescales, and where to go for independent advice.', pages: 3, kb: 283, group: 'residents' },
   { file: 'safeguarding-policy.pdf', title: 'Safeguarding policy', summary: 'How we protect children and adults at risk, and who to contact in Birmingham with a concern.', pages: 3, kb: 272, group: 'residents' },

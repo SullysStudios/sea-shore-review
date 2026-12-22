@@ -20,6 +20,6 @@
   --shadow: rgb(15 18 71 / .1);
   --fx-dur: 240ms;
   --gutter: max(6.4vw, (100% - 80rem) / 2);
-  --section: clamp(3.25rem, 6vw, 6rem);
+  --section: clamp(2.5rem, 4.5vw, 4.5rem);
   --curve: .5rem;
 }

@@ -4,6 +4,12 @@ export type Fact = { value: string; placeholder: boolean; handbook?: string; hre
 
 export const whatsappNumber = '';
 
+export const company = {
+  name: 'SEA SHORE LTD',
+  number: '10290052',
+  register: 'https://find-and-update.company-information.service.gov.uk/company/10290052',
+};
+
 export const site = {
   name: { value: 'Sea Shore Housing', placeholder: false }, // D-01: owner's choice 8 Dec 2026, spaced as in the logo and policies from 9 Dec 2026
   phone: { value: '0121 798 3198', href: 'tel:01217983198', placeholder: false },
@@ -12,7 +18,7 @@ export const site = {
   urgent: { value: '07309 246744', href: 'tel:07309246744', placeholder: false },
   textRelay: { value: 'Accessible alternative contact to confirm', placeholder: true },
   area: { value: 'Birmingham: ' + areaNames, placeholder: false }, // confirmed by owner 9 Dec 2026
-  legalEntity: { value: 'Legal entity and company number to confirm', placeholder: true }, // D-05
+  legalEntity: { value: `${company.name} · Company number ${company.number}`, placeholder: false, href: company.register }, // D-05
 } satisfies Record<string, Fact>;
 
 // Replace null with a verified weekly update. See README.

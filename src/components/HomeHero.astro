@@ -25,7 +25,7 @@ const steps = ['Welcome', 'How it works', 'Rooms', 'Next step'];
   <div class="walk-stage">
     <div class="walk-scene" data-scene="welcome">
       <div class="walk-plate" aria-hidden="true">
-        <img class="threshold" src={lounge.src} alt="" decoding="async" />
+        <img class="threshold" fetchpriority="low" src={lounge.src} alt="" decoding="async" />
         <div class="walk-street">
           <img class="street-view" src={street.src} width={street.width} height={street.height} alt="" fetchpriority="high" />
           <div class="doorway">
@@ -42,7 +42,7 @@ const steps = ['Welcome', 'How it works', 'Rooms', 'Next step'];
         <p>Shared supported housing for adults in Birmingham.</p>
         <div class="walk-actions">
           <a class="walk-primary" href="#how-it-works">How it works <Icon name="up" size={20} /></a>
-          <a href="#homes-h">Skip tour</a>
+          <a href="#homes-h">Skip to photos</a>
         </div>
         <nav class="quick-routes" aria-label="Housing services">
           {routes.map(route => <a href={route.href}>{route.title}</a>)}
@@ -56,8 +56,8 @@ const steps = ['Welcome', 'How it works', 'Rooms', 'Next step'];
       </div>
       <div class="walk-copy">
         <h2>Start with<br /> a call.</h2>
-        <p>You must already be claiming Universal Credit. Other benefits alongside it are fine.</p>
-        <p>The service charge is £25 a week. You pay no rent or deposit.</p>
+        <p>Tell us what you need help with and where in Birmingham you want to live.</p>
+        <p>Ask about benefits, housing costs and the next step.</p>
         <div class="walk-actions">
           <a class="walk-primary" href={site.phone.href}>Call {site.phone.value}</a>
           <a href="/refer-someone/">Make a referral</a>
