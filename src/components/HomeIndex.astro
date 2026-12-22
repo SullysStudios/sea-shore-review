@@ -2,14 +2,13 @@
 // Shared property links for Our homes and Find housing.
 // `compact` drops the photos for a short list.
 import { Picture } from 'astro:assets';
-import Icon from './Icon.astro';
 import type { Property } from '../lib/properties';
 
 interface Props { homes: Property[]; compact?: boolean }
 const { homes, compact = false } = Astro.props;
 const bedrooms = (n?: number) => (n ? `${n} ${n === 1 ? 'bedroom' : 'bedrooms'}` : undefined);
 ---
-<ol data-directory={!compact || undefined} class:list={['prop-index', compact && 'prop-index--compact']}>
+<ol data-directory={!compact || undefined} class:list={['rooms', compact && 'rooms--compact']}>
   {homes.map((h) => {
     const p = h.data;
     const main = p.photos[0];
@@ -17,23 +16,14 @@ const bedrooms = (n?: number) => (n ? `${n} ${n === 1 ? 'bedroom' : 'bedrooms'}`
       <li>
         <a href={`/accommodation/${h.id}/`}>
           {!compact && (
-            <span class="prop-index__photo" style={main ? `view-transition-name: room-${h.id}` : undefined}>
+            <span class="photo" style={main ? `view-transition-name: room-${h.id}` : undefined}>
               {main
                 ? <Picture src={main.file} alt="" formats={['avif', 'webp']} widths={[320, 640, 1100]} sizes="(min-width: 46rem) 50vw, 90vw" loading="lazy" decoding="async" />
-                : <span class="prop-index__nophoto">Photos to follow</span>}
+                : <span class="photo--none">Photos to follow</span>}
             </span>
           )}
-          <span class="prop-index__body">
-            <span class="prop-index__title">
-              {!p.published && <span class="prop-tag">Draft</span>}
-              {compact ? p.name : p.area.replace(/, Birmingham$/, '')}
-            </span>
-            {!compact && <span class="prop-index__text">{p.summary}</span>}
-            <span class="prop-index__meta">
-              {[p.type, bedrooms(p.bedrooms)].filter(Boolean).map((m) => <span>{m}</span>)}
-            </span>
-          </span>
-          <Icon name="arrow" class="prop-index__arrow" />
+          <span class="rooms__name">{compact ? p.name : p.area.replace(/, Birmingham$/, '')}{!p.published && <> <span class="draft-tag">Draft</span></>}</span>
+          <span class="rooms__text">{compact ? [p.type, bedrooms(p.bedrooms)].filter(Boolean).join(', ') : p.summary}</span>
         </a>
       </li>
     );

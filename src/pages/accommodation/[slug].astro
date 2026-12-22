@@ -1,14 +1,11 @@
 ---
 // One page per property folder in src/content/properties (guide: docs/adding-properties.md).
-import { Picture } from 'astro:assets';
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import Section from '../../components/Section.astro';
 import RoomGallery from '../../components/RoomGallery.astro';
-import Icon from '../../components/Icon.astro';
 import Fact from '../../components/Fact.astro';
-import PhotoPlaceholder from '../../components/PhotoPlaceholder.astro';
 import { site } from '../../data/site';
 import { getProperties, type Property } from '../../lib/properties';
 import { areaGuides } from '../../data/nearby';
@@ -30,65 +27,40 @@ const guide = areaGuides.find((g) => p.area.startsWith(`${g.name},`));
 const more = p.photos.slice(1).map((ph) => ({ img: ph.file, caption: ph.description, alt: ph.description }));
 ---
 <Base title={p.name} description={p.summary}>
-  <PageHead title={p.name} lede={p.summary} parent={{ href: '/accommodation/', label: 'Accommodation' }} />
+  <PageHead title={p.name} lede={p.summary} parent={{ href: '/accommodation/', label: 'Our homes' }} photo={cover && { src: cover.file, alt: cover.description, note: cover.description }}>
+    <div class="actions"><a class="button" href={site.phone.href}>Call {site.phone.value}</a></div>
+  </PageHead>
   {!p.published && (
-    <div class="wrap"><p class="prop-draft-note"><strong>Draft.</strong> Only visible on your own computer. Check the details, then publish it in <code>src/content/properties/{property.id}/details.md</code>.</p></div>
+    <div class="wrap"><p class="draft">Draft. Only visible on your own computer. Check the details, then publish it in <code>src/content/properties/{property.id}/details.md</code>.</p></div>
   )}
 
-  <section class="prop-cover" aria-label="Main photo">
-    <div class="wrap">
-      {cover
-        ? (
-          <figure style="margin:0">
-            <div class="frame" style={`view-transition-name: room-${property.id}`}>
-              <Picture src={cover.file} alt={cover.description} formats={['avif', 'webp']} widths={[480, 800, 1200, 1600]} sizes="(min-width: 82rem) 74rem, 92vw" loading="eager" fetchpriority="high" decoding="async" />
-            </div>
-            <figcaption class="fig">{cover.description}</figcaption>
-          </figure>
-        )
-        : <PhotoPlaceholder label="Photos to follow" />}
-    </div>
-  </section>
-
   <Section labelledby="about-h">
-    <div class="index-split index-split--tight">
+    <div class="columns">
       <div>
         <h2 id="about-h">About this home</h2>
-        <dl class="prop-spec">
-          {facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
-        </dl>
-        {guide && <p style="margin-top:1.5rem"><a class="text-link" href={`/areas/${guide.slug}/`}>What is near {guide.name} <Icon name="arrow" size={18} /></a></p>}
+        <dl class="terms">{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+        {guide && <a class="text-link" href={`/areas/${guide.slug}/`}>What is near {guide.name}</a>}
       </div>
-      <div>
+      <div class="stack">
+        <Content />
         {p.features.length > 0 && (
           <>
-            <h3 class="prop-spec-head">What it has</h3>
-            <ul class="prop-spec-list">{p.features.map((f) => <li><Icon name="check" size={18} /> {f}</li>)}</ul>
+            <h3>What it has</h3>
+            <ul class="bullets">{p.features.map((f) => <li>{f}</li>)}</ul>
           </>
         )}
-        <div class="prop-prose"><Content /></div>
+        <p>Call us on <Fact fact={site.phone} /> to ask about costs or arrange a viewing. You can also <a href="/accommodation/">see our other homes</a>.</p>
       </div>
     </div>
   </Section>
 
   {more.length > 0 && (
-    <Section labelledby="photos-h" class="sec--gallery" tone="sand">
-      <div class="sec__head">
+    <Section labelledby="photos-h" class="sec--follow">
+      <div class="intro">
         <h2 id="photos-h">Inside this home</h2>
         <p>Real photos of this home. Ask us which rooms are available.</p>
       </div>
-      <RoomGallery slot="after" photos={more} label={`Photos of ${p.name}`} />
+      <RoomGallery photos={more} label={`Photos of ${p.name}`} />
     </Section>
   )}
-
-  <Section labelledby="cta-h">
-    <div class="prop-cta">
-      <div>
-        <h2 id="cta-h">Interested in this home?</h2>
-        <p>Call us on <Fact fact={site.phone} /> to ask about costs or arrange a viewing.</p>
-        <p style="margin-top:.75rem"><a class="text-link" href="/accommodation/">All our homes <Icon name="arrow" size={18} /></a></p>
-      </div>
-      <a class="button" href={site.phone.href}>Call {site.phone.value} <Icon name="arrow" size={20} /></a>
-    </div>
-  </Section>
 </Base>

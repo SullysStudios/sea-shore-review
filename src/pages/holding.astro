@@ -2,23 +2,17 @@
 // B-04 holding page: no database, no login, no form. Also the rollback page.
 import { site } from '../data/site';
 import Base from '../layouts/Base.astro';
-
 import ContactRoutes from '../components/ContactRoutes.astro';
-
 ---
 <Base title="Contact us" noindex bare>
-  <section class="hero">
-    <div class="wrap">
-      <div>
-        <h1>Our new website is on its way</h1>
-        <p class="lede">You can still contact us about housing, referrals, or if you already live with us.</p>
-        <p class="hero-call"><a href={site.phone.href}>Call {site.phone.value}</a></p>
-      </div>
+  <header class="page-head">
+    <div class="page-head__copy">
+      <h1>Our new website is on its way</h1>
+      <p class="lede">You can still contact us about housing, referrals, or if you already live with us.</p>
+      <div class="actions"><a class="button" href={site.phone.href}>Call {site.phone.value}</a></div>
     </div>
-  </section>
-  <section id="contacts" class="band">
-    <div class="wrap narrow">
-      <ContactRoutes heading="How to contact us" />
-    </div>
-  </section>
+  </header>
+  <div class="sec">
+    <div class="wrap"><ContactRoutes heading="How to contact us" /></div>
+  </div>
 </Base>

@@ -4,27 +4,27 @@ import PageHead from '../../components/PageHead.astro';
 import Section from '../../components/Section.astro';
 import AreaFinder from '../../components/AreaFinder.astro';
 import AreaMap from '../../components/AreaMap.astro';
-import Icon from '../../components/Icon.astro';
+import MapSources from '../../components/MapSources.astro';
 import { locations } from '../../data/areas';
 import { areaGuides, areaSlug, checkedOn } from '../../data/nearby';
-import { site } from '../../data/site';
-import '../../styles/areas.css';
 
-// Same order as the map: nearest to the city centre first.
+// Same order as the finder: nearest to the city centre first.
 const rows = locations.map((l) => ({ miles: l.miles, ...areaGuides.find((g) => g.slug === areaSlug(l.name))! }));
-const near = (place: { name: string; miles: number }) => `${place.name}, ${place.miles.toFixed(1)} mi`;
+const mi = (n: number) => `${n.toFixed(1)} mi`;
 ---
 <Base title="Birmingham area guides for supported housing" description="Compare eight areas of Birmingham by distance to the city centre, trains, buses, libraries and parks. Find the areas closest to a postcode district.">
-  <PageHead title="Find your area" lede="Compare eight Birmingham neighbourhoods by transport, local services and distance from the city centre." />
+  <PageHead title="Find your area" lede="Compare eight Birmingham neighbourhoods by transport, local services and distance from the city centre.">
+    <AreaMap slot="map" />
+  </PageHead>
 
   <Section labelledby="finder-h">
     <AreaFinder />
   </Section>
 
-  <Section labelledby="compare-h" tone="sand">
-    <div class="sec__head">
+  <Section labelledby="compare-h" class="sec--follow">
+    <div class="intro">
       <h2 id="compare-h">Compare the areas</h2>
-      <p>Distances are straight lines from the middle of each area. Walking routes will differ. <a href="#areas-h">See the map</a>.</p>
+      <p>Distances are straight lines from the middle of each area, so walking routes will be longer. Not sure which one suits you? Tell us where you need to be when you call. We cannot promise a room in a particular area.</p>
     </div>
     <table class="compare" aria-labelledby="compare-h">
       <thead>
@@ -42,30 +42,19 @@ const near = (place: { name: string; miles: number }) => `${place.name}, ${place
         {rows.map((r) => (
           <tr>
             <th scope="row"><a href={`/areas/${r.slug}/`}>{r.name}</a></th>
-            <td data-label="City centre">{r.miles.toFixed(1)} mi</td>
-            <td data-label="Nearest station">{near(r.rail[0])}</td>
+            <td data-label="City centre">{mi(r.miles)}</td>
+            <td data-label="Nearest station"><span>{r.rail[0].name}<small>{mi(r.rail[0].miles)}</small></span></td>
             <td data-label="Bus stops within ¼ mile">{r.busStops}</td>
-            <td data-label="Jobcentre Plus">{near(r.jobcentre)}</td>
-            <td data-label="Library">{near(r.library)}</td>
-            <td data-label="Park">{near(r.park)}</td>
+            <td data-label="Jobcentre Plus"><span>{r.jobcentre.name}<small>{mi(r.jobcentre.miles)}</small></span></td>
+            <td data-label="Library"><span>{r.library.name}<small>{mi(r.library.miles)}</small></span></td>
+            <td data-label="Park"><span>{r.park.name}<small>{mi(r.park.miles)}</small></span></td>
           </tr>
         ))}
       </tbody>
     </table>
-    <p class="source">Checked <time datetime={checkedOn.iso}>{checkedOn.label}</time>. Stations and bus stops: Department for Transport (NaPTAN). Jobcentres: DWP. Libraries: Birmingham City Council. Parks: OS Open Greenspace. Contains public sector information licensed under the Open Government Licence v3.0. Contains OS data © Crown copyright and database right 2026.</p>
-  </Section>
-
-  <Section labelledby="areas-h">
-    <AreaMap />
-  </Section>
-
-  <Section labelledby="cta-h" tone="sand">
-    <div class="prop-cta">
-      <div>
-        <h2 id="cta-h">Not sure which area suits you?</h2>
-        <p>Tell us where you need to be and we can talk it through. We cannot promise a room in a particular area.</p>
-      </div>
-      <a class="button" href={site.phone.href}>Call {site.phone.value} <Icon name="arrow" size={20} /></a>
+    <div class="sources">
+      <p class="small">Checked <time datetime={checkedOn.iso}>{checkedOn.label}</time>. Stations and bus stops: Department for Transport (NaPTAN). Jobcentres: DWP. Libraries: Birmingham City Council. Parks: OS Open Greenspace. Contains public sector information licensed under the Open Government Licence v3.0. Contains OS data © Crown copyright and database right 2026.</p>
+      <MapSources />
     </div>
   </Section>
 </Base>

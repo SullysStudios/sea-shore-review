@@ -1,9 +1,26 @@
 {
   "name": "Sea Shore Housing",
-  "tokens": "src/styles/global.css",
-  "motion": "src/styles/forma.css",
+  "tokens": "src/styles/tokens.css",
+  "motion": "src/styles/global.css",
   "composer": "docs/forma/sea-shore.json",
-  "palette": { "indigo": "#191858", "cyan": "#00abec", "highlight": "#5de6ff", "paper": "#ffffff", "ink": "#10101a" },
-  "typography": { "display": "Arial", "body": "Arial", "bodySize": "1.125rem", "lineHeight": 1.55 },
-  "breakpoints": ["639px", "48rem", "56rem", "64rem"]
+  "palette": {
+    "indigo": "#2c398b",
+    "cyan": "#00abed",
+    "highlight": "#72e2ff",
+    "paper": "#ffffff",
+    "ink": "#1c2140"
+  },
+  "typography": {
+    "display": "Arial",
+    "body": "Arial",
+    "bodySize": "1.125rem",
+    "lineHeight": 1.6
+  },
+  "breakpoints": [
+    "42rem",
+    "48rem",
+    "56rem",
+    "64rem",
+    "70rem"
+  ]
 }

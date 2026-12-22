@@ -1,6 +1,3 @@
----
-import Icon from './Icon.astro';
----
 <dialog class="room-view" aria-label="Enlarged room photos">
   <div class="viewer-tools">
     <button type="button" data-full hidden>Full screen</button>
@@ -13,8 +10,8 @@ import Icon from './Icon.astro';
   </figure>
   <div class="thumbnails" aria-label="Choose a photo" role="group"></div>
   <div class="browse">
-    <button type="button" data-back><Icon name="arrow" size={18} /> Previous</button>
-    <button type="button" data-forward>Next <Icon name="arrow" size={18} /></button>
+    <button type="button" data-back>Previous</button>
+    <button type="button" data-forward>Next</button>
   </div>
 </dialog>
 <script>
@@ -49,7 +46,7 @@ import Icon from './Icon.astro';
   .room-view::backdrop { background: rgb(5 8 25 / .97); }
   .room-view button {
     min-height: 44px; gap: .6rem; padding: .65rem 1rem; color: white;
-    border: 1px solid #ffffff45; border-radius: 3rem; background: #ffffff0c;
+    border: 1px solid #ffffff45; border-radius: var(--radius); background: #ffffff0c;
     transition: background .2s, border-color .2s, scale .18s;
   }
   .room-view button:active { scale: .96; }
@@ -75,12 +72,8 @@ import Icon from './Icon.astro';
   }
   .browse { display: flex; justify-content: center; gap: .8rem; margin-top: 1rem; }
   .browse button { min-width: min(8.75rem, 43vw); }
-  [data-back] :global(svg) { rotate: 180deg; }
-  .browse :global(svg) { color: var(--cyan); transition: translate .24s var(--ease); }
   @media (hover: hover) {
     .room-view button:hover { background: #56dfff1c; border-color: var(--cyan); }
-    [data-back]:hover :global(svg) { translate: -3px; }
-    [data-forward]:hover :global(svg) { translate: 3px; }
   }
   @media (max-height: 460px) {
     .exposure { --height: 52dvh; width: min(72vw, var(--height) * 4 / 3); }
@@ -90,6 +83,6 @@ import Icon from './Icon.astro';
     .browse { margin-top: .4rem; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .position::after, .room-view button, .browse :global(svg) { transition: none; }
+    .position::after, .room-view button { transition: none; }
   }
 </style>

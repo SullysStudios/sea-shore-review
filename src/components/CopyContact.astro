@@ -38,16 +38,15 @@ const { fact } = Astro.props;
 <style>
   .recipient { position: relative; display: inline-flex; align-items: center; max-width: 100%; gap: .4rem; vertical-align: middle; }
   .recipient :global(a) { overflow-wrap: anywhere; min-width: 0; }
-  .recipient :global(a[href^="mailto"]) { font-size: 1rem; }
   @media (max-width: 23rem) {
     .recipient:has(:global(a[href^="mailto"])) { flex-wrap: wrap; }
   }
-  button { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border: 1px solid currentColor; border-radius: 50%; }
+  button { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; color: var(--muted); }
   button:hover, .copied { background: var(--deep); color: white; }
   button :global(svg) { grid-area: 1/1; transition: scale var(--quick) var(--ease); }
   button:not(.copied) :global(svg:last-child), button.copied :global(svg:first-child) { scale: 0; }
   [role=status]:not(:empty) {
     position: absolute; bottom: 100%; right: 0; background: var(--deep); color: white;
-    padding: .32rem .7rem; border-radius: .6rem; font-size: .88rem; z-index: 1;
+    letter-spacing: 0; padding: .32rem .7rem; border-radius: .6rem; font-size: .88rem; z-index: 1;
   }
 </style>

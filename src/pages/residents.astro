@@ -8,58 +8,75 @@ import QuickExit from '../components/QuickExit.astro';
 import { adultSafeguarding, seaTeam } from '../data/helplines';
 import { handbook, houseRules, repairTargets } from '../data/handbook';
 import { site } from '../data/site';
-import '../styles/areas.css';
 ---
 <Base title="Resident help, repairs and complaints" description="Report an emergency repair, check repair times, get safeguarding help, read house rules or make a complaint to Sea Shore Housing.">
-  <PageHead title="Help for residents" lede="Report a repair, get urgent help or make a complaint." />
+  <PageHead title="Help for residents" lede="Report a repair, get urgent help or make a complaint.">
+    <nav class="on-page" aria-label="On this page">
+      <a href="#urgent">Urgent help</a>
+      <a href="#repairs">Report a repair</a>
+      <a href="#safeguarding">Worried about someone</a>
+      <a href="#rules">House rules</a>
+      <a href="#complaints">Make a complaint</a>
+    </nav>
+  </PageHead>
 
-  <nav class="wrap topic-links" aria-label="Help for residents">
-    <a href="#urgent">Urgent help</a>
-    <a href="#repairs">Report a repair</a>
-    <a href="#safeguarding">Worried about someone</a>
-    <a href="#rules">House rules</a>
-    <a href="#complaints">Make a complaint</a>
-  </nav>
+  <div class="sec">
+    <div class="wrap residents">
+      <div class="residents__guide">
+        <section aria-labelledby="urgent">
+          <h2 id="urgent">Urgent help</h2>
+          <div class="urgent"><p><strong>If someone is in immediate danger, call <a href="tel:999">999</a>.</strong></p><p>For emergency or out-of-hours repairs, call <Fact fact={site.urgent} />.</p></div>
+          <p style="margin-top:1rem">There are <a href="/help/">other help numbers</a> for mental health, domestic abuse, money and more.</p>
+        </section>
 
-  <section class="band resident-band">
-    <div class="wrap split split--wide-left" style="align-items:start">
-      <div class="resident-guide">
-        <h2 id="urgent">Urgent help</h2>
-        <div class="urgent" style="margin-top:0"><p><strong>If someone is in immediate danger, call <a href="tel:999">999</a>.</strong></p><p>For emergency or out-of-hours repairs, call <Fact fact={site.urgent} /></p></div>
-        <p><a href="/help/">Other help numbers: mental health, domestic abuse, money and more</a>.</p>
-
-        <h2 id="repairs">Report a repair</h2>
-        <p>Tell the Housing Team what needs repairing, where it is and whether anyone is at risk. Report emergency repairs immediately.</p>
-        <p>For routine repairs, call <Fact fact={site.phone} />.</p>
-        <h3>How quickly we aim to respond</h3>
-        <dl class="targets">
-          {repairTargets.map(([kind, text]) => <div><dt>{kind}</dt><dd>{text}</dd></div>)}
-        </dl>
-        <p class="source">These are targets from our customer handbook. Where the law sets a deadline for your home, we follow it.</p>
-        <details>
-          <summary>Damp, mould and pests</summary>
+        <section aria-labelledby="repairs">
+          <h2 id="repairs">Report a repair</h2>
+          <p>Tell the Housing Team what needs repairing, where it is and whether anyone is at risk. Report emergency repairs immediately.</p>
+          <p>For routine repairs, call <Fact fact={site.phone} />.</p>
+          <h3 style="margin:2rem 0 1rem">How quickly we aim to respond</h3>
+          <dl class="terms">
+            {repairTargets.map(([kind, text]) => <div><dt>{kind}</dt><dd>{text}</dd></div>)}
+          </dl>
+          <p class="small" style="margin-top:1.25rem">These are targets from our customer handbook. Where the law sets a deadline for your home, we follow it.</p>
+          <h3 style="margin-top:2rem">Damp, mould and pests</h3>
           <p>Report leaks, condensation that will not clear, damp patches or mould as soon as you see them. Do not paint over them. Report signs of mice, rats, cockroaches or bedbugs promptly, and help prepare your room for treatment if asked.</p>
-        </details>
+        </section>
 
-        <h2 id="safeguarding">Worried about someone’s safety</h2>
-        <p>This includes abuse, neglect, exploitation or coercion, to you or someone else. Speak to your support worker or the Housing Team on <Fact fact={site.phone} />. You can also go straight to the council:</p>
-        <LineList lines={adultSafeguarding} />
+        <section aria-labelledby="safeguarding">
+          <h2 id="safeguarding">Worried about someone’s safety</h2>
+          <p>This includes abuse, neglect, exploitation or coercion, to you or someone else. Speak to your support worker or the Housing Team on <Fact fact={site.phone} />. You can also go straight to the council.</p>
+          <div style="margin-top:1.75rem"><LineList lines={adultSafeguarding} /></div>
+        </section>
 
-        <h2 id="rules">House rules</h2>
-        <p>Your signed agreement sets out the conditions of your stay.</p>
-        <ul class="rule-list">
-          {houseRules.map(([title, text]) => <li><strong>{title}</strong><span>{text}</span></li>)}
-        </ul>
+        <section aria-labelledby="rules">
+          <h2 id="rules">House rules</h2>
+          <p>Your signed agreement sets out the conditions of your stay.</p>
+          <dl class="terms terms--two" style="margin-top:1.5rem">
+            {houseRules.map(([title, text]) => <div><dt>{title}</dt><dd>{text}</dd></div>)}
+          </dl>
+        </section>
 
-        <h2 id="complaints">Make a complaint</h2>
-        <p>You can complain by phone, email, in writing or in person. Making a complaint will not, by itself, affect the support you receive. Ask a member of staff or an independent advice service if you need help putting it in writing.</p>
-        <p>You can also contact Birmingham City Council’s Supported Exempt Accommodation team, which can speak up for you if there is a problem with your provider: <a href={`mailto:${seaTeam.email}`}>{seaTeam.email}</a> (<a href={seaTeam.source} rel="noreferrer">council page</a>).</p>
-        <p>Use the numbers on this page. Some documents still list older office contacts. Read our <a href="/documents/complaints-policy-and-procedure.pdf" download>complaints policy and procedure (PDF)</a>, the <a href={handbook} download>customer handbook (PDF)</a> and our other <a href="/policies/">policies and procedures</a>.</p>
-        <p><a href="/support/#moving-on">Moving on and moving out</a>.</p>
+        <section aria-labelledby="complaints">
+          <h2 id="complaints">Make a complaint</h2>
+          <p>You can complain by phone, email, in writing or in person. Making a complaint will not, by itself, affect the support you receive. Ask a member of staff or an independent advice service if you need help putting it in writing.</p>
+          <p>You can also contact Birmingham City Council’s Supported Exempt Accommodation team, which can speak up for you if there is a problem with your provider. Email <a class="long" href={`mailto:${seaTeam.email}`}>{seaTeam.email}</a> or see the <a href={seaTeam.source} rel="noreferrer">council page</a>.</p>
+          <p>Read our <a href="/documents/complaints-policy-and-procedure.pdf" download>complaints policy and procedure (PDF)</a>, the <a href={handbook} download>customer handbook (PDF)</a> and our other <a href="/policies/">policies and procedures</a>. Some documents still list older office contacts, so use the numbers on this page.</p>
+          <p>If you are leaving, read about <a href="/support/#moving-on">moving on and moving out</a>.</p>
+        </section>
       </div>
-      <ContactRoutes heading="Contact the team" />
+      <aside class="residents__contact"><ContactRoutes heading="Contact the team" /></aside>
     </div>
-  </section>
+  </div>
 
   <QuickExit slot="safety" />
 </Base>
+<style>
+  .residents { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 3rem 7vw; align-items: start; }
+  .residents__guide > section + section { margin-top: clamp(3.5rem, 6vw, 6rem); }
+  .residents__contact { position: sticky; top: 7rem; }
+  .residents__contact :global(h2) { font-size: 1.6rem; }
+  .residents__contact :global(dd) { font-size: 1.6rem; }
+  .residents__contact :global(dd.is-email) { font-size: 1.05rem; letter-spacing: 0; }
+  .long { overflow-wrap: anywhere; }
+  @media (max-width: 60rem) { .residents { grid-template-columns: minmax(0, 1fr); } .residents__contact { position: static; } }
+</style>

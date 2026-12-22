@@ -29,43 +29,35 @@ const groups: { title: string; items: Item[] }[] = [
 ---
 <Base title="Supported housing questions and answers" description="Find answers about applying for supported housing, costs, benefits, viewings, visitors, house rules, repairs and appeals.">
   <PageHead title="Housing questions" lede="Find answers about applying, moving in and living with us." />
-  <section class="band">
-    <div class="wrap faq" data-answers data-fx="accordion">
-      <div class="faq-search">
-        <label hidden>Search questions <input type="search" placeholder="Try repairs, costs or visitors" autocomplete="off" /></label>
-        <button class="clear-search" type="button" hidden>Clear search</button>
+  <div class="sec">
+    <div class="wrap columns" data-answers>
+      <div class="search">
+        <label class="label" hidden>Search questions <input type="search" placeholder="Try repairs, costs or visitors" autocomplete="off" /></label>
+        <button class="button button--quiet" type="button" hidden data-clear>Clear search</button>
         <output class="visually-hidden"></output>
-        <p>Can’t find your answer? <a href={site.phone.href}>Call {site.phone.value}</a></p>
+        <p>Can’t find your answer? Call <a href={site.phone.href}>{site.phone.value}</a>.</p>
       </div>
       <div>
         <p hidden role="status">No matching questions. Try another word or <a href="/contact/">contact us</a>.</p>
         {groups.map((g) => (
-          <section data-group>
+          <section class="faq" data-group>
             <h2>{g.title}</h2>
             {g.items.map((item) => (
               <details>
                 <summary>{item.q}</summary>
-                <div class="faq-body"><p>{item.a}</p><p><a href={item.href}>{item.link}</a></p></div>
+                <div class="faq-body"><p>{item.a} <a href={item.href}>{item.link}</a></p></div>
               </details>
             ))}
           </section>
         ))}
       </div>
     </div>
-  </section>
+  </div>
 </Base>
 <style>
-  .faq { display: grid; gap: 2rem 5vw; align-items: start; }
-  .faq-search { background: var(--honey); border-radius: var(--curve); padding: clamp(1rem, 2vw, 2rem); }
-  .faq-search input { max-width: 100%; }
-  .faq-search p { font-size: 1rem; }
-  .faq-search a { font-weight: bold; white-space: nowrap; }
-  [data-group] h2 { font-size: 1.8rem; margin-bottom: 1rem; }
-  [data-group]:not([hidden]) + [data-group] { margin-top: 2.5rem; }
-  @media (min-width: 55rem) {
-    .faq { grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); }
-    .faq-search { position: sticky; top: 2rem; }
-  }
+  .search > * + * { margin-top: 1rem; }
+  [data-group]:not([hidden]) + [data-group] { margin-top: 3rem; }
+  @media (min-width: 56rem) { .search { position: sticky; top: 2rem; } }
 </style>
 <script>
   // Swayform FAQ filtering preserves the open state of each answer.
@@ -76,7 +68,7 @@ const groups: { title: string; items: Item[] }[] = [
     const empty = answers.querySelector<HTMLElement>('p[role=status]')!;
     const entries = Array.from(answers.querySelectorAll('details'));
     label.hidden = false;
-    const clear = answers.querySelector('.clear-search') as HTMLButtonElement;
+    const clear = answers.querySelector('[data-clear]') as HTMLButtonElement;
     clear.onclick = () => {
       input.value = '';
       input.dispatchEvent(new Event('input'));

@@ -1,16 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
 import { nav } from '../data/site';
 ---
 <Base title="Page not found" noindex>
-  <section class="lost"><div class="wrap">
-    <strong>404</strong>
-    <h1>Page not found</h1>
-    <p>Check the address or choose where you want to go.</p>
-    <nav class="topic-links" aria-label="Other pages">
-      {nav.map(item => <a href={item.href}>{item.label}</a>)}
-      <a href="/">Home</a>
-      <a href="/residents/#repairs">Report a repair</a>
-    </nav>
-  </div></section>
+  <PageHead title="Page not found" lede="Check the address, or choose where you want to go." />
+  <nav class="sec" aria-label="Other pages">
+    <ul class="wrap big-links">
+      {nav.map(item => <li><a href={item.href}>{item.label}</a></li>)}
+      <li><a href="/residents/#repairs">Report a repair</a></li>
+    </ul>
+  </nav>
 </Base>

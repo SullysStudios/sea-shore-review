@@ -1,25 +1,28 @@
 :root {
+  /* Arial matches the lettering in the Sea Shore logo. */
   --body: Arial, Helvetica, sans-serif;
-  --display: var(--body);
+
   --indigo: #2c398b;
-  --deep: #1f2937;
+  --deep: #171d49;
   --blue: #00699a;
   --cyan: #00abed;
   --foam: #72e2ff;
-  --ink: #1f2937;
-  --muted: #464859;
-  --mist: #eef9ff;
-  --paper: #fff;
+  --ink: #1c2140;
+  --muted: #50566f;
+  --mist: #f0f5fa;
   --white: #fff;
-  --brand-shade: #2c398b;
   --error: #a21c37;
-  --blush: #fff2ec;
+  --blush: #fff1ec;
   --rust: #882b22;
-  --honey: #faf6eb;
-  --rule: #d9dce8;
-  --shadow: rgb(15 18 71 / .1);
-  --fx-dur: 240ms;
-  --gutter: max(6.4vw, (100% - 80rem) / 2);
-  --section: clamp(2.5rem, 4.5vw, 4.5rem);
-  --curve: .5rem;
+  --draft: #fbf0cf;
+  --shadow: rgb(23 29 73 / .12);
+
+  --edge-min: 6.4vw;
+  --gutter: max(var(--edge-min), (100% - 80rem) / 2);
+  --section: clamp(3.5rem, 7vw, 7rem);
+  --radius: .5rem;
+
+  --quick: 200ms;
+  --settle: 480ms;
+  --ease: cubic-bezier(.33, 0, .2, 1);
 }

@@ -5,7 +5,6 @@ import Logo from '../components/Logo.astro';
 import { locations } from '../data/areas';
 import { areaGuides, areaSlug, checkedOn } from '../data/nearby';
 import { site } from '../data/site';
-import '../styles/areas.css';
 
 const rows = locations.map((l) => ({ miles: l.miles, ...areaGuides.find((g) => g.slug === areaSlug(l.name))! }));
 ---
@@ -25,16 +24,16 @@ const rows = locations.map((l) => ({ miles: l.miles, ...areaGuides.find((g) => g
     <div class="sheet__cols">
       <section>
         <h2>Who can apply</h2>
-        <ul>
+        <ul class="bullets">
           <li>Adults aged 18 and over in Birmingham who need support with housing.</li>
           <li>Check benefit requirements with the team.</li>
         </ul>
         <h2>Cost to the resident</h2>
-        <ul><li>Ask about rent or licence fees, any service charge, deposit and benefit cover.</li></ul>
+        <ul class="bullets"><li>Ask about rent or licence fees, any service charge, deposit and benefit cover.</li></ul>
       </section>
       <section>
         <h2>How to refer</h2>
-        <ol>
+        <ol class="bullets">
           <li>Ideally through Birmingham City Council’s housing service. Direct referrals are sent to the council to confirm.</li>
           <li>Call us first to agree a secure way to share information.</li>
           <li>We assess needs and risks with the applicant.</li>
@@ -44,20 +43,20 @@ const rows = locations.map((l) => ({ miles: l.miles, ...areaGuides.find((g) => g
     </div>
 
     <h2 id="areas-h">Our areas</h2>
-    <table class="sheet__table" aria-labelledby="areas-h">
+    <table class="compare" aria-labelledby="areas-h">
       <thead><tr><th scope="col">Area</th><th scope="col">City centre</th><th scope="col">Nearest station</th><th scope="col">Jobcentre Plus</th></tr></thead>
       <tbody>
         {rows.map((r) => (
           <tr>
             <th scope="row">{r.name}</th>
-            <td>{r.miles.toFixed(1)} mi</td>
-            <td>{r.rail[0].name}, {r.rail[0].miles.toFixed(1)} mi</td>
-            <td>{r.jobcentre.name}, {r.jobcentre.miles.toFixed(1)} mi</td>
+            <td data-label="City centre">{r.miles.toFixed(1)} mi</td>
+            <td data-label="Nearest station">{r.rail[0].name}, {r.rail[0].miles.toFixed(1)} mi</td>
+            <td data-label="Jobcentre Plus">{r.jobcentre.name}, {r.jobcentre.miles.toFixed(1)} mi</td>
           </tr>
         ))}
       </tbody>
     </table>
-    <p class="source">Straight-line distances from the middle of each area, checked {checkedOn.label}. Room availability changes: please call. We never publish addresses.</p>
+    <p class="small" style="margin-top:1rem">Straight-line distances from the middle of each area, checked {checkedOn.label}. Room availability changes: please call. We never publish addresses.</p>
   </div>
 </Base>
 <script>

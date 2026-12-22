@@ -1,69 +1,53 @@
 ---
-import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import Section from '../components/Section.astro';
-import Icon from '../components/Icon.astro';
+import AreaLinks from '../components/AreaLinks.astro';
 import { homeTypes, mission, services } from '../data/handbook';
-import { areaGuides } from '../data/nearby';
-import { company, site } from '../data/site';
+import { company } from '../data/site';
 import lounge from '../assets/rooms/lounge-2.jpg';
-import '../styles/areas.css';
 ---
 <Base title="About our supported housing in Birmingham" description="Learn how Sea Shore Housing supports adults in Birmingham, the types of home we offer, how we work and where to find our policies.">
-  <PageHead title="About us" lede="Supported housing for adults in Birmingham." />
+  <PageHead title="About us" lede="Supported housing for adults in Birmingham." photo={{ src: lounge, alt: 'A large carpeted lounge with two sofas, an armchair and doors to the garden.', note: 'Example shared lounge' }} />
 
   <Section labelledby="mission-h">
-    <div class="split-photo">
+    <div class="columns">
+      <h2 id="mission-h">Our mission</h2>
       <div>
-        <h2 id="mission-h">Our mission</h2>
-        <p class="mission">{mission}</p>
+        <p class="lead">{mission}</p>
         <p>We arrange viewings, move-ins and repairs, and help people understand the paperwork involved in moving.</p>
       </div>
-      <figure class="split-photo__fig">
-        <div class="frame frame--deep"><Picture src={lounge} alt="A shared lounge" formats={['avif', 'webp']} widths={[500, 800, 1100]} sizes="(min-width: 92rem) 600px, (min-width: 48rem) 42vw, 92vw" loading="eager" decoding="async" /></div>
-        <figcaption class="fig">Example shared lounge</figcaption>
-      </figure>
     </div>
   </Section>
 
-  <Section labelledby="offer-h" tone="sand">
-    <div class="index-split index-split--tight">
+  <Section labelledby="offer-h" tone="mist">
+    <div class="columns">
+      <h2 id="offer-h">What we offer</h2>
       <div>
-        <h2 id="offer-h">What we offer</h2>
-        <ul class="ticks">{services.map((s) => <li><Icon name="check" size={18} />{s}</li>)}</ul>
-      </div>
-      <div>
-        <h3>Types of home</h3>
-        <ul class="ticks">{homeTypes.map((s) => <li><Icon name="home" size={18} />{s}</li>)}</ul>
+        <ul class="bullets">{services.map((s) => <li>{s}</li>)}</ul>
+        <h3 style="margin-top:2.25rem">Types of home</h3>
+        <ul class="bullets" style="margin-top:.75rem">{homeTypes.map((s) => <li>{s}</li>)}</ul>
       </div>
     </div>
   </Section>
 
   <Section labelledby="where-h">
-    <div class="sec__head"><h2 id="where-h">Where we work</h2><p>Eight areas of Birmingham. We never publish property addresses.</p></div>
-    <ul class="chips">{areaGuides.map((g) => <li><a href={`/areas/${g.slug}/`}>{g.name}</a></li>)}</ul>
-  </Section>
-
-  <Section labelledby="standards-h" tone="sand">
-    <div class="index-split index-split--tight">
+    <div class="columns">
+      <h2 id="where-h">Where we work</h2>
       <div>
-        <h2 id="standards-h">How we work</h2>
-        <p>Our policies explain how we assess referrals, keep people safe and handle complaints.</p>
-        <p>Sea Shore Housing is run by {company.name}. <a href={company.register} rel="noreferrer">View company {company.number} on Companies House</a>.</p>
+        <p>We have homes in eight areas of Birmingham. We never publish property addresses.</p>
+        <div style="margin-top:1.25rem"><AreaLinks /></div>
       </div>
-      <ul class="link-index">
-        <li><a href="/policies/"><Icon name="file" /> Policies and procedures <Icon name="arrow" class="link-index__arrow" /></a></li>
-        <li><a href="/residents/#complaints"><Icon name="chat" /> Make a complaint <Icon name="arrow" class="link-index__arrow" /></a></li>
-        <li><a href="/refer-someone/"><Icon name="people" /> Refer someone <Icon name="arrow" class="link-index__arrow" /></a></li>
-      </ul>
     </div>
   </Section>
 
-  <Section labelledby="cta-h">
-    <div class="prop-cta">
-      <div><h2 id="cta-h">Talk to us</h2><p>For housing, referrals or anything else.</p></div>
-      <a class="button" href={site.phone.href}>Call {site.phone.value} <Icon name="arrow" size={20} /></a>
+  <Section labelledby="standards-h" class="sec--follow">
+    <div class="columns">
+      <h2 id="standards-h">How we work</h2>
+      <div>
+        <p>Our <a href="/policies/">policies and procedures</a> explain how we <a href="/refer-someone/">assess referrals</a>, keep people safe and <a href="/residents/#complaints">handle complaints</a>.</p>
+        <p>Sea Shore Housing is run by {company.name}. <a href={company.register} rel="noreferrer">View company {company.number} on Companies House</a>.</p>
+      </div>
     </div>
   </Section>
 </Base>

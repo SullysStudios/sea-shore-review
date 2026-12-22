@@ -1,14 +1,7 @@
 ---
-interface Props {
-  labelledby: string;
-  tone?: 'paper' | 'sand' | 'navy';
-  class?: string;
-}
-const { labelledby, tone = 'paper', class: className } = Astro.props;
+interface Props { labelledby: string; tone?: 'white' | 'mist'; class?: string }
+const { labelledby, tone = 'white', class: className } = Astro.props;
 ---
-<section class:list={['sec', `sec--${tone}`, className]} aria-labelledby={labelledby}>
-  <div class="wrap sec__grid">
-    <div class="sec__body"><slot /></div>
-  </div>
-  <slot name="after" />
+<section class:list={['sec', tone === 'mist' && 'sec--mist', className]} aria-labelledby={labelledby}>
+  <div class="wrap"><slot /></div>
 </section>

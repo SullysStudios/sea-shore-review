@@ -2,6 +2,8 @@
 
 Date: 8 December 2026 · Status: **Accepted**. Supersedes ADR-003's "deferred/rejected" entries for GSAP, ScrollTrigger and Lenis, and its "CSS only" motion approach.
 
+**Update, 22 December 2026:** GSAP and the sample photos described here are no longer used. The homepage tour runs on Lenis and `src/scripts/home-walk.ts`. See `DESIGN.md`.
+
 ## Decision
 
 The owner asked for GSAP website animation with full-screen image transitions, full-screen cinematic photography, page transitions, Lenis smooth scrolling, circular image reveals and fade-and-blur transitions. The owner chose **labelled sample photos** until approved SeaShoreHousing photos exist.

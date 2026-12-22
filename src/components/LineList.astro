@@ -7,8 +7,8 @@ const { lines } = Astro.props;
 <ul class="lines">
   {lines.map((l) => (
     <li>
+      <a href={tel(l.number)}>{l.number}</a>
       <div><strong>{l.name}</strong><span>{l.when}</span></div>
-      <a class="lines__number" href={tel(l.number)}>{l.number}</a>
     </li>
   ))}
 </ul>

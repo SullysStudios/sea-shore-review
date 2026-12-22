@@ -19,7 +19,7 @@ const defaults = [
 const { photos = defaults, label = 'Photos of rooms in our homes' } = Astro.props;
 ---
 <div class="gallery" data-gallery>
-  <ul class="gallery__track" tabindex="0" aria-label={label}>
+  <ul class:list={['gallery__track', Astro.props.photos && 'gallery__track--many']} tabindex="0" aria-label={label}>
     {photos.map((p) => {
       const landscape = p.img.width > p.img.height;
       return (

@@ -1,0 +1,8 @@
+---
+import { areaGuides } from '../data/nearby';
+interface Props { except?: string }
+const { except } = Astro.props;
+---
+<ul class="area-links">
+  {areaGuides.filter((g) => g.slug !== except).map((g) => <li><a href={`/areas/${g.slug}/`}>{g.name}</a></li>)}
+</ul>

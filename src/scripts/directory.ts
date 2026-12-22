@@ -22,11 +22,11 @@ for (const list of document.querySelectorAll<HTMLOListElement>('[data-directory]
     active?.classList.remove('previewing');
     active = link;
     link.classList.add('previewing');
-    const photo = link.querySelector('.prop-index__photo')!.cloneNode(true) as HTMLElement;
+    const photo = link.querySelector('.photo')!.cloneNode(true) as HTMLElement;
     const image = photo.querySelector('img');
     if (image) image.loading = 'eager';
     const caption = document.createElement('figcaption');
-    caption.textContent = link.querySelector('.prop-index__title')!.textContent;
+    caption.textContent = link.querySelector('.rooms__name')!.textContent;
     const previous = preview.querySelector('img');
     preview.replaceChildren(photo, caption);
     if (previous) revealStrips(photo, previous, direction);

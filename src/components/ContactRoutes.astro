@@ -1,21 +1,18 @@
 ---
 import CopyContact from './CopyContact.astro';
-import Icon from './Icon.astro';
 import { site } from '../data/site';
-interface Props { heading?: string; level?: 2 | 3 }
-const { heading = 'Contact us', level = 2 } = Astro.props;
+interface Props { heading?: string }
+const { heading = 'Contact us' } = Astro.props;
 const id = `contact-${heading.toLowerCase().replace(/[^a-z]+/g, '-')}`;
 ---
-<section class="contact-card" aria-labelledby={id}>
-  {level === 2 ? <h2 id={id}>{heading}</h2> : <h3 id={id}>{heading}</h3>}
-  <dl>
-    <div><dt><Icon name="phone" /> Enquiries, referrals and routine repairs</dt><dd><CopyContact fact={site.phone} /></dd></div>
-    <div><dt><Icon name="mail" /> Email for current tenants only</dt><dd><CopyContact fact={site.email} /></dd></div>
+<section aria-labelledby={id}>
+  <h2 id={id}>{heading}</h2>
+  <dl class="contacts">
+    <div><dt>Enquiries, referrals and routine repairs</dt><dd><CopyContact fact={site.phone} /></dd></div>
+    <div class="is-urgent">
+      <dt>Emergency and out-of-hours repairs</dt>
+      <dd><CopyContact fact={site.urgent} /><p>Report emergencies straight away. We aim to respond the same day. If someone is in immediate danger, call <a href="tel:999">999</a>.</p></dd>
+    </div>
+    <div><dt>Email, for current tenants only</dt><dd class="is-email"><CopyContact fact={site.email} /></dd></div>
   </dl>
-  <div class="urgent">
-    <strong>Emergency and out-of-hours repairs</strong>
-    <p><CopyContact fact={site.urgent} /></p>
-    <p>Report emergencies straight away. We aim to respond the same day.</p>
-    <p>If someone is in immediate danger, call <a href="tel:999">999</a>.</p>
-  </div>
 </section>

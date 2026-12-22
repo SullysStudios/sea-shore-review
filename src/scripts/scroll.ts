@@ -54,10 +54,3 @@ document.addEventListener('click', event => {
   target.focus({ preventScroll: true });
   scrollPage(target);
 });
-
-document.querySelector('button.footer-top')?.addEventListener('click', event => {
-  if (!smooth) return;
-  event.stopImmediatePropagation();
-  document.getElementById('main')?.focus({ preventScroll: true });
-  scrollPage(0, 0.8);
-}, true);

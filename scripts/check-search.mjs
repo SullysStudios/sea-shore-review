@@ -34,7 +34,7 @@ try {
       url: document.querySelector('meta[property="og:url"]')?.content,
       image: document.querySelector('meta[property="og:image"]')?.content,
       schema: Array.from(document.querySelectorAll('script[type="application/ld+json"]'), el => JSON.parse(el.textContent)),
-      draft: !!document.querySelector('.prop-draft-note'),
+      draft: !!document.querySelector('.draft'),
     }));
     if (!release || noindexPaths.includes(path)) {
       assert.equal(head.robots, 'noindex', path);

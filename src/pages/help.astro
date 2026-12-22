@@ -2,19 +2,17 @@
 // Public signposting. Numbers live in data/helplines.ts with their sources.
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
-import Section from '../components/Section.astro';
 import LineList from '../components/LineList.astro';
 import QuickExit from '../components/QuickExit.astro';
 import Fact from '../components/Fact.astro';
 import { abuse, adultSafeguarding, checkedOn, homeless, money, wellbeing } from '../data/helplines';
 import { site } from '../data/site';
-import '../styles/areas.css';
 
 const groups = [
   { id: 'homeless', title: 'Nowhere to stay', intro: 'The council may be able to offer temporary accommodation if you are 25 or over, or 18 to 24 with dependent children. If you are 24 or under and have no children, contact St Basils instead.', lines: homeless },
   { id: 'abuse', title: 'Domestic abuse', intro: 'If someone may be checking your phone or computer, use a safer device if you can.', lines: abuse },
   { id: 'safeguarding', title: 'Worried about an adult’s safety', intro: 'For abuse, neglect or exploitation of an adult who needs care and support.', lines: adultSafeguarding },
-  { id: 'wellbeing', title: 'Someone to talk to, health and police', intro: '', lines: wellbeing },
+  { id: 'wellbeing', title: 'Health, police and someone to talk to', intro: '', lines: wellbeing },
   { id: 'money', title: 'Money and benefits', intro: '', lines: money },
 ];
 const sources = new Map<string, string[]>();
@@ -23,43 +21,48 @@ for (const line of groups.flatMap((group) => group.lines)) {
 }
 ---
 <Base title="Birmingham homelessness and crisis helplines" description="Find phone numbers for emergency housing in Birmingham, domestic abuse support, adult safeguarding, mental health and debt advice.">
-  <PageHead title="Help and useful numbers" lede="Birmingham helplines for housing, safety, health and money worries." />
+  <PageHead title="Help and useful numbers" lede="Birmingham helplines for housing, safety, health and money worries. These services are run by other organisations, not by Sea Shore Housing.">
+    <nav class="on-page" aria-label="On this page">
+      {groups.map((g) => <a href={`#${g.id}`}>{g.title}</a>)}
+    </nav>
+  </PageHead>
 
-  <div class="wrap">
-    <div class="urgent">
-      <p><strong>If someone is in immediate danger, call <a href="tel:999">999</a>.</strong></p>
-      <p>For emergency and out-of-hours repairs, call <Fact fact={site.urgent} /></p>
-    </div>
-    <p style="margin-top:1rem">The services below are run by other organisations, not by Sea Shore Housing.</p>
-  </div>
-
-  <nav class="wrap topic-links" aria-label="On this page">
-    {groups.map((g) => <a href={`#${g.id}`}>{g.title}</a>)}
-  </nav>
-
-  {groups.map((g, i) => (
-    <Section labelledby={`${g.id}-h`} tone={i % 2 ? 'sand' : 'paper'} class="help-group">
-      <div id={g.id} class="help-group__grid">
-        <div>
-          <h2 id={`${g.id}-h`}>{g.title}</h2>
-          {g.intro && <p>{g.intro}</p>}
-        </div>
-        <LineList lines={g.lines} />
+  <div class="sec">
+    <div class="wrap help">
+      <div class="urgent">
+        <p><strong>If someone is in immediate danger, call <a href="tel:999">999</a>.</strong></p>
+        <p>If you live with us and need an emergency or out-of-hours repair, call <Fact fact={site.urgent} />.</p>
       </div>
-    </Section>
-  ))}
 
-  <Section labelledby="about-h">
-    <h2 id="about-h">About these numbers</h2>
-    <p>We checked each one on the organisation’s own website on <time datetime={checkedOn.iso}>{checkedOn.label}</time>. Tell us if one has changed.</p>
-    <details>
-      <summary>Where each number comes from</summary>
-      <ul class="ruled-list">
-        {[...sources].map(([url, names]) => <li><a href={url} rel="noreferrer">{names.join(' · ')}</a></li>)}
-      </ul>
-    </details>
-    <p>“Leave this site” opens a weather page. It does not delete your history. If JavaScript is off, Back can return to this page.</p>
-  </Section>
+      {groups.map((g) => (
+        <section id={g.id} class="columns" aria-labelledby={`${g.id}-h`}>
+          <div>
+            <h2 id={`${g.id}-h`}>{g.title}</h2>
+            {g.intro && <p>{g.intro}</p>}
+          </div>
+          <LineList lines={g.lines} />
+        </section>
+      ))}
+
+      <section class="columns" aria-labelledby="about-h">
+        <h2 id="about-h">About these numbers</h2>
+        <div class="stack">
+          <p>We checked each one on the organisation’s own website on <time datetime={checkedOn.iso}>{checkedOn.label}</time>. Tell us if one has changed.</p>
+          <p>“Leave this site” opens a weather page. It does not delete your history. If JavaScript is off, Back can return to this page.</p>
+          <details class="note">
+            <summary>Where each number comes from</summary>
+            <ul class="plain">
+              {[...sources].map(([url, names]) => <li><a href={url} rel="noreferrer">{names.join(', ')}</a></li>)}
+            </ul>
+          </details>
+        </div>
+      </section>
+    </div>
+  </div>
 
   <QuickExit slot="safety" />
 </Base>
+<style>
+  .help > * + * { margin-top: clamp(3.5rem, 6vw, 6rem); }
+  .help h2 { font-size: clamp(1.7rem, 2.6vw, 2.5rem); }
+</style>
