@@ -80,11 +80,14 @@ for (const dialog of document.querySelectorAll<HTMLDialogElement>('.room-view'))
     face.appendChild(photo);
     return { face, photo, source };
   }
-  function describe() {
+  function describe(animate = false) {
     const name = links[active].closest('li')!.querySelector('figcaption, .prop-index__title')!.textContent;
     caption.textContent = name + ' · ' + (active + 1) + ' of ' + links.length;
     buttons.forEach((button, i) => button.ariaPressed = String(i === active));
-    thumbs.scrollLeft = buttons[active].offsetLeft - (thumbs.clientWidth - buttons[active].offsetWidth) / 2;
+    thumbs.scrollTo({
+      left: buttons[active].offsetLeft - (thumbs.clientWidth - buttons[active].offsetWidth) / 2,
+      behavior: animate && !reduced.matches ? 'smooth' : 'instant',
+    });
     position.style.setProperty('--index', String(active));
   }
   function reset() {
@@ -109,7 +112,7 @@ for (const dialog of document.querySelectorAll<HTMLDialogElement>('.room-view'))
       try { await photo.decode(); } catch { photo.src = source.currentSrc || source.src; }
       if (session !== generation || !dialog.open) return;
       active = index;
-      describe();
+      describe(true);
       if (!reduced.matches && typeof stage.animate === 'function') {
         previous.ariaHidden = 'true';
         stage.appendChild(face);

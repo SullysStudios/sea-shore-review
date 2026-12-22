@@ -18,7 +18,7 @@ function mount(root: HTMLElement) {
   const callPlate = one('[data-scene="call"] .walk-plate');
   const street = streetPlate.querySelector<HTMLElement>('.walk-street');
   const door = street?.querySelector<HTMLElement>('.door-leaf');
-  const threshold = street?.querySelector<HTMLElement>('.threshold');
+  const threshold = streetPlate.querySelector<HTMLElement>('.threshold');
   const rooms = all('[data-scene="rooms"] .walk-plate > *');
   const windowPlate = one('[data-scene="next"] .walk-plate');
   const steps = all<HTMLButtonElement>('.walk-steps button');
@@ -37,6 +37,7 @@ function mount(root: HTMLElement) {
   let destination: number | undefined;
   let last = -1;
   let selectedRoom = 0;
+  let leavingTour = false;
   // Focusing a link in the sticky tour can scroll the page before its click fires.
   let chosenRoom: number | undefined;
   function followScroll() { chosenRoom = undefined; }
@@ -50,7 +51,7 @@ function mount(root: HTMLElement) {
   function draw() {
     frame = 0;
     const t = 4 * clamp((scrollY - start) / (4 * unit));
-    if (last === t) return;
+    if (last === t || leavingTour) return;
     last = t;
     const active = t < .5 ? 0 : t < 1.5 ? 1 : t < 3.55 ? 2 : 3;
     const room = t < 2.275 ? 0 : t < 2.825 ? 1 : 2;
@@ -82,26 +83,31 @@ function mount(root: HTMLElement) {
       step.style.setProperty('--fill', String(active === 3 ? 1 : f));
     });
 
-    const entry = still ? Number(active > 1) : ramp(1.29, 1.72, t);
+    const entry = still ? Number(active > 1) : ramp(1.48, 1.94, t);
     const exit = still ? Number(active === 3) : ramp(3.23, 3.87, t);
     // A standalone call plate can replace the shared street/door composition.
     const call = callPlate.hasAttribute('data-shared-street') ? 0 : still ? Number(active === 1) : ramp(.2, .8, t);
-    streetPlate.style.opacity = String((1 - entry) * (1 - call));
+    streetPlate.style.opacity = String(entry === 1 ? 0 : 1 - call);
     callPlate.style.opacity = String(call * (1 - entry));
     if (street && door && threshold) {
-      const open = still ? 0 : ramp(1, 1.47, t);
-      const push = still ? (active ? 1.55 : 1) : 1 + .69 * ramp(0, 1.1, t) + 1.17 * ramp(1, 1.81, t);
+      street.style.opacity = String(1 - entry);
+      const open = still ? 0 : ramp(.88, 1.48, t);
+      const push = still ? (active ? 1.55 : 1) : 1 + .69 * ramp(0, 1.1, t) + 1.17 * ramp(1.2, 1.95, t);
       street.style.transform = `translate3d(0,0,0) scale(${push})`;
-      door.style.transform = `rotateY(${open * 88}deg)`;
-      threshold.style.opacity = "1";
+      door.style.transform = `rotateY(${open * 90}deg)`;
+      door.style.setProperty('--swing', String(open));
     }
     // Composite each incoming layer over the previous opaque layer.
     rooms.forEach((plate, i) => {
       const fade = i === 0 ? entry : ramp(roomStops[i] - .47, roomStops[i] - .08, t);
       const covered = i === 2 ? exit === 1 : t >= roomStops[i + 1];
-      plate.style.opacity = String(still ? Number(active === 2 && room === i) : covered ? 0 : fade);
+      // The same lounge already fills the opening. Fade only the facade.
+      const behindDoor = i === 0 && threshold && entry < 1;
+      const opacity = covered || behindDoor ? 0 : fade;
+      plate.style.opacity = String(still ? Number(active === 2 && room === i) : opacity);
       const depth = clamp((t - roomStops[i] + .5) / 1.2);
       plate.style.transform = still ? '' : `translate3d(${-2 * depth}%,0,0) scale(${1 + depth * .13})`;
+      if (i === 0 && threshold) threshold.style.transform = plate.style.transform;
     });
     windowPlate.style.opacity = String(exit);
     windowPlate.style.transform = still ? '' : `scale(${1 + .19 * (1 - ramp(3.16, 4, t))})`;
@@ -123,6 +129,10 @@ function mount(root: HTMLElement) {
   }
 
   function interrupt() {
+    if (leavingTour) {
+      leavingTour = false;
+      draw();
+    }
     destination = undefined;
     focusScene = false;
   }
@@ -151,8 +161,7 @@ function mount(root: HTMLElement) {
     const i = sequence.indexOf(position) + direction;
     if (i >= sequence.length) {
       interrupt();
-      gallery.focus({ preventScroll: true });
-      scrollPage(gallery);
+      visitGallery();
     } else if (i >= 0) go(sequence[i]);
   }
 
@@ -166,12 +175,25 @@ function mount(root: HTMLElement) {
   };
   steps.forEach((button, i) => button.onclick = event => go(stops[i], event.detail === 0));
   picker.forEach((button, i) => button.onclick = () => go(roomStops[i]));
-  one('[data-scene="rooms"] a').addEventListener('click', event => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    const index = [2, 1, 0][chosenRoom ?? selectedRoom];
-    followScroll();
-    document.querySelector('[data-gallery]')?.dispatchEvent(new CustomEvent('show-photo', { detail: index }));
-  });
+  function visitGallery(index?: number) {
+    // Keep the chosen scene in place while the jump passes the other chapters.
+    leavingTour = true;
+    if (index !== undefined) {
+      document.querySelector('[data-gallery]')?.dispatchEvent(new CustomEvent('show-photo', { detail: index }));
+    }
+    gallery.focus({ preventScroll: true });
+    scrollPage(gallery, .72, interrupt);
+  }
+  for (const link of all<HTMLAnchorElement>('a[href="#homes-h"]')) {
+    link.onclick = event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (location.hash !== '#homes-h') history.pushState(null, '', '#homes-h');
+      const index = link.closest('[data-scene="rooms"]') ? [2, 1, 0][chosenRoom ?? selectedRoom] : undefined;
+      followScroll();
+      visitGallery(index);
+    };
+  }
   prev.onclick = () => advance(-1);
   next.onclick = () => advance(1);
   root.addEventListener('keydown', e => {

@@ -25,10 +25,10 @@ const steps = ['Welcome', 'How it works', 'Rooms', 'Next step'];
   <div class="walk-stage">
     <div class="walk-scene" data-scene="welcome">
       <div class="walk-plate" aria-hidden="true">
+        <img class="threshold" src={lounge.src} alt="" decoding="async" />
         <div class="walk-street">
           <img class="street-view" src={street.src} width={street.width} height={street.height} alt="" fetchpriority="high" />
           <div class="doorway">
-            <img class="threshold" src={lounge.src} alt="" decoding="async" />
             <div class="door-leaf">
               <img src={street.src} alt="" />
               <div class="door-badge"><Logo id="door-logo" /></div>

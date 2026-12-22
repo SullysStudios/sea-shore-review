@@ -34,12 +34,24 @@ body:has(.walk) .site-header { position: sticky; top: var(--notice); }
   position: absolute; width: max(100cqw, 177.684cqh); aspect-ratio: 1672 / 941;
   left: 71.47%; top: 50.75%; translate: -71.47% -50.75%; transform-origin: 71.47% 50.75%;
 }
+.street-view {
+  /* Cut out the leaf so the actual full-size lounge stays still behind it. */
+  clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0,
+    66.08% 30.82%, 76.86% 30.82%, 76.86% 70.67%, 66.08% 70.67%, 66.08% 30.82%);
+}
 .doorway {
   position: absolute; left: 66.08%; width: 10.78%; top: 30.82%; height: 39.85%;
-  overflow: hidden; background: #181421; perspective: 50cqh; perspective-origin: right center;
+  overflow: hidden; perspective: 65cqh; perspective-origin: left center;
 }
-.threshold { object-position: 62% center; inset: -1%; width: 102%; height: 102%; }
-.door-leaf { position: absolute; inset: 0; transform-origin: left; backface-visibility: hidden; }
+.doorway::before {
+  content: ''; position: absolute; inset: 0;
+  box-shadow: inset 0 0 1.7cqh rgb(10 15 32 / .55);
+}
+.door-leaf::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(90deg, #061123a6, #06112324); opacity: var(--swing, 0);
+}
+.door-leaf { position: absolute; inset: 0; overflow: hidden; transform-origin: left; backface-visibility: hidden; }
 .door-leaf > img { position: absolute; width: calc(100% / .1078); max-width: none; height: calc(100% / .3985); left: calc(-66.08% / .1078); top: calc(-30.82% / .3985); }
 .door-badge { position: absolute; top: 36%; left: 33%; width: 34%; padding: 2.5%; background: white; border: 1px solid #caad77; border-radius: 5%; }
 .walk-copy { position: relative; z-index: 2; max-width: min(46vw, 45rem); }

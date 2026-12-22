@@ -27,9 +27,8 @@ for (const type of ['pointerdown', 'touchstart', 'keydown', 'popstate', 'pagehid
 export function scrollPage(target: number | HTMLElement, duration = 0.55, done?: () => void) {
   if (smooth) {
     smooth.reset();
-    const offset = typeof target === 'number' ? 0 : -(parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0);
+    // Lenis reads scroll-padding and scroll-margin for element targets.
     smooth.scrollTo(target, {
-      offset,
       duration,
       easing: t => t * t * (3 - 2 * t),
       onComplete: done,
