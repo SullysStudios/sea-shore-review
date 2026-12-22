@@ -1,23 +1,17 @@
-@font-face {
-  font-family: 'DM Sans';
-  src: url('/fonts/dm-sans-latin-wght-normal.woff2') format('woff2');
-  font-weight: 100 900;
-  font-display: swap;
-}
 :root {
-  --body: 'DM Sans', Arial, sans-serif;
+  --body: Arial, Helvetica, sans-serif;
   --display: var(--body);
-  --indigo: #191858;
-  --deep: #11113e;
+  --indigo: #2c398b;
+  --deep: #1f2937;
   --blue: #00699a;
-  --cyan: #00abec;
+  --cyan: #00abed;
   --foam: #72e2ff;
-  --ink: #121324;
+  --ink: #1f2937;
   --muted: #464859;
   --mist: #eef9ff;
   --paper: #fff;
   --white: #fff;
-  --brand-shade: #20206b;
+  --brand-shade: #2c398b;
   --error: #a21c37;
   --blush: #fff2ec;
   --rust: #882b22;

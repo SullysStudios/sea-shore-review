@@ -2,12 +2,16 @@
 import Icon from './Icon.astro';
 ---
 <dialog class="room-view" aria-label="Enlarged room photos">
-  <button autofocus type="button" data-close>Close <span aria-hidden="true">×</span></button>
+  <div class="viewer-tools">
+    <button type="button" data-full hidden>Full screen</button>
+    <button autofocus type="button" data-close>Close <span aria-hidden="true">×</span></button>
+  </div>
   <figure>
     <div class="exposure"></div>
     <figcaption aria-live="polite" aria-atomic="true"></figcaption>
     <div class="position" aria-hidden="true"></div>
   </figure>
+  <div class="thumbnails" aria-label="Choose a photo" role="group"></div>
   <div class="browse">
     <button type="button" data-back><Icon name="arrow" size={18} /> Previous</button>
     <button type="button" data-forward>Next <Icon name="arrow" size={18} /></button>
@@ -21,6 +25,22 @@ import Icon from './Icon.astro';
     color: white; background: transparent; max-width: 100%; max-height: 100dvh;
     padding: 0; overflow: visible; font-variant-numeric: tabular-nums;
   }
+  .viewer-tools, .thumbnails { display: flex; justify-content: center; gap: .45rem; margin-bottom: .5rem; }
+  .viewer-tools [data-close] { margin: 0 0 0 auto; }
+  :global(html:fullscreen) .room-view[open] { background: #090f20; display: grid; justify-items: center; align-content: center; width: 100%; }
+  :global(html:fullscreen) .room-view[open] .viewer-tools { width: 95%; }
+  :global(html:fullscreen) .room-view[open] .exposure { width: 95vw; }
+  .thumbnails { position: relative; max-width: 92vw; margin: .8rem auto 0; overflow-x: auto; justify-content: safe center; padding: 4px; }
+  .room-view .thumbnails :global(button) { padding: 0; width: 44px; height: 44px; flex: none; border-radius: .3rem; overflow: hidden; }
+  .thumbnails :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .thumbnails :global([aria-pressed=true]) { outline: 2px solid var(--cyan); outline-offset: 2px; }
+  @media (max-height: 540px) {
+    .thumbnails { display: none; }
+    .viewer-tools { position: fixed; top: .5rem; left: .5rem; }
+    .viewer-tools [data-close] { position: fixed; top: .5rem; right: .5rem; }
+    .room-view .exposure { --height: 58dvh; }
+  }
+  .room-view .viewer-tools button { padding-inline: .8rem; }
   .room-view::backdrop { background: rgb(5 8 25 / .97); }
   .room-view button {
     min-height: 44px; gap: .6rem; padding: .65rem 1rem; color: white;
@@ -31,7 +51,7 @@ import Icon from './Icon.astro';
   [data-close] { display: flex; margin: 0 0 .6rem auto; border-color: transparent; }
   [data-close] span { font-size: 1.5rem; font-weight: 400; line-height: 1; }
   .exposure {
-    --height: min(120vw, 100dvh - 14rem);
+    --height: min(120vw, 100dvh - 17rem);
     position: relative; height: var(--height); width: min(90vw, var(--height) * 4 / 3);
     display: grid; grid-template: 100% / 100%; place-items: center; touch-action: pan-y pinch-zoom;
   }
@@ -40,7 +60,7 @@ import Icon from './Icon.astro';
     aspect-ratio: var(--aspect); backface-visibility: hidden;
   }
   .exposure :global(img) { display: block; width: 100%; height: 100%; max-height: none; }
-  .exposure :global(.slice) { position: absolute; pointer-events: none; transform-origin: top left; }
+
   figcaption { margin: .85rem 0 .55rem; text-align: center; font-size: 1rem; }
   .position { width: 6rem; height: 3px; margin: auto; background: #ffffff36; border-radius: 4px; }
   .position::after {
@@ -58,7 +78,7 @@ import Icon from './Icon.astro';
     [data-forward]:hover :global(svg) { translate: 3px; }
   }
   @media (max-height: 460px) {
-    .exposure { --height: 65dvh; width: min(72vw, var(--height) * 4 / 3); }
+    .exposure { --height: 52dvh; width: min(72vw, var(--height) * 4 / 3); }
     .room-view [data-close] { position: fixed; top: .5rem; right: .5rem; }
     .room-view button { padding: .35rem .6rem; }
     figcaption { margin: .25rem 0; }

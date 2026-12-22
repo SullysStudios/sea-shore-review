@@ -29,7 +29,7 @@ const preview = import.meta.env.PUBLIC_PREVIEW !== '0';
     <title>{`${title} | ${siteName}`}</title>
     {description && <meta name="description" content={description} />}
     {noindex || preview ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
-    <meta name="theme-color" content="#191858" />
+    <meta name="theme-color" content="#2c398b" />
     {path.startsWith('/accommodation/') && (
       <style is:inline>
         /* FORMA Smooth view change, native MPA opt-in on both ends only. */
@@ -40,7 +40,6 @@ const preview = import.meta.env.PUBLIC_PREVIEW !== '0';
         }
       </style>
     )}
-    <link rel="preload" href="/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
   <body id="top">
@@ -88,6 +87,7 @@ const preview = import.meta.env.PUBLIC_PREVIEW !== '0';
     <SiteFooter bare={bare} />
     <script is:inline src="/forma/essentials.js" defer></script>
     <script>
+      import '../scripts/scroll';
       import '../scripts/navigation';
     </script>
   </body>

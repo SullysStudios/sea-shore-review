@@ -1,13 +1,5 @@
 /* Only loaded by the homepage. All four scenes also work as a static document. */
 :root:has(.walk) {
-  --indigo: #1e1b4b;
-  --deep: #1e1b4b;
-  --ink: #0b0d12;
-  --brand-shade: #312e81;
-  --honey: #f4f1ea;
-  --mist: #f8f9fa;
-  --cyan: #0ea5e9;
-  --foam: #22b8cf;
   --bar: 5rem;
   --notice: 0px;
   --top: calc(var(--bar) + var(--notice));
@@ -15,32 +7,10 @@
   scroll-padding-top: calc(var(--top) + 1rem);
 }
 :root:has(.preview-banner):has(.walk) { --notice: 1.8rem; }
-body:has(.walk) .preview-banner { position: sticky; top: 0; z-index: 6; background: #0b0d12; }
+body:has(.walk) .preview-banner { position: sticky; top: 0; z-index: 6; background: var(--ink); }
 body:has(.walk) .preview-banner strong { color: white; }
 body:has(.walk) .skip:focus { z-index: 9; }
-body:has(.walk) .site-header {
-  position: sticky; top: var(--notice); background: var(--indigo);
-  border-bottom: 1px solid #ffffff20;
-}
-.site-header:has(+ main .walk) .wrap {
-  min-height: calc(var(--bar) - 1px); padding: .55rem 0;
-  width: calc(100% - 2 * var(--edge)); max-width: none; gap: clamp(.7rem, 2.8vw, 3rem);
-}
-.site-header:has(+ main .walk) .brand { width: clamp(7.3rem, 13vw, 11rem); filter: brightness(0) invert(1); }
-.site-header:has(+ main .walk) .nav-desktop { display: none; }
-.site-header:has(+ main .walk) .menu { display: block; order: 4; }
-.site-header:has(+ main .walk) summary { color: white; gap: .65em; }
-.site-header:has(+ main .walk) .menu-panel {
-  left: auto; right: var(--edge); width: min(26rem, 90vw); padding: .8rem 1.5rem;
-  max-height: calc(100dvh - var(--top)); border-radius: 0 0 1rem 1rem;
-}
-.site-header:has(+ main .walk) .urgent-link {
-  margin-left: auto; padding: .65rem 1.15rem; min-height: 44px;
-  color: #1e1b4b; background: #ffda92; font-size: 1rem;
-  gap: .55rem; text-decoration: none; white-space: nowrap;
-}
-.site-header:has(+ main .walk) .urgent-link::before { display: none; }
-.site-header:has(+ main .walk) .urgent-link:hover { background: white; }
+body:has(.walk) .site-header { position: sticky; top: var(--notice); }
 .visit-copy .skyline { width: min(25vw, 18rem); }
 .walk { background: var(--indigo); color: white; }
 .walk-stage, .walk-scene { position: relative; isolation: isolate; }
@@ -56,7 +26,7 @@ body:has(.walk) .site-header {
 .walk-plate > img + img { opacity: 0; }
 .walk-scene::after, .walk[data-ready] .walk-stage::after {
   content: ''; z-index: 1;
-  background: linear-gradient(90deg, rgb(11 13 32 / .9) 0%, rgb(18 18 49 / .76) 44%, rgb(16 16 32 / .06) 73%),
+  background: linear-gradient(90deg, rgb(11 23 48 / .83) 0%, rgb(18 28 59 / .65) 44%, rgb(16 16 32 / .06) 73%),
               linear-gradient(0deg, rgb(10 10 31 / .94), rgb(10 10 31 / .69) 9%, transparent 26%);
 }
 /* Keep the doorway pinned to the original 1672 × 941 plate at every crop. */
@@ -66,18 +36,18 @@ body:has(.walk) .site-header {
 }
 .doorway {
   position: absolute; left: 66.08%; width: 10.78%; top: 30.82%; height: 39.85%;
-  overflow: hidden; background: #181421; perspective: 50cqh; perspective-origin: left center;
+  overflow: hidden; background: #181421; perspective: 50cqh; perspective-origin: right center;
 }
-.threshold { object-position: 62% center; }
+.threshold { object-position: 62% center; inset: -1%; width: 102%; height: 102%; }
 .door-leaf { position: absolute; inset: 0; transform-origin: left; backface-visibility: hidden; }
-.door-leaf > img { position: absolute; width: 927.64%; max-width: none; height: 250.94%; left: -612.99%; top: -77.34%; }
-.door-badge { position: absolute; top: 36%; left: 33%; width: 34%; padding: 2.5%; background: #f4f1ea; border: 1px solid #caad77; border-radius: 5%; }
+.door-leaf > img { position: absolute; width: calc(100% / .1078); max-width: none; height: calc(100% / .3985); left: calc(-66.08% / .1078); top: calc(-30.82% / .3985); }
+.door-badge { position: absolute; top: 36%; left: 33%; width: 34%; padding: 2.5%; background: white; border: 1px solid #caad77; border-radius: 5%; }
 .walk-copy { position: relative; z-index: 2; max-width: min(46vw, 45rem); }
 .walk-copy :is(h1,h2) {
-  font-size: clamp(3rem, min(7vw, 12dvh), 8rem); letter-spacing: -.06em;
+  font-size: clamp(3rem, min(7vw, 12dvh), 8rem); letter-spacing: -.045em;
   color: white; margin: 0; font-weight: 600; line-height: .99;
 }
-.walk-label { display: flex; gap: .65em; align-items: center; text-transform: uppercase; letter-spacing: .18em; font-size: .8rem; font-weight: 640; margin-bottom: 1.6em; }
+.walk-label { font-family: "Microsoft Sans Serif", Arial, sans-serif; display: flex; gap: .65em; align-items: center; text-transform: uppercase; letter-spacing: .18em; font-size: .8rem; font-weight: 400; margin-bottom: 1.6em; }
 .walk-copy p { font-size: clamp(1.05rem, 1.48vw, 1.55rem); margin-top: 1.15em; line-height: 1.42; max-width: 37ch; }
 .walk-copy p + p { margin-top: .48em; }
 .walk-actions { display: flex; align-items: center; gap: .85rem; flex-wrap: wrap; margin-top: clamp(1.4rem, 3.7dvh, 2.6rem); }
@@ -88,7 +58,7 @@ body:has(.walk) .site-header {
   border: 1px solid var(--indigo);
 }
 .walk-actions .walk-primary { background: var(--cyan); color: #0b0d12; border-color: transparent; }
-[data-scene="welcome"] .walk-actions a + a { color: white; border-color: #ffffffc9; background: #1e1b4b77; }
+[data-scene="welcome"] .walk-actions a + a { color: white; border-color: #ffffffc9; background: #2c398b77; }
 [data-scene="welcome"] .walk-primary svg { rotate: 180deg; }
 .walk-actions a:hover { background: var(--honey); }
 [data-scene="welcome"] .walk-actions a + a:hover { background: var(--indigo); }
@@ -138,7 +108,7 @@ body:has(.walk) .site-header {
 .walk-note { margin-left: auto; margin-right: 1rem; font-size: .8rem; }
 .walk-rail :is(.walk-prev,.walk-next) {
   flex: none; display: grid; place-items: center; width: clamp(44px,3.8vw,60px); aspect-ratio: 1;
-  color: white; background: #1e1b4b9c; border-radius: 50%; border: 1px solid #fff9;
+  color: white; background: #2c398b9c; border-radius: 50%; border: 1px solid #fff9;
 }
 .walk-prev svg { rotate: 180deg; }
 .walk-rail button:disabled { opacity: .5; }
@@ -155,8 +125,6 @@ body:has(.walk) .site-header {
 }
 @media (max-width: 48rem), (max-aspect-ratio: 1/1) {
   :root:has(.walk) { --bar: 4.25rem; --edge: 5vw; }
-  .site-header:has(+ main .walk) .urgent-link { font-size: .86rem; padding: .55rem .85rem; }
-  .site-header:has(+ main .walk) summary { font-size: .93rem; }
   .walk-scene { align-items: flex-end; }
   .walk[data-ready] .walk-scene { padding-bottom: max(6.6rem, 13dvh); }
   .walk-plate { bottom: 12%; mask-image: linear-gradient(black 78%, transparent); }
@@ -180,7 +148,6 @@ body:has(.walk) .site-header {
   .visit-copy .skyline { width: 34vw; }
 }
 @media (max-width: 420px) {
-  .site-header:has(+ main .walk) .urgent-link svg { display: none; }
   .walk-actions a { padding-inline: .8rem; }
   [data-scene="call"] .walk-actions a { padding-inline: .65rem; }
   .visit-copy .skyline { display: none; }
@@ -216,4 +183,27 @@ body:has(.walk) .site-header {
   .walk-steps span { display: none; }
   .walk-steps button::before,.walk-steps button::after { bottom: 50%; }
   .room-picker { margin: 0; }
+}
+
+.quick-routes { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin-top: 1rem; }
+.quick-routes a { color: white; display: flex; align-items: center; min-height: 44px; font-weight: 600; }
+.walk-routes a { background: #152343bf; padding-inline: 1rem; }
+.walk-routes a:hover, .walk-routes a:focus-visible { background: var(--indigo); }
+.walk-count { display: none; }
+.walk-rail .walk-note { display: block; }
+@media (max-width: 64rem), (max-aspect-ratio: 1/1), (max-height: 530px) {
+  .walk-count { display: block; font-size: .88rem; }
+  .walk-rail .walk-note { position: absolute; bottom: calc(100dvh - var(--top) - 3rem - max(2.8dvh, env(safe-area-inset-bottom))); left: 0; background: #14243bde; padding: .25rem .55rem; border-radius: .3rem; }
+  .walk-steps span { display: none; }
+  .walk-steps { flex: 1; gap: .22rem; margin: 0; }
+  .walk-steps button::before, .walk-steps button::after { bottom: 50%; }
+  .quick-routes { font-size: .9rem; gap: 0 .85rem; margin-top: .45rem; }
+}
+@media (max-width: 370px) {
+  .quick-routes { font-size: .82rem; gap: 0 .6rem; }
+  .walk-rail { gap: .35rem; }
+}
+@media (max-height: 530px) and (orientation: landscape) {
+  .walk-rail .walk-note { left: auto; right: 0; bottom: calc(100dvh - var(--top) - 3rem); }
+  .quick-routes { margin-top: 0; }
 }

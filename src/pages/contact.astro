@@ -1,5 +1,5 @@
 ---
-import { site } from '../data/site';
+import { site, whatsappNumber } from '../data/site';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import PageHead from '../components/PageHead.astro';
@@ -14,9 +14,10 @@ import ContactRoutes from '../components/ContactRoutes.astro';
         <div class="cta-band" style="grid-template-columns:1fr">
           <div>
             <h2>How does it work?</h2>
-            <p>Call or message us on WhatsApp to ask questions, see room photos or discuss paperwork. We usually reply in around 10 minutes, but it can take longer.</p>
+            <p>Call us to ask questions, see room photos or discuss paperwork.</p>
           </div>
           <a class="button" href={site.phone.href}>Call {site.phone.value} <Icon name="arrow" size={20} /></a>
+          {whatsappNumber && <a class="button" href={'https://wa.me/' + whatsappNumber}>Message us on WhatsApp</a>}
         </div>
         <h2 style="margin-top:2rem">Complaints</h2>
         <p><a class="text-link" href="/residents/#complaints">How to make a complaint <Icon name="arrow" size={18} /></a></p>

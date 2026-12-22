@@ -10,10 +10,10 @@ import bathroom from '../assets/rooms/bathroom.jpg';
 
 interface Props { photos?: { img: ImageMetadata; caption: string; alt: string }[]; label?: string }
 const defaults = [
-  { img: bedroom3, caption: 'Bedroom', alt: 'A double bedroom with a navy throw, a skylight and a wooden wardrobe.' },
+  { img: bedroom3, caption: 'Skylight bedroom', alt: 'A double bedroom with a navy throw, a skylight and a wooden wardrobe.' },
   { img: kitchen, caption: 'Kitchen', alt: 'A kitchen with dark units, a wooden worktop, black tiles and a freestanding cooker.' },
   { img: lounge2, caption: 'Shared lounge', alt: 'A large carpeted lounge with two sofas, an armchair and doors to the garden.' },
-  { img: bedroom2, caption: 'Bedroom', alt: 'A bedroom with a double bed, a radiator under the window and vertical blinds.' },
+  { img: bedroom2, caption: 'Double bedroom', alt: 'A bedroom with a double bed, a radiator under the window and vertical blinds.' },
   { img: bathroom, caption: 'Bathroom', alt: 'A tiled bathroom with a bath and a glass shower screen.' },
 ];
 const { photos = defaults, label = 'Photos of rooms in our homes' } = Astro.props;
@@ -32,7 +32,7 @@ const { photos = defaults, label = 'Photos of rooms in our homes' } = Astro.prop
                 formats={['avif', 'webp']}
                 widths={landscape ? [600, 1000, 1600] : [400, 700, 1000]}
                 sizes={landscape ? '(min-width: 56rem) 52vw, 86vw' : '(min-width: 56rem) 30vw, 64vw'}
-                loading="lazy"
+                loading="eager" fetchpriority="low"
                 decoding="async"
               />
               <a class="enlarge" href={p.img.src} aria-label={'Enlarge photo. ' + p.alt}></a>
@@ -71,14 +71,21 @@ const { photos = defaults, label = 'Photos of rooms in our homes' } = Astro.prop
       previous.disabled = current === 0;
       next.disabled = current === items.length - 1;
     }
-    function show(index: number) {
+    function show(index: number, animate = false) {
       const offset = items[index].getBoundingClientRect().left - items[0].getBoundingClientRect().left;
-      track.scrollLeft = offset;
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      track.scrollTo({ left: offset, behavior: animate && !reduce ? 'smooth' : 'instant' });
     }
+    gallery.addEventListener('show-photo', event => {
+      const index = (event as CustomEvent<number>).detail;
+      if (track.scrollWidth > track.clientWidth) show(index);
+      items.forEach((item, i) => item.toggleAttribute('data-selected', index === i));
+      update();
+    });
     if (items.length > 1) {
       controls.hidden = false;
-      previous.onclick = () => show(current - 1);
-      next.onclick = () => show(current + 1);
+      previous.onclick = () => show(current - 1, true);
+      next.onclick = () => show(current + 1, true);
       track.addEventListener('scroll', update);
       new ResizeObserver(update).observe(track);
       update();

@@ -2,6 +2,8 @@ import { areaNames } from './areas';
 // Verified contacts include their link destinations.
 export type Fact = { value: string; placeholder: boolean; handbook?: string; href?: string };
 
+export const whatsappNumber = '';
+
 export const site = {
   name: { value: 'Sea Shore Housing', placeholder: false }, // D-01: owner's choice 8 Dec 2026, spaced as in the logo and policies from 9 Dec 2026
   phone: { value: '0121 798 3198', href: 'tel:01217983198', placeholder: false },

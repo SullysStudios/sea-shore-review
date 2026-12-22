@@ -16,8 +16,8 @@ const rooms = [
 ];
 const routes = [
   { href: '/find-housing/', title: 'I need housing', icon: 'home' },
-  { href: '/refer-someone/', title: 'I want to refer someone', icon: 'people' },
-  { href: '/residents/', title: 'I live in a Sea Shore home', icon: 'key' },
+  { href: '/refer-someone/', title: 'Refer someone', icon: 'people' },
+  { href: '/residents/', title: 'I live here', icon: 'key' },
 ] as const;
 const steps = ['Welcome', 'How it works', 'Rooms', 'Next step'];
 ---
@@ -42,8 +42,11 @@ const steps = ['Welcome', 'How it works', 'Rooms', 'Next step'];
         <p>Shared supported housing for adults in Birmingham.</p>
         <div class="walk-actions">
           <a class="walk-primary" href="#how-it-works">How it works <Icon name="up" size={20} /></a>
-          <a href="/find-housing/">Find housing</a>
+          <a href="#homes-h">Skip tour</a>
         </div>
+        <nav class="quick-routes" aria-label="Housing services">
+          {routes.map(route => <a href={route.href}>{route.title}</a>)}
+        </nav>
       </div>
     </div>
 
@@ -68,7 +71,7 @@ const steps = ['Welcome', 'How it works', 'Rooms', 'Next step'];
       </div>
       <div class="walk-copy">
         <h2>Room to<br /> settle in.</h2>
-        <p>Example rooms — real photos below.</p>
+        <p>Choose a room to explore.</p>
         <div class="room-picker" hidden>
           {rooms.map(({ name }) => <button type="button">{name}</button>)}
         </div>

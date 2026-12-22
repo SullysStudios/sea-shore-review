@@ -1,3 +1,5 @@
+import { scrollPage } from './scroll';
+
 // Positions are measured in scroll units. The third chapter holds three room views.
 const stops = [0, 1, 2, 4] as const;
 const roomStops = [2, 2.55, 3.1];
@@ -32,9 +34,18 @@ function mount(root: HTMLElement) {
   let unit = 1;
   let width = 0;
   let frame = 0;
-  let glide = 0;
   let destination: number | undefined;
   let last = -1;
+  let selectedRoom = 0;
+  // Focusing a link in the sticky tour can scroll the page before its click fires.
+  let chosenRoom: number | undefined;
+  function followScroll() { chosenRoom = undefined; }
+  window.addEventListener('wheel', followScroll, { passive: true });
+  window.addEventListener('touchmove', followScroll, { passive: true });
+  window.addEventListener('keydown', event => {
+    if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes(event.key)) followScroll();
+  });
+  let focusScene = false;
 
   function draw() {
     frame = 0;
@@ -43,6 +54,7 @@ function mount(root: HTMLElement) {
     last = t;
     const active = t < .5 ? 0 : t < 1.5 ? 1 : t < 3.55 ? 2 : 3;
     const room = t < 2.275 ? 0 : t < 2.825 ? 1 : 2;
+    selectedRoom = room;
     const still = reduced.matches;
     if (chapter !== active) {
       if (chapter >= 0) root.dataset.moved = '';
@@ -53,10 +65,10 @@ function mount(root: HTMLElement) {
         if (i === active) steps[i].setAttribute('aria-current', 'step');
         else steps[i].removeAttribute('aria-current');
       });
-      one('.walk-count').textContent = '0' + (active + 1) + ' / 04';
+      one('.walk-count').textContent = (active + 1) + '/4  ' + steps[active].textContent;
       prev.disabled = active === 0;
       next.setAttribute('aria-label', active === 3 ? 'Go to real photos' : 'Next step');
-      if (moveFocus) {
+      if (moveFocus || focusScene) {
         copies[active].tabIndex = -1;
         copies[active].focus({ preventScroll: true });
       }
@@ -77,11 +89,11 @@ function mount(root: HTMLElement) {
     streetPlate.style.opacity = String((1 - entry) * (1 - call));
     callPlate.style.opacity = String(call * (1 - entry));
     if (street && door && threshold) {
-      const open = still ? 0 : ramp(.63, 1.32, t);
+      const open = still ? 0 : ramp(1, 1.47, t);
       const push = still ? (active ? 1.55 : 1) : 1 + .69 * ramp(0, 1.1, t) + 1.17 * ramp(1, 1.81, t);
       street.style.transform = `translate3d(0,0,0) scale(${push})`;
       door.style.transform = `rotateY(${open * 88}deg)`;
-      threshold.style.opacity = String(.48 + open * .52);
+      threshold.style.opacity = "1";
     }
     // Composite each incoming layer over the previous opaque layer.
     rooms.forEach((plate, i) => {
@@ -102,7 +114,7 @@ function mount(root: HTMLElement) {
     // Mobile browser bars resize the visible stage without moving the chapter stops.
     if (width !== innerWidth || !matchMedia('(pointer: coarse)').matches) {
       width = innerWidth;
-      unit = Math.max(320, Math.round(innerHeight * .79));
+      unit = Math.max(225, Math.round(innerHeight * .51));
     }
     root.style.setProperty('--run', 4 * unit + 'px');
     start = root.getBoundingClientRect().top + scrollY - top;
@@ -111,34 +123,37 @@ function mount(root: HTMLElement) {
   }
 
   function interrupt() {
-    cancelAnimationFrame(glide);
     destination = undefined;
+    focusScene = false;
   }
 
-  function go(position: number) {
+  function go(position: number, keyboard = false) {
     interrupt();
+    focusScene = keyboard;
     const from = scrollY;
     const target = start + position * unit;
-    const duration = reduced.matches ? 0 : Math.min(1900, 380 + 610 * Math.abs(target - from) / unit);
-    const begin = performance.now();
+    const duration = reduced.matches ? 0 : Math.min(950, 230 + 300 * Math.abs(target - from) / unit);
     destination = position;
-    function tick(now: number) {
-      const f = duration ? ramp(0, duration, now - begin) : 1;
-      window.scrollTo({ top: from + (target - from) * f, behavior: 'instant' });
-      if (f < 1) glide = requestAnimationFrame(tick);
-      else destination = undefined;
-    }
-    tick(begin);
+    chosenRoom = roomStops.includes(position) ? roomStops.indexOf(position) : undefined;
+    scrollPage(target, duration / 1000, () => {
+      draw();
+      if (focusScene) {
+        copies[chapter].tabIndex = -1;
+        copies[chapter].focus({ preventScroll: true });
+      }
+      interrupt();
+    });
   }
 
   function advance(direction: number) {
-    const target = stops.indexOf(destination as typeof stops[number]);
-    const i = (target < 0 ? chapter : target) + direction;
-    if (i >= stops.length) {
+    const sequence = [0, 1, ...roomStops, 4];
+    const position = destination ?? (chapter === 2 ? roomStops[selectedRoom] : stops[chapter]);
+    const i = sequence.indexOf(position) + direction;
+    if (i >= sequence.length) {
       interrupt();
       gallery.focus({ preventScroll: true });
-      gallery.scrollIntoView({ behavior: reduced.matches ? 'instant' : 'smooth' });
-    } else if (i >= 0) go(stops[i]);
+      scrollPage(gallery);
+    } else if (i >= 0) go(sequence[i]);
   }
 
   root.dataset.ready = '';
@@ -149,14 +164,26 @@ function mount(root: HTMLElement) {
     event.preventDefault();
     go(1);
   };
-  steps.forEach((button, i) => button.onclick = () => go(stops[i]));
+  steps.forEach((button, i) => button.onclick = event => go(stops[i], event.detail === 0));
   picker.forEach((button, i) => button.onclick = () => go(roomStops[i]));
+  one('[data-scene="rooms"] a').addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const index = [2, 1, 0][chosenRoom ?? selectedRoom];
+    followScroll();
+    document.querySelector('[data-gallery]')?.dispatchEvent(new CustomEvent('show-photo', { detail: index }));
+  });
   prev.onclick = () => advance(-1);
   next.onclick = () => advance(1);
   root.addEventListener('keydown', e => {
     if (e.altKey || e.metaKey || e.ctrlKey) return;
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
       e.preventDefault();
+      if (picker.includes(document.activeElement as HTMLButtonElement)) {
+        const index = (picker.indexOf(document.activeElement as HTMLButtonElement) + (e.key === 'ArrowRight' ? 1 : -1) + picker.length) % picker.length;
+        picker[index].focus({ preventScroll: true });
+        go(roomStops[index]);
+        return;
+      }
       advance(e.key === 'ArrowRight' ? 1 : -1);
     }
   });

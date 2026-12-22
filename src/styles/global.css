@@ -211,7 +211,7 @@ input:not([type=radio],[type=hidden]), select { display: block; width: 100%; fon
 .error-message, .error-summary, .error-summary a { color: var(--error); font-weight: bold; }
 .error-summary { padding: 1.25rem; background: var(--blush); margin-bottom: 2rem; }
 [aria-invalid=true] { border-color: var(--error) !important; }
-@media (max-width: 64rem) {
+@media (max-width: 70rem) {
   .menu { display: block; order: 4; }
   .nav-desktop { display: none; }
   .urgent-link { margin-left: auto; }
@@ -296,3 +296,17 @@ input:not([type=radio]), select, details:not(.menu) summary { border-radius: .55
   .page-head .skyline { display: none; }
   .site-header .wrap { padding-block: .8rem; }
 }
+
+.site-header .wrap { padding-block: .75rem; }
+.site-header .logo { display: block; overflow: hidden; }
+.menu summary, .urgent-link { white-space: nowrap; }
+@media (max-width: 42rem) {
+  .site-header .wrap { gap: .5rem; width: 92%; }
+  .site-header .urgent-link { padding: .5rem .65rem; font-size: .875rem; }
+  .site-header .urgent-link svg { display: none; }
+  .site-header .brand { width: min(38vw, 10rem); min-width: 0; }
+  .site-header summary { font-size: .9rem; }
+}
+html:has(.room-view[open]), body:has(.room-view[open]) { overflow: hidden; }
+.gallery-controls button:disabled { opacity: .45; text-decoration: none; cursor: default; }
+.gallery-controls button { min-height: 44px; }

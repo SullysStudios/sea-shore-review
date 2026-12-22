@@ -9,6 +9,7 @@
 }
 .visit-copy h2 { margin-bottom: 0; }
 .visit-copy .text-link { font-size: 1.05rem; font-weight: 580; }
+.visit .gallery-intro { margin: 0 0 1.3rem; }
 .visit .gallery { margin-top: 0; }
 .visit .gallery__track { --slide: 100%; padding: 0; scroll-padding-left: 0; scrollbar-width: none; }
 .visit .gallery__item { position: relative; }
@@ -25,14 +26,15 @@
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 1.65fr) repeat(2, minmax(0, 1fr));
     gap: .8rem;
-    aspect-ratio: 3.9;
+    aspect-ratio: 3.25;
     overflow: visible;
   }
   .visit .gallery__item { min-height: 0; }
   .visit .gallery__item :is(figure,.frame) { height: 100%; aspect-ratio: auto; }
   .visit .gallery__item .frame { border-radius: 0; }
   .visit .gallery-controls { display: none; }
-  .visit .fig { clip-path: inset(50%); }
+  .visit .fig { top: .5rem; left: .5rem; bottom: auto; font-size: .86rem; padding: .4rem .6rem; }
+  .visit [data-selected] .frame { outline: 3px solid var(--cyan); outline-offset: 2px; }
   .visit .enlarge::after { right: .7rem; bottom: .7rem; width: 2rem; height: 2rem; line-height: 2rem; font-size: 1.25rem; }
   .visit .frame:is(:hover,:focus-within) { box-shadow: 0 .4rem 1.3rem var(--shadow); }
 }

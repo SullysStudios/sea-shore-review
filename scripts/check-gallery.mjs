@@ -16,20 +16,22 @@ try {
     await page.getByRole('link', { name: 'See real photos' }).click();
     await expect(page.locator('#homes-h')).toBeInViewport();
 
-    await page.locator('.enlarge').first().click();
+    const kitchen = page.locator('.gallery__item[data-selected] .enlarge');
+    await expect(kitchen).toBeInViewport();
+    await kitchen.click();
     const viewer = page.getByRole('dialog');
     const caption = viewer.locator('figcaption');
-    await expect(caption).toHaveText('Bedroom · 1 of 5');
+    await expect(caption).toHaveText('Kitchen · 2 of 5');
     await page.keyboard.press('ArrowLeft');
     await page.keyboard.press('ArrowLeft');
     await page.keyboard.press('ArrowRight');
-    await expect(caption).toHaveText('Bathroom · 5 of 5');
+    await expect(caption).toHaveText('Skylight bedroom · 1 of 5');
     await expect(viewer.locator('.face')).toHaveCount(1);
     await viewer.getByRole('button', { name: 'Next' }).click();
-    await expect(caption).toHaveText('Bedroom · 1 of 5');
+    await expect(caption).toHaveText('Kitchen · 2 of 5');
     await page.keyboard.press('Escape');
     await expect(viewer).toBeHidden();
-    await expect(page.locator('.enlarge').first()).toBeFocused();
+    await expect(kitchen).toBeFocused();
     await page.close();
   }
 } finally {

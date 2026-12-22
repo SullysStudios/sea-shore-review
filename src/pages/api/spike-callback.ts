@@ -16,6 +16,7 @@ function json(status: number, body: unknown): Response {
 }
 
 export const POST: APIRoute = async ({ request }) => {
+  if (import.meta.env.PUBLIC_PREVIEW === '0') return new Response(null, { status: 404 });
   const type = request.headers.get('content-type') ?? '';
   if (!type.startsWith('application/x-www-form-urlencoded') && !type.startsWith('multipart/form-data')) {
     return json(415, { ok: false, error: 'unsupported_media_type' });

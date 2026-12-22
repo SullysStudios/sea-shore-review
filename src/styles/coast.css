@@ -18,22 +18,6 @@
 @keyframes unfold { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
 @keyframes arrive { from { opacity: .5; translate: 0 .7rem; } to { opacity: 1; translate: 0 0; } }
 
-/* Hover Columns reflows the five room photos, keeping every link in reach. */
-@media (min-width: 56rem) and (hover: hover) {
-  .visit .gallery__track {
-    grid-template-columns: var(--one,1fr) var(--two,1fr) var(--three,1.65fr) var(--four,1fr) var(--five,1fr);
-    transition: grid-template-columns var(--settle) var(--ease);
-  }
-  .visit .gallery__item { min-width: 0; }
-  .visit .gallery__track:has(.gallery__item:is(:hover,:focus-within)) { --three: 1fr; }
-  .visit .gallery__track:has(li:nth-child(1):is(:hover,:focus-within)) { --one: 1.85fr; }
-  .visit .gallery__track:has(li:nth-child(2):is(:hover,:focus-within)) { --two: 1.85fr; }
-  .visit .gallery__track:has(li:nth-child(3):is(:hover,:focus-within)) { --three: 1.85fr; }
-  .visit .gallery__track:has(li:nth-child(4):is(:hover,:focus-within)) { --four: 1.85fr; }
-  .visit .gallery__track:has(li:nth-child(5):is(:hover,:focus-within)) { --five: 1.85fr; }
-  .visit .fig { left: .6rem; top: .6rem; bottom: auto; margin: 0; font-size: .875rem; font-weight: 600; }
-  .visit .gallery__item:is(:hover,:focus-within) .fig { clip-path: none; animation: arrive var(--quick) var(--ease); }
-}
 .area-preview .prop-index__photo { position: relative; animation: none; }
 .directory nav a, .link-index a {
   background: linear-gradient(90deg, var(--mist), transparent) no-repeat;
