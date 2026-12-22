@@ -1,5 +1,7 @@
 # Sea Shore Housing × FORMA
 
+**Archive, 22 December 2026.** The site no longer uses the FORMA scene, Essentials bundle, water images or skyline described below, and `public/forma` has been removed. `scripts/compose-ssh.cjs`, `scripts/art/water.py` and `check.py` belong to that earlier design and will not run against the current site. The files are in the git history. `DESIGN.md` describes the current design. The area map sources below still apply.
+
 ## Current room and service pages
 
 The CLI source is [FORMA 1.3.0](https://github.com/SullysStudios/FORMA-Web-assets/tree/d721f3b). The connected MCP catalogue also supplied Wave Edge, Layer Ascent, Chapter Rail and Ribbon Tabs presets. These are local adaptations using the existing Calm timings. No hosted player is required.
