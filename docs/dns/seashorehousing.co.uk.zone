@@ -1,0 +1,29 @@
+; seashorehousing.co.uk - records seen in public DNS on 22 December 2026.
+; For import into Cloudflare with "Proxy imported DNS records" UNTICKED.
+; Public lookups cannot list a whole zone. Compare this with the GoDaddy
+; export first and add anything missing. NS and SOA for the bare domain are
+; left out on purpose: Cloudflare supplies its own.
+$ORIGIN seashorehousing.co.uk.
+$TTL 3600
+
+; Website, still on the OLD host at this stage. Replaced in stage 4.
+@                       600   IN A      69.72.248.200
+www                     3600  IN CNAME  seashorehousing.co.uk.
+
+; Microsoft 365 email. Do not change.
+@                       3600  IN MX     0 seashorehousing-co-uk.mail.protection.outlook.com.
+@                       3600  IN TXT    "v=spf1 include:secureserver.net -all"
+@                       3600  IN TXT    "NETORGFT11802508.onmicrosoft.com"
+autodiscover            3600  IN CNAME  autodiscover.outlook.com.
+email                   3600  IN CNAME  email.secureserver.net.
+msoid                   3600  IN CNAME  clientconfig.microsoftonline-p.net.
+lyncdiscover            3600  IN CNAME  webdir.online.lync.com.
+sip                     3600  IN CNAME  sipdir.online.lync.com.
+_sip._tls               3600  IN SRV    100 1 443 sipdir.online.lync.com.
+_sipfederationtls._tcp  3600  IN SRV    100 1 5061 sipfed.online.lync.com.
+
+; Lovable: an app sends email from notify.seashorehousing.co.uk. Do not change.
+notify                  3600  IN NS     ns5.lovable.cloud.
+notify                  3600  IN NS     ns6.lovable.cloud.
+_lovable-email          600   IN TXT    "lovable_email_verify=19c4e9fc8fdfb4981558a31803226a51496afdcaa71cf5d9f7aa0999704ea27a"
+_dmarc                  600   IN TXT    "v=DMARC1; p=none; pct=100; rua=mailto:dmarcreports@lovable.dev"

@@ -17,7 +17,7 @@ pnpm install
 - Use fictional data only until the privacy lead approves live intake.
 - Never commit secrets. Keep local values in `.dev.vars` or `.env`, both of which are git-ignored.
 - Public copy and photographs must be approved first. See `docs/backlog.md` and `docs/search-and-indexing.md`.
-- `seashorehousing.co.uk` stays off this deployment until staging is accepted and the release is authorised.
+- `seashorehousing.co.uk` stays off this deployment until staging is accepted and the release is authorised. The steps are in `docs/domain-cutover.md`.
 
 ## Properties
 

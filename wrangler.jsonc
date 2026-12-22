@@ -1,7 +1,8 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  // Local and staging only. No routes or custom domains: seashorehousing.co.uk
-  // stays off this deployment until release authorisation (docs/backlog.md B-17).
+  // The default config has no routes, so a plain deploy never touches the live
+  // domain. seashorehousing.co.uk is attached only by the "production"
+  // environment, after release authorisation (docs/domain-cutover.md, B-17).
   "name": "sea-shore-public",
   "main": "@astrojs/cloudflare/entrypoints/server",
   "compatibility_date": "2026-12-08",
@@ -17,5 +18,18 @@
   "workers_dev": false,
   "preview_urls": false,
   "observability": { "enabled": true },
-  "upload_source_maps": true
+  "upload_source_maps": true,
+  "env": {
+    // Review copy on a workers.dev address. Build without PUBLIC_PREVIEW=0 so
+    // robots.txt blocks crawlers, and turn on Cloudflare Access for it.
+    "staging": {
+      "name": "sea-shore-staging",
+      "workers_dev": true
+    },
+    // The live site. Deploying this points the domain at the Worker.
+    "production": {
+      "name": "sea-shore-public",
+      "routes": [{ "pattern": "seashorehousing.co.uk", "custom_domain": true }]
+    }
+  }
 }
