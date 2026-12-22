@@ -1,0 +1,8 @@
+---
+// Signposting for someone with nowhere to sleep. A room here follows an
+// assessment, so the council's numbers come before anything about our homes.
+import { homeless, tel } from '../data/helplines';
+---
+<aside class="wrap tonight" aria-label="Nowhere to stay tonight">
+  <p><strong>Nowhere to stay tonight?</strong> Call Birmingham City Council: <a href={tel(homeless[0].number)}>{homeless[0].number}</a> (option 3, weekdays 9am to 5pm) or <a href={tel(homeless[1].number)}>{homeless[1].number}</a> out of hours if you are 18 or over. <a href="/help/#homeless">More help</a></p>
+</aside>

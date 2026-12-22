@@ -1,0 +1,62 @@
+---
+// Public signposting. Numbers live in data/helplines.ts with their sources.
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Section from '../components/Section.astro';
+import LineList from '../components/LineList.astro';
+import QuickExit from '../components/QuickExit.astro';
+import Fact from '../components/Fact.astro';
+import { abuse, adultSafeguarding, checkedOn, homeless, money, wellbeing } from '../data/helplines';
+import { site } from '../data/site';
+import '../styles/areas.css';
+
+const groups = [
+  { id: 'homeless', title: 'Nowhere to stay', intro: 'The council may be able to offer temporary accommodation if you are 25 or over, or 18 to 24 with dependent children. If you are 24 or under and have no children, contact St Basils instead.', lines: homeless },
+  { id: 'abuse', title: 'Domestic abuse', intro: 'If someone may be checking your phone or computer, use a safer device if you can.', lines: abuse },
+  { id: 'safeguarding', title: 'Worried about an adult’s safety', intro: 'For abuse, neglect or exploitation of an adult who needs care and support.', lines: adultSafeguarding },
+  { id: 'wellbeing', title: 'Someone to talk to, health and police', intro: '', lines: wellbeing },
+  { id: 'money', title: 'Money and benefits', intro: '', lines: money },
+];
+const sources = [...new Map(groups.flatMap((g) => g.lines).map((l) => [l.source, l])).values()];
+---
+<Base title="Help and useful numbers" description="Urgent and everyday help numbers for people in Birmingham: homelessness, domestic abuse, safeguarding, mental health, money and benefits.">
+  <PageHead title="Help and useful numbers" lede="Where to get help in Birmingham, whether or not you live with us." />
+
+  <div class="wrap">
+    <div class="urgent">
+      <p><strong>If someone is in immediate danger, call <a href="tel:999">999</a>.</strong></p>
+      <p>Living with us and need an emergency repair? Call <Fact fact={site.urgent} /></p>
+    </div>
+    <p style="margin-top:1rem">The services below are run by other organisations, not by Sea Shore Housing.</p>
+  </div>
+
+  <nav class="wrap topic-links" aria-label="On this page">
+    {groups.map((g) => <a href={`#${g.id}`}>{g.title}</a>)}
+  </nav>
+
+  {groups.map((g, i) => (
+    <Section labelledby={`${g.id}-h`} tone={i % 2 ? 'sand' : 'paper'} class="help-group">
+      <div id={g.id} class="help-group__grid">
+        <div>
+          <h2 id={`${g.id}-h`}>{g.title}</h2>
+          {g.intro && <p>{g.intro}</p>}
+        </div>
+        <LineList lines={g.lines} />
+      </div>
+    </Section>
+  ))}
+
+  <Section labelledby="about-h">
+    <h2 id="about-h">About these numbers</h2>
+    <p>We checked each one on the organisation’s own website on <time datetime={checkedOn.iso}>{checkedOn.label}</time>. Tell us if one has changed.</p>
+    <details>
+      <summary>Where each number comes from</summary>
+      <ul class="ruled-list">
+        {sources.map((l) => <li><a href={l.source} rel="noreferrer">{l.name}</a></li>)}
+      </ul>
+    </details>
+    <p>“Leave this site” takes you to a weather page. It does not delete your browsing history.</p>
+  </Section>
+
+  <QuickExit />
+</Base>

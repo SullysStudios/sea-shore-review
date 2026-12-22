@@ -1,0 +1,87 @@
+---
+// A private first check before calling. It never says anyone is turned down
+// except on age, which the referral policy fixes at 18. Answers stay in the
+// page: nothing is sent or saved. Hidden without JavaScript; the page text
+// states the same rules.
+import Icon from './Icon.astro';
+import { homeless, tel } from '../data/helplines';
+import { site } from '../data/site';
+
+const questions = [
+  { key: 'age', text: 'Are you 18 or over?', unsure: false },
+  { key: 'link', text: 'Do you live, work or have family in Birmingham?', unsure: true },
+  { key: 'uc', text: 'Are you already claiming Universal Credit?', unsure: true },
+  { key: 'need', text: 'Do you need help with housing, for example you are homeless, at risk, or finding it hard to live on your own?', unsure: true },
+  { key: 'tonight', text: 'Do you have somewhere to stay tonight?', unsure: false },
+];
+---
+<div class="check" data-check hidden>
+  <form class="check__form">
+    {questions.map((q) => (
+      <fieldset>
+        <legend>{q.text}</legend>
+        <label class="pill"><input type="radio" name={q.key} value="yes" required /> <span>Yes</span></label>
+        <label class="pill"><input type="radio" name={q.key} value="no" /> <span>No</span></label>
+        {q.unsure && <label class="pill"><input type="radio" name={q.key} value="unsure" /> <span>Not sure</span></label>}
+      </fieldset>
+    ))}
+    <div class="button-row">
+      <button class="button" type="submit">Show my answer</button>
+      <button class="clear-search" type="reset">Start again</button>
+    </div>
+    <p class="hint">Your answers stay on this device. They are not sent to us or saved.</p>
+  </form>
+
+  <div class="check__result" tabindex="-1" hidden>
+    <div class="urgent" data-when="tonight">
+      <p><strong>Get help for tonight first.</strong> Call Birmingham City Council on <a href={tel(homeless[0].number)}>{homeless[0].number}</a> (option 3, weekdays 9am to 5pm), or out of hours on <a href={tel(homeless[1].number)}>{homeless[1].number}</a> if you are 18 or over.</p>
+    </div>
+    <div data-when="young">
+      <h3>We can only assess adults aged 18 and over</h3>
+      <p>If you are 17 or under and need somewhere to stay, call the council on <a href={tel(homeless[0].number)}>{homeless[0].number}</a> (option 3) in office hours, or <a href={tel(homeless[2].number)}>{homeless[2].number}</a> out of hours.</p>
+    </div>
+    <div data-when="good">
+      <h3>It is worth calling us</h3>
+      <p>Your answers match what we look for. This is not a decision: we talk with each person before anything is agreed.</p>
+    </div>
+    <div data-when="talk">
+      <h3>Call us before you rule yourself out</h3>
+      <ul class="check__notes">
+        <li data-when="uc">We ask applicants to be claiming Universal Credit already. You can <a href="https://www.gov.uk/universal-credit" rel="noreferrer">apply on GOV.UK</a>, or ask us about it first.</li>
+        <li data-when="link">We look for a link to Birmingham, such as living, working or family here. Tell us your situation.</li>
+        <li data-when="need">We provide housing with support. If you are not sure that is what you need, we can talk it through.</li>
+        <li data-when="unsure">“Not sure” is fine. We can check with you on the phone.</li>
+      </ul>
+    </div>
+    <a class="button" data-when="adult" href={site.phone.href}><Icon name="phone" size={19} />Call {site.phone.value}</a>
+  </div>
+</div>
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-check]')) {
+    const form = root.querySelector('form')!;
+    const result = root.querySelector<HTMLElement>('.check__result')!;
+    root.hidden = false;
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const answer = new FormData(form);
+      const adult = answer.get('age') === 'yes';
+      const notes = ['uc', 'link', 'need'].filter((key) => answer.get(key) === 'no');
+      const unsure = ['uc', 'link', 'need'].some((key) => answer.get(key) === 'unsure');
+      const show: Record<string, boolean> = {
+        tonight: answer.get('tonight') === 'no' && adult,
+        young: !adult,
+        adult,
+        good: adult && !notes.length && !unsure,
+        talk: adult && (notes.length > 0 || unsure),
+        uc: notes.includes('uc'),
+        link: notes.includes('link'),
+        need: notes.includes('need'),
+        unsure,
+      };
+      for (const part of result.querySelectorAll<HTMLElement>('[data-when]')) part.hidden = !show[part.dataset.when!];
+      result.hidden = false;
+      result.focus();
+    });
+    form.addEventListener('reset', () => { result.hidden = true; });
+  }
+</script>

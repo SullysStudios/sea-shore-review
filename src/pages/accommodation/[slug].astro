@@ -11,6 +11,7 @@ import Fact from '../../components/Fact.astro';
 import PhotoPlaceholder from '../../components/PhotoPlaceholder.astro';
 import { site } from '../../data/site';
 import { getProperties, type Property } from '../../lib/properties';
+import { areaGuides } from '../../data/nearby';
 
 export async function getStaticPaths() {
   return (await getProperties()).map((property) => ({ params: { slug: property.id }, props: { property } }));
@@ -25,6 +26,7 @@ const facts = [
   ['Bathrooms', p.bathrooms ? String(p.bathrooms) : undefined],
 ].filter((f): f is [string, string] => !!f[1]);
 const cover = p.photos[0];
+const guide = areaGuides.find((g) => p.area.startsWith(`${g.name},`));
 const more = p.photos.slice(1).map((ph) => ({ img: ph.file, caption: ph.description, alt: ph.description }));
 ---
 <Base title={p.name} description={p.summary}>
@@ -55,6 +57,7 @@ const more = p.photos.slice(1).map((ph) => ({ img: ph.file, caption: ph.descript
         <dl class="prop-spec">
           {facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
         </dl>
+        {guide && <p style="margin-top:1.5rem"><a class="text-link" href={`/areas/${guide.slug}/`}>What is near {guide.name} <Icon name="arrow" size={18} /></a></p>}
       </div>
       <div>
         {p.features.length > 0 && (

@@ -1,0 +1,14 @@
+---
+// For people reading on a phone or computer someone else may check. It swaps
+// this page for a weather page, so Back does not return to it. It cannot clear
+// browser history, and the page says so.
+---
+<a class="quick-exit" href="https://www.bbc.co.uk/weather" rel="noreferrer" data-quick-exit>Leave this site</a>
+<script>
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-quick-exit]')) {
+    link.addEventListener('click', (event) => {
+      event.preventDefault();
+      location.replace(link.href);
+    });
+  }
+</script>

@@ -1,0 +1,14 @@
+---
+// Phone numbers for other organisations (data/helplines.ts), large enough to tap.
+import { tel, type Line } from '../data/helplines';
+interface Props { lines: Line[] }
+const { lines } = Astro.props;
+---
+<ul class="lines">
+  {lines.map((l) => (
+    <li>
+      <div><strong>{l.name}</strong><span>{l.when}</span></div>
+      <a class="lines__number" href={tel(l.number)}>{l.number}</a>
+    </li>
+  ))}
+</ul>

@@ -9,9 +9,13 @@ import Faq from '../components/Faq.astro';
 import PageHead from '../components/PageHead.astro';
 import Section from '../components/Section.astro';
 import HomeIndex from '../components/HomeIndex.astro';
+import ApplyCheck from '../components/ApplyCheck.astro';
+import HomelessTonight from '../components/HomelessTonight.astro';
+import QuickExit from '../components/QuickExit.astro';
 import { site } from '../data/site';
 import { getProperties } from '../lib/properties';
 import bedroom2 from '../assets/rooms/bedroom-2.jpg';
+import '../styles/areas.css';
 
 const homes = await getProperties();
 const steps = [
@@ -24,9 +28,11 @@ const steps = [
 <Base title="Find housing" description="Looking for supported housing in Birmingham? See who Sea Shore Housing can help, where our homes are, and what happens after you get in touch.">
   <PageHead title="Find housing" lede="See who can apply, what it costs and how to get in touch." />
 
+  <HomelessTonight />
   <BeforeApplying />
   <nav class="wrap topic-links" aria-label="On this page">
     <a href="#who-h">Who we help</a>
+    <a href="#check-h">Check before you call</a>
     <a href="#costs-h">Costs and benefits</a>
     <a href="#next-h">What happens next</a>
     <a href="#faq-h">Questions</a>
@@ -39,7 +45,7 @@ const steps = [
         <p>We assess adults aged 18 and over in Birmingham who need support with housing. This can include people facing homelessness or finding it difficult to live independently.</p>
         <h3 style="margin-top:2rem">Where we have homes</h3>
         <p>Our homes are in <Fact fact={site.area} />. We do not publish property addresses.</p>
-        <p><a href="/accommodation/#areas-h">Compare distances from the city centre</a></p>
+        <p><a href="/areas/">See what is near each area</a></p>
       </div>
       <figure class="split-photo__fig">
         <div class="frame frame--deep">
@@ -50,8 +56,17 @@ const steps = [
     </div>
   </Section>
 
+  <Section labelledby="check-h" tone="sand">
+    <div class="sec__head">
+      <h2 id="check-h">Check before you call</h2>
+      <p>Five quick questions about you, or the person you are helping. It takes about a minute.</p>
+    </div>
+    <ApplyCheck />
+    <noscript><p>The questions need JavaScript. Call <a href={site.phone.href}>{site.phone.value}</a> and we can go through them with you.</p></noscript>
+  </Section>
+
   {homes.length > 0 && (
-    <Section labelledby="homes-h" tone="sand">
+    <Section labelledby="homes-h">
       <div class="sec__head">
         <h2 id="homes-h">Places to live</h2>
         <p>We show the area, never the address. Ask us what is available. <a href="/accommodation/">Photos and details of each home</a>.</p>
@@ -88,8 +103,10 @@ const steps = [
         </div>
       </div>
       <div>
-        <Faq items={[{ q: 'Who can apply?', a: 'Our referral policy covers adults aged 18 and over in Birmingham. You must already be claiming Universal Credit.' }, { q: 'Can I see a room first?', a: 'Ask the Housing Team about arranging a visit. You can also browse example rooms on Our homes.' }, { q: 'How long can I stay?', a: 'Your agreement sets out the conditions of your stay.' }, { q: 'Can I bring my belongings?', a: 'Check with the Housing Team before you move so you know what is provided and what will fit.' }]} />
+        <Faq items={[{ q: 'Who can apply?', a: 'Our referral policy covers adults aged 18 and over in Birmingham. You must already be claiming Universal Credit.' }, { q: 'Can I see a room first?', a: 'Ask the Housing Team about arranging a visit. You can also browse example rooms on Our homes.' }, { q: 'How long can I stay?', a: 'Your agreement sets out the conditions of your stay.' }, { q: 'Can I bring my belongings?', a: 'Check with the Housing Team before you move so you know what is provided and what will fit.' }, { q: 'Are there house rules?', a: 'Yes. Weapons, violence and threats are not allowed. Illicit substances, alcohol and smoking are not allowed in our homes. Pets and visitors need our written permission.' }, { q: 'What will I need to move in?', a: 'Identification, and details of your benefits or income for your accommodation or Housing Benefit claim. We will tell you if we need anything else.' }]} />
       </div>
     </div>
   </Section>
+
+  <QuickExit />
 </Base>

@@ -2,16 +2,10 @@
 // Secondary pages: structure only until the editor supplies approved copy.
 import Base from '../layouts/Base.astro';
 
-import { Picture } from 'astro:assets';
-import kitchen from '../assets/rooms/kitchen.jpg';
-import lounge from '../assets/rooms/lounge-2.jpg';
 import PageHead from '../components/PageHead.astro';
 
 export function getStaticPaths() {
   const pages = [
-    { slug: 'support', title: 'Support', description: 'Help with moving paperwork, benefits and repairs.', note: 'What support is offered (for example budgeting and tenancy support), how often and by whom.' },
-    { slug: 'about', title: 'About us', description: 'About Sea Shore Housing, a supported housing provider for adults in Birmingham.', note: 'Who Sea Shore is, the legal entity, and any accreditation once verified.' },
-    { slug: 'faqs', title: 'Questions and answers', description: 'Answers to common questions about Sea Shore Housing: who can apply, costs and Housing Benefit, viewing a room and the support you get.', note: 'Questions staff are asked most often, with answers signed off by the service lead.' },
     { slug: 'privacy', title: 'Privacy notice', description: 'How Sea Shore Housing collects, uses and protects your personal information, and your rights.', note: 'Controller, purposes, lawful basis, retention and rights. Written and approved by the privacy lead (D-05, D-06).' },
     { slug: 'accessibility', title: 'Accessibility statement', description: 'How accessible the Sea Shore Housing website is, and how to ask for information in another format.', note: 'Conformance status against WCAG 2.2 AA based on actual testing, known issues and how to request another format.' },
     { slug: 'cookies', title: 'Cookies', description: 'The cookies the Sea Shore Housing website uses. We set no tracking cookies.', note: 'The site sets no tracking cookies. List any essential cookies once the final build is known.' },
@@ -19,57 +13,19 @@ export function getStaticPaths() {
   return pages.map((p) => ({ params: { slug: p.slug }, props: p }));
 }
 const { title, description, slug } = Astro.props;
-const photo = slug === 'about' ? lounge : slug === 'support' ? kitchen : undefined;
-const questions = [
-  { q: 'How do I find housing?', href: '/find-housing/', link: 'Check who we help and what it costs' },
-  { q: 'Can I refer someone?', href: '/refer-someone/', link: 'Read the referral steps' },
-  { q: 'Where can I see the rooms?', href: '/accommodation/', link: 'See more example rooms' },
-  { q: 'How do I report a repair?', href: '/residents/#repairs', link: 'Get help with a repair' },
-  { q: 'How do I make a complaint?', href: '/residents/#complaints', link: 'Find the complaints procedure' },
-];
 ---
 <Base title={title} description={description}>
   <PageHead title={title} />
   <section class="band">
-    <div class:list={['wrap', photo && 'split']}>
+    <div class="wrap">
       <div class="reading">
-        {slug === 'faqs' && (
-          <div class="faq" data-answers data-fx="accordion">
-            <label hidden>Search questions <input type="search" /></label>
-            <button class="clear-search" type="button" hidden>Clear search</button>
-            <output class="visually-hidden" />
-            <p hidden role="status">No matching questions. Try another word or <a href="/contact/">contact us</a>.</p>
-            {questions.map(item => (
-              <details>
-                <summary>{item.q}</summary>
-                <div class="faq-body"><a href={item.href}>{item.link}</a></div>
-              </details>
-            ))}
-          </div>
-        )}
-        {slug === 'support' && (
-          <div class="tour" data-fx="feature-tour">
-            <h2>Help with your move</h2>
-            <p>Many tenants speak other languages. Tell us which parts of the paperwork you need help understanding.</p>
-            <details><summary>Moving in</summary><p>We arrange viewings and move-ins and help you understand how to end an old tenancy.</p></details>
-            <details><summary>Benefits</summary><p>We can help you sort out Universal Credit and Housing Benefit paperwork when you move.</p></details>
-            <details><summary>Repairs</summary><p>We handle repairs. <a href="/residents/#repairs">Report a repair</a>.</p></details>
-            <output class="visually-hidden"></output>
-          </div>
-        )}
-        {slug === 'about' && (
-          <div class="story">
-            <h2>Supported living in Birmingham</h2>
-            <p>Sea Shore Housing provides clean, fully furnished rooms in shared supported houses across Birmingham. We arrange viewings, move-ins and repairs. We help people understand the paperwork involved in moving.</p>
-            <p>Our <a href="/policies/">policies and procedures</a> explain how we assess referrals, keep residents safe and handle complaints.</p>
-          </div>
-        )}
         {slug === 'privacy' && <p><a href="/documents/data-protection-policy.pdf">Read our data protection policy (PDF)</a></p>}
         {slug === 'accessibility' && <p>Use the keyboard to move through links and controls. The site follows your device’s reduced motion setting. <a href="/policies/#formats-h">Request documents in another format</a>.</p>}
         {slug === 'privacy' && <section>
           <h2>Using your information</h2>
           <p>Sea Shore Housing collects the information needed for a specific purpose and keeps it only as long as necessary. You can ask how we use your information or request a copy.</p>
           <p>When you phone or email us, we use the details you give us to respond to your enquiry. Please only share what we need to help you.</p>
+          <p>The postcode box and the questions before you call work on your device. What you enter there is not sent to us or saved.</p>
           <p>For questions about your information, call <a href="tel:01217983198">0121 798 3198</a> and ask for the person responsible for data protection.</p>
           {import.meta.env.PUBLIC_PREVIEW !== '0' && <p class="ph-block">The callback form is for testing with fictional details only. It does not save or send a callback request.</p>}
         </section>}
@@ -83,40 +39,11 @@ const questions = [
           <h2>Website preferences</h2>
           <p>The site uses your device’s reduced motion setting. The room gallery and question search work in your browser.</p>
           <p>The gallery and search do not need tracking cookies. Your choices on these pages are temporary.</p>
+          <p>The postcode box, the questions before you call and the moving in checklist also work on your device. What you enter is not sent to us or saved.</p>
           <p><a href="/privacy/">Privacy notice</a></p>
         </section>}
-        {photo && <p><a href="/accommodation/">See more example rooms</a></p>}
         <a href="/contact/">Contact Sea Shore Housing</a>
       </div>
-      {photo && <Picture src={photo} alt={slug === 'about' ? 'A shared lounge' : 'A shared kitchen'} widths={[480, 900, 1200]} sizes="(min-width: 56rem) 45vw, 92vw" formats={['avif', 'webp']} />}
     </div>
   </section>
 </Base>
-<script>
-  // Swayform FAQ filtering preserves the open state of each answer.
-  const answers = document.querySelector('[data-answers]');
-  if (answers) {
-    const label = answers.querySelector('label')!;
-    const input = label.querySelector('input')!;
-    const empty = answers.querySelector('p')!;
-    const entries = Array.from(answers.querySelectorAll('details'));
-    label.hidden = false;
-    const clear = answers.querySelector('button')!;
-    clear.onclick = () => {
-      input.value = '';
-      input.dispatchEvent(new Event('input'));
-      input.focus();
-    };
-    input.oninput = () => {
-      clear.hidden = !input.value;
-      const words = input.value.toLowerCase().trim().split(/\s+/);
-      for (const entry of entries) {
-        const text = (entry.textContent ?? "").toLowerCase();
-        entry.hidden = !words.every(word => text.includes(word));
-      }
-      const count = entries.filter(entry => !entry.hidden).length;
-      empty.hidden = count > 0;
-      answers.querySelector('output')!.textContent = count ? count + (count === 1 ? ' question' : ' questions') : '';
-    };
-  }
-</script>

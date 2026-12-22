@@ -1,0 +1,21 @@
+---
+// Small map: one area and the city centre. Markers are areas, never homes.
+import { centre, locations } from '../data/areas';
+import { outline } from '../data/outline';
+interface Props { name: string }
+const { name } = Astro.props;
+const here = locations.find((l) => l.name === name)!;
+const left = here.x < centre.x;
+---
+<figure class="locator">
+  <svg viewBox="-16 0 372 450" role="img" aria-label={`Map of Birmingham showing ${name}, about ${here.miles.toFixed(1)} miles from the city centre.`}>
+    <path d={outline} fill="var(--cyan)" fill-opacity=".26" />
+    <line x1={centre.x} y1={centre.y} x2={here.x} y2={here.y} class="locator__line" />
+    <circle cx={centre.x} cy={centre.y} r="7" fill="var(--ink)" />
+    <text x={centre.x} y={centre.y - 16} text-anchor="middle">City centre</text>
+    <circle cx={here.x} cy={here.y} r="20" fill="var(--cyan)" opacity=".35" />
+    <circle cx={here.x} cy={here.y} r="9" fill="var(--indigo)" />
+    <text x={here.x} y={here.y + 40} text-anchor={left ? 'start' : 'end'} dx={left ? -24 : 24} class="locator__name">{name}</text>
+  </svg>
+  <figcaption class="fig">The marker shows the area, never a home. Boundary from ONS, Open Government Licence.</figcaption>
+</figure>

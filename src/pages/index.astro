@@ -7,6 +7,9 @@ import Skyline from '../components/Skyline.astro';
 import HomeHero from '../components/HomeHero.astro';
 import RoomGallery from '../components/RoomGallery.astro';
 import Section from '../components/Section.astro';
+import AreaFinder from '../components/AreaFinder.astro';
+import { areaGuides } from '../data/nearby';
+import '../styles/areas.css';
 import kitchen2 from '../assets/rooms/kitchen-2.jpg';
 ---
 <Base title="Supported housing" description="Sea Shore Housing provides supported housing for adults in Birmingham. Find out if we can help, refer someone you support, or get help if you live with us.">
@@ -16,11 +19,28 @@ import kitchen2 from '../assets/rooms/kitchen-2.jpg';
     <div class="visit-copy">
       <h2 id="homes-h" tabindex="-1">Inside our homes</h2>
       <Skyline />
-      <a class="text-link" href="/accommodation/#areas-h"><Icon name="pin" size={21} /> Where we have homes</a>
+      <a class="text-link" href="/areas/"><Icon name="pin" size={21} /> Where we have homes</a>
     </div>
     <p class="gallery-intro">Real photos from different Sea Shore homes. Choose a photo to enlarge it.</p>
     <RoomGallery />
   </section>
+
+  <Section labelledby="area-h">
+    <div class="index-split index-split--tight">
+      <div>
+        <h2 id="area-h">Find your area</h2>
+        <p>We have homes in eight parts of Birmingham. See which is closest to your work, college, family or appointments.</p>
+        <ul class="chips" style="margin-top:1.5rem">
+          {areaGuides.map((g) => <li><a href={`/areas/${g.slug}/`}>{g.name}</a></li>)}
+        </ul>
+        <p style="margin-top:1.5rem"><a class="text-link" href="/areas/">Compare all the areas <Icon name="arrow" size={18} /></a></p>
+      </div>
+      <div>
+        <AreaFinder />
+        <noscript><p><a href="/areas/#compare-h">Compare the areas side by side</a>.</p></noscript>
+      </div>
+    </div>
+  </Section>
 
   <Section labelledby="help-h" tone="sand">
     <div class="index-split">

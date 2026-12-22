@@ -23,6 +23,7 @@ export const nav = [
   { href: '/refer-someone/', label: 'Refer someone' },
   { href: '/residents/', label: 'I live here' },
   { href: '/accommodation/', label: 'Our homes' },
+  { href: '/areas/', label: 'Areas' },
   { href: '/contact/', label: 'Contact' },
 ];
 
@@ -32,6 +33,7 @@ export const footerSections = [
     links: [
       { href: '/find-housing/', label: 'Find housing' },
       { href: '/accommodation/', label: 'Our homes' },
+      { href: '/areas/', label: 'Find your area' },
       { href: '/refer-someone/', label: 'Refer someone' },
       { href: '/faqs/', label: 'FAQs' },
       { href: '/about/', label: 'About us' },
@@ -45,6 +47,7 @@ export const footerSections = [
       { href: '/support/', label: 'Support at home' },
       { href: '/residents/#safeguarding', label: 'Safeguarding' },
       { href: '/residents/#complaints', label: 'Make a complaint' },
+      { href: '/help/', label: 'Help and useful numbers' },
     ],
   },
 ];

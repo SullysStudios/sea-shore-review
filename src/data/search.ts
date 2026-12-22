@@ -8,9 +8,11 @@ export const indexablePaths = [
   '/residents/',
   '/contact/',
   '/accommodation/',
+  '/areas/',
   '/support/',
   '/about/',
   '/faqs/',
+  '/help/',
   '/policies/',
   '/privacy/',
   '/accessibility/',
@@ -18,7 +20,7 @@ export const indexablePaths = [
 ] as const;
 
 // Never listed: error page, holding page, photo credits, callback form and confirmation.
-export const noindexPaths = ['/404/', '/holding/', '/photo-credits/', '/request-a-callback/'] as const;
+export const noindexPaths = ['/404/', '/holding/', '/photo-credits/', '/referral-sheet/', '/request-a-callback/'] as const;
 
 /** Release builds set PUBLIC_PREVIEW=0; anything else is a preview or staging build. */
 export const isPreview = (env: Record<string, string | undefined>) => env.PUBLIC_PREVIEW !== '0';

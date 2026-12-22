@@ -1,0 +1,84 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Section from '../components/Section.astro';
+import Icon from '../components/Icon.astro';
+import { handbook, moveOn, movingIn, movingOut, supportAreas } from '../data/handbook';
+import { site } from '../data/site';
+import kitchen from '../assets/rooms/kitchen.jpg';
+import '../styles/areas.css';
+---
+<Base title="Support" description="The support that comes with Sea Shore Housing: a support worker, help with benefits and health appointments, a moving in checklist and move-on support.">
+  <PageHead title="Support" lede="Somewhere to live, with help to keep it and move forward." />
+
+  <nav class="wrap topic-links" aria-label="On this page">
+    <a href="#worker-h">Your support</a>
+    <a href="#moving-in">Moving in</a>
+    <a href="#moving-on">Moving on</a>
+  </nav>
+
+  <Section labelledby="worker-h">
+    <div class="split-photo">
+      <div>
+        <h2 id="worker-h">Your support worker</h2>
+        <p>You will have a support worker. You agree realistic goals together, write them into a support plan and review it as things change.</p>
+        <p>Please take part in planned sessions, and tell your support worker early if you cannot make one. You can ask questions about your support, or raise a concern, at any time.</p>
+        <p>Many residents speak other languages. Tell us which parts of the paperwork you need help understanding.</p>
+      </div>
+      <figure class="split-photo__fig">
+        <div class="frame frame--deep"><Picture src={kitchen} alt="A shared kitchen" formats={['avif', 'webp']} widths={[500, 800, 1100]} sizes="(min-width: 56rem) 45vw, 92vw" loading="lazy" decoding="async" /></div>
+        <figcaption class="fig">Example shared kitchen</figcaption>
+      </figure>
+    </div>
+  </Section>
+
+  <Section labelledby="can-h" tone="sand">
+    <div class="index-split index-split--tight">
+      <div>
+        <h2 id="can-h">What support can include</h2>
+        <p>It depends on what you need.</p>
+      </div>
+      <ul class="ticks">{supportAreas.map((s) => <li><Icon name="check" size={18} />{s}</li>)}</ul>
+    </div>
+  </Section>
+
+  <Section labelledby="in-h">
+    <div id="moving-in" class="index-split index-split--tight">
+      <div>
+        <h2 id="in-h">Moving in checklist</h2>
+        <p>Tick things off as you go. Ticks are not saved, so print the page if you want to keep it.</p>
+        <p>We can arrange viewings and move-ins, and help you end an old tenancy and sort out Universal Credit and Housing Benefit paperwork.</p>
+      </div>
+      <ul class="checklist">
+        {movingIn.map(([title, text]) => <li><label><input type="checkbox" autocomplete="off" /><span><strong>{title}</strong>{text}</span></label></li>)}
+      </ul>
+    </div>
+  </Section>
+
+  <Section labelledby="on-h" tone="sand">
+    <div id="moving-on" class="index-split index-split--tight">
+      <div>
+        <h2 id="on-h">Moving on</h2>
+        <p>Supported housing is a step towards living more independently. We plan the move at a pace that suits your circumstances.</p>
+        <ul class="ticks">{moveOn.map((s) => <li><Icon name="check" size={18} />{s}</li>)}</ul>
+      </div>
+      <div>
+        <h3>When you move out</h3>
+        <dl class="targets">
+          {movingOut.map(([title, text]) => <div><dt>{title}</dt><dd>{text}</dd></div>)}
+        </dl>
+      </div>
+    </div>
+  </Section>
+
+  <Section labelledby="cta-h">
+    <div class="prop-cta">
+      <div>
+        <h2 id="cta-h">Questions about support?</h2>
+        <p><a href={handbook}>Read the customer handbook (PDF)</a>. It lists older phone numbers, so use the one here.</p>
+      </div>
+      <a class="button" href={site.phone.href}>Call {site.phone.value} <Icon name="arrow" size={20} /></a>
+    </div>
+  </Section>
+</Base>

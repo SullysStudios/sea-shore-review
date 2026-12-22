@@ -1,0 +1,71 @@
+---
+// Orders the areas by distance from a postcode district the visitor chooses.
+// Everything happens on their device: nothing is sent, stored or put in the URL.
+// Without JavaScript the form stays hidden and the comparison table is enough.
+import { locations } from '../data/areas';
+import { districts } from '../data/districts';
+import { areaSlug } from '../data/nearby';
+
+const points = locations.map((l) => ({
+  name: l.name,
+  slug: areaSlug(l.name),
+  east: l.x * 60 + 398000,
+  north: 302000 - l.y * 60,
+}));
+---
+<div class="finder" data-finder data-points={JSON.stringify(points)} data-districts={JSON.stringify(districts)} hidden>
+  <form class="finder__form" novalidate>
+    <label for="finder-input">Postcode of a place you need to be near</label>
+    <p class="hint" id="finder-hint">Work, college, family or a regular appointment. The first half is enough, for example B12.</p>
+    <div class="finder__row">
+      <input id="finder-input" name="district" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="8" aria-describedby="finder-hint finder-privacy" />
+      <button class="button" type="submit">Sort areas</button>
+    </div>
+    <p class="hint" id="finder-privacy">What you type stays on this device. It is not sent to us or saved.</p>
+  </form>
+  <p class="finder__status" role="status"></p>
+  <ol class="finder__results"></ol>
+</div>
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-finder]')) {
+    type Point = { name: string; slug: string; east: number; north: number };
+    const points: Point[] = JSON.parse(root.dataset.points!);
+    const districts: Record<string, [number, number]> = JSON.parse(root.dataset.districts!);
+    const input = root.querySelector('input')!;
+    const status = root.querySelector<HTMLElement>('[role=status]')!;
+    const list = root.querySelector('ol')!;
+    root.hidden = false;
+    root.querySelector('form')!.addEventListener('submit', (event) => {
+      event.preventDefault();
+      // "b12 8af", "B128AF" and "B12" all mean district B12.
+      const typed = input.value.toUpperCase().replace(/\s+/g, '');
+      const district = typed.length > 4 ? typed.slice(0, -3) : typed;
+      const place = Object.hasOwn(districts, district) ? districts[district] : undefined;
+      list.replaceChildren();
+      input.setAttribute('aria-invalid', String(!place));
+      if (!place) {
+        status.textContent = 'We could not find that one. Type the first half of a B postcode, for example B12.';
+        return;
+      }
+      const ranked = points
+        .map((p) => ({ ...p, miles: Math.hypot(p.east - place[0], p.north - place[1]) / 1609.344 }))
+        .sort((a, b) => a.miles - b.miles);
+      const furthest = ranked.at(-1)!.miles;
+      status.textContent = `Nearest to ${district} first: ${ranked[0].name}, about ${ranked[0].miles.toFixed(1)} miles in a straight line.`;
+      for (const area of ranked) {
+        const item = document.createElement('li');
+        item.style.setProperty('--v', `${(100 * area.miles) / furthest}%`);
+        const link = document.createElement('a');
+        link.href = `/areas/${area.slug}/`;
+        const name = document.createElement('span');
+        name.textContent = area.name;
+        const miles = document.createElement('b');
+        miles.textContent = `${area.miles.toFixed(1)} mi`;
+        link.appendChild(name);
+        link.appendChild(miles);
+        item.appendChild(link);
+        list.appendChild(item);
+      }
+    });
+  }
+</script>

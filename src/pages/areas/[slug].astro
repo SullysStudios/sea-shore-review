@@ -1,0 +1,105 @@
+---
+// One guide per area (data/nearby.ts). Nothing here is measured from a home.
+import { Picture } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Section from '../../components/Section.astro';
+import AreaLocator from '../../components/AreaLocator.astro';
+import BeforeApplying from '../../components/BeforeApplying.astro';
+import Icon, { type IconName } from '../../components/Icon.astro';
+import { locations } from '../../data/areas';
+import { areaGuides, checkedOn, type AreaGuide, type Place } from '../../data/nearby';
+import { site } from '../../data/site';
+import { getProperties } from '../../lib/properties';
+import '../../styles/areas.css';
+
+export function getStaticPaths() {
+  return areaGuides.map((guide) => ({ params: { slug: guide.slug }, props: { guide } }));
+}
+const { guide } = Astro.props as { guide: AreaGuide };
+const miles = locations.find((l) => l.name === guide.name)!.miles;
+const homes = (await getProperties()).filter((p) => p.data.area.startsWith(`${guide.name},`));
+const [station, ...otherStations] = guide.rail;
+const distance = (place: Place) => `${place.miles.toFixed(1)} mi`;
+const cards: { icon: IconName; label: string; place: Place; note?: string }[] = [
+  { icon: 'pin', label: 'Nearest train station', place: station, note: otherStations.map((s) => `Also ${s.name}, ${distance(s)}.`).join(' ') },
+  { icon: 'briefcase', label: 'Jobcentre Plus', place: guide.jobcentre, note: 'Yours depends on your exact address. This is the DWP’s answer for the middle of the area.' },
+  { icon: 'heart', label: 'Doctor (GP)', place: guide.gp, note: 'Practices only register people who live in their catchment area.' },
+  { icon: 'shield', label: 'Pharmacy', place: guide.pharmacy },
+  { icon: 'file', label: 'Library', place: guide.library, note: guide.slug === 'acocks-green' ? 'Acocks Green Library was listed as closed on 22 December 2026.' : undefined },
+  { icon: 'home', label: 'Green space', place: guide.park },
+];
+const journey = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(`${guide.name}, Birmingham`)}&travelmode=transit`;
+---
+<Base title={`Supported housing in ${guide.name}`} description={`Supported housing in ${guide.name}, Birmingham, with Sea Shore Housing. What is nearby: ${station.name} station, Jobcentre Plus, doctor, library and green space.`}>
+  <PageHead title={guide.name} lede={`Supported housing in ${guide.name}, Birmingham, and what is nearby.`} parent={{ href: '/areas/', label: 'Areas' }} />
+
+  <div class="wrap">
+    <dl class="stats">
+      <div><dt>To the city centre</dt><dd>{miles.toFixed(1)} <small>miles</small></dd></div>
+      <div><dt>To {station.name} station</dt><dd>{station.miles.toFixed(1)} <small>miles</small></dd></div>
+      <div><dt>Bus stops within ¼ mile</dt><dd>{guide.busStops}</dd></div>
+    </dl>
+  </div>
+
+  <Section labelledby="near-h">
+    <div class="near">
+      <div>
+        <h2 id="near-h">What is nearby</h2>
+        <ul class="places">
+          {cards.map(({ icon, label, place, note }) => (
+            <li>
+              <Icon name={icon} />
+              <div>
+                <span class="places__label">{label}</span>
+                <strong>{place.href ? <a href={place.href} rel="noreferrer">{place.name}</a> : place.name}</strong>
+                {place.detail && <span>{place.detail}</span>}
+                {note && <span class="places__note">{note}</span>}
+              </div>
+              <b>{distance(place)}</b>
+            </li>
+          ))}
+        </ul>
+        <p class="source">Straight-line distances from the middle of the area, not from a home. Checked <time datetime={checkedOn.iso}>{checkedOn.label}</time>. <a href="/areas/#compare-h">Sources and comparison</a>.</p>
+        <p><a class="text-link" href={journey} rel="noreferrer">Plan a bus or train journey from {guide.name} <Icon name="arrow" size={18} /></a><br /><span class="source">Opens Google Maps.</span></p>
+      </div>
+      <AreaLocator name={guide.name} />
+    </div>
+  </Section>
+
+  <Section labelledby="homes-h" tone="sand">
+    <div class="sec__head">
+      <h2 id="homes-h">Our homes in {guide.name}</h2>
+      <p>We show the area, never the address. Call to ask whether a room is free.</p>
+    </div>
+    {homes.length > 0
+      ? (
+        <ul class="home-cards">
+          {homes.map((home) => (
+            <li>
+              <a href={`/accommodation/${home.id}/`}>
+                {home.data.photos[0] && <Picture src={home.data.photos[0].file} alt={home.data.photos[0].description} formats={['avif', 'webp']} widths={[480, 800, 1100]} sizes="(min-width: 56rem) 40vw, 92vw" loading="lazy" decoding="async" />}
+                <span class="home-cards__body">
+                  {!home.data.published && <span class="prop-tag">Draft</span>}
+                  <strong>{home.data.name}</strong>
+                  <span>{home.data.summary}</span>
+                  <span class="home-cards__more">See this home <Icon name="arrow" size={18} /></span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+      : <p>Photos of our homes in {guide.name} are not online yet. Call us and we can tell you about them.</p>}
+  </Section>
+
+  <BeforeApplying />
+
+  <Section labelledby="more-h">
+    <h2 id="more-h">Other areas</h2>
+    <ul class="chips">
+      {areaGuides.filter((g) => g.slug !== guide.slug).map((g) => <li><a href={`/areas/${g.slug}/`}>{g.name}</a></li>)}
+    </ul>
+    <p style="margin-top:2rem">Referring someone? <a href="/refer-someone/">Read how referrals work</a> or call <a href={site.phone.href}>{site.phone.value}</a>.</p>
+  </Section>
+</Base>

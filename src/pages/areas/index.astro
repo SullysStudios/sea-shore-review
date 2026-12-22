@@ -1,0 +1,80 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Section from '../../components/Section.astro';
+import AreaFinder from '../../components/AreaFinder.astro';
+import AreaMap from '../../components/AreaMap.astro';
+import Icon from '../../components/Icon.astro';
+import { locations } from '../../data/areas';
+import { areaGuides, areaSlug, checkedOn } from '../../data/nearby';
+import { site } from '../../data/site';
+import '../../styles/areas.css';
+
+// Same order as the map: nearest to the city centre first.
+const rows = locations.map((l) => ({ miles: l.miles, ...areaGuides.find((g) => g.slug === areaSlug(l.name))! }));
+const near = (place: { name: string; miles: number }) => `${place.name}, ${place.miles.toFixed(1)} mi`;
+---
+<Base title="Find your area" description="Compare the eight Birmingham areas where Sea Shore Housing has homes: trains, buses, Jobcentre Plus, doctors, libraries and parks nearby.">
+  <PageHead title="Find your area" lede="We have homes in eight parts of Birmingham. See what is close to each one before you call." />
+
+  <Section labelledby="finder-h" tone="sand">
+    <div class="index-split index-split--tight">
+      <div>
+        <h2 id="finder-h">Close to the places you need</h2>
+        <p>Put in a postcode you need to get to, and we will order the areas from nearest to furthest.</p>
+      </div>
+      <div>
+        <AreaFinder />
+        <noscript><p>Sorting needs JavaScript. The comparison below works without it.</p></noscript>
+      </div>
+    </div>
+  </Section>
+
+  <Section labelledby="compare-h">
+    <div class="sec__head">
+      <h2 id="compare-h">Compare the areas</h2>
+      <p>Straight-line distances in miles from the middle of each area. They are not walking distances, and not from any home.</p>
+    </div>
+    <table class="compare">
+      <thead>
+        <tr>
+          <th scope="col">Area</th>
+          <th scope="col">City centre</th>
+          <th scope="col">Nearest station</th>
+          <th scope="col">Bus stops within ¼ mile</th>
+          <th scope="col">Jobcentre Plus</th>
+          <th scope="col">Library</th>
+          <th scope="col">Park</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr>
+            <th scope="row"><a href={`/areas/${r.slug}/`}>{r.name}</a></th>
+            <td data-label="City centre">{r.miles.toFixed(1)} mi</td>
+            <td data-label="Nearest station">{near(r.rail[0])}</td>
+            <td data-label="Bus stops within ¼ mile">{r.busStops}</td>
+            <td data-label="Jobcentre Plus">{near(r.jobcentre)}</td>
+            <td data-label="Library">{near(r.library)}</td>
+            <td data-label="Park">{near(r.park)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p class="source">Checked <time datetime={checkedOn.iso}>{checkedOn.label}</time>. Stations and bus stops: Department for Transport (NaPTAN). Jobcentres: DWP. Libraries: Birmingham City Council. Parks: OS Open Greenspace. Contains public sector information licensed under the Open Government Licence v3.0. Contains OS data © Crown copyright and database right 2026.</p>
+  </Section>
+
+  <Section labelledby="areas-h" tone="sand">
+    <AreaMap />
+  </Section>
+
+  <Section labelledby="cta-h">
+    <div class="prop-cta">
+      <div>
+        <h2 id="cta-h">Not sure which area suits you?</h2>
+        <p>Tell us where you need to be and we can talk it through. We cannot promise a room in a particular area.</p>
+      </div>
+      <a class="button" href={site.phone.href}>Call {site.phone.value} <Icon name="arrow" size={20} /></a>
+    </div>
+  </Section>
+</Base>
