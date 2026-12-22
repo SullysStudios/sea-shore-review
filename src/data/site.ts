@@ -60,6 +60,7 @@ export const footerSections = [
 
 export const footerLegalLinks = [
   { href: '/policies/', label: 'Policies' },
+  { href: '/terms/', label: 'Terms of use' },
   { href: '/privacy/', label: 'Privacy notice' },
   { href: '/accessibility/', label: 'Accessibility' },
   { href: '/cookies/', label: 'Cookies' },

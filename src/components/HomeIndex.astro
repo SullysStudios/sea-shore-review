@@ -16,7 +16,7 @@ const bedrooms = (n?: number) => (n ? `${n} ${n === 1 ? 'bedroom' : 'bedrooms'}`
       <li>
         <a href={`/accommodation/${h.id}/`}>
           {!compact && (
-            <span class="photo" style={main ? `view-transition-name: room-${h.id}` : undefined}>
+            <span class="photo">
               {main
                 ? <Picture src={main.file} alt="" formats={['avif', 'webp']} widths={[320, 640, 1100]} sizes="(min-width: 46rem) 50vw, 90vw" loading="lazy" decoding="async" />
                 : <span class="photo--none">Photos to follow</span>}

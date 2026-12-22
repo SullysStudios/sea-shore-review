@@ -1,4 +1,3 @@
-import { revealStrips } from './strips';
 // Swayform Index Rail. Keep each link usable on the first touch.
 for (const list of document.querySelectorAll<HTMLOListElement>('[data-directory], [data-rooms]')) {
   const links = list.querySelectorAll('a');
@@ -18,7 +17,6 @@ for (const list of document.querySelectorAll<HTMLOListElement>('[data-directory]
   let active: HTMLAnchorElement | undefined;
   function select(link: HTMLAnchorElement) {
     if (!wide.matches || active === link) return;
-    const direction = active && active.compareDocumentPosition(link) & Node.DOCUMENT_POSITION_PRECEDING ? -1 : 1;
     active?.classList.remove('previewing');
     active = link;
     link.classList.add('previewing');
@@ -27,9 +25,7 @@ for (const list of document.querySelectorAll<HTMLOListElement>('[data-directory]
     if (image) image.loading = 'eager';
     const caption = document.createElement('figcaption');
     caption.textContent = link.querySelector('.rooms__name')!.textContent;
-    const previous = preview.querySelector('img');
     preview.replaceChildren(photo, caption);
-    if (previous) revealStrips(photo, previous, direction);
   }
   for (const link of links) {
     link.addEventListener('focus', () => select(link));

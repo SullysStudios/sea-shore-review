@@ -1,33 +1,11 @@
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
-// FORMA Press Bloom. Keep the label visible under a translucent cyan pulse.
-for (const button of document.querySelectorAll<HTMLElement>('.room-view button, .street-controls > button, .gallery-controls button')) {
-  button.addEventListener('click', event => {
-    if (reduced.matches || !button.animate) return;
-    const rect = button.getBoundingClientRect();
-    const bloom = document.createElement('span');
-    bloom.ariaHidden = 'true';
-    Object.assign(bloom.style, {
-      position: 'absolute', pointerEvents: 'none', borderRadius: '50%', background: 'var(--cyan)',
-      width: '230%', aspectRatio: '1', translate: '-50% -50%',
-      left: event.detail ? event.clientX - rect.left + 'px' : '50%',
-      top: event.detail ? event.clientY - rect.top + 'px' : '50%',
-    });
-    button.appendChild(bloom);
-    const pulse = bloom.animate([{ scale: '0', opacity: .42 }, { scale: '1', opacity: 0 }],
-      { duration: 430, easing: 'ease-out' });
-    pulse.finished.finally(() => bloom.remove());
-  });
-}
-
 // Native dialog enhancement of FORMA Essentials lightbox.
 for (const dialog of document.querySelectorAll<HTMLDialogElement>('.room-view')) {
   if (typeof dialog.showModal !== 'function') continue;
   const stage = dialog.querySelector<HTMLElement>('.exposure')!;
   const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-rooms] a, [data-gallery] .enlarge'));
   const caption = dialog.querySelector('figcaption')!;
-  const position = dialog.querySelector<HTMLElement>('.position')!;
-  position.style.setProperty('--count', String(links.length));
   const queue: {value: number; absolute: boolean}[] = [];
   let active = 0;
   let generation = 0;
@@ -88,7 +66,6 @@ for (const dialog of document.querySelectorAll<HTMLDialogElement>('.room-view'))
       left: buttons[active].offsetLeft - (thumbs.clientWidth - buttons[active].offsetWidth) / 2,
       behavior: animate && !reduced.matches ? 'smooth' : 'instant',
     });
-    position.style.setProperty('--index', String(active));
   }
   function reset() {
     generation++;
@@ -107,26 +84,15 @@ for (const dialog of document.querySelectorAll<HTMLDialogElement>('.room-view'))
       const index = step.absolute ? step.value : (active + step.value + links.length) % links.length;
       if (index === active) continue;
       const { face, photo, source } = makeFace(index);
-      const previous = stage.lastElementChild as HTMLElement;
       // Keep the current photo visible while the next full-size image loads.
       try { await photo.decode(); } catch { photo.src = source.currentSrc || source.src; }
       if (session !== generation || !dialog.open) return;
       active = index;
       describe(true);
-      if (!reduced.matches && typeof stage.animate === 'function') {
-        previous.ariaHidden = 'true';
-        stage.appendChild(face);
-        const fade = face.animate([{ opacity: 0 }, { opacity: 1 }], { duration: queue.length ? 70 : 160 });
-        await fade.finished.catch(() => {});
-        if (session !== generation || !dialog.open) return;
-      }
       stage.replaceChildren(face);
     }
     running = false;
   }
-  reduced.addEventListener('change', () => {
-    if (reduced.matches) stage.getAnimations({ subtree: true }).forEach(a => a.finish());
-  });
   let start: PointerEvent | undefined;
   stage.onpointerdown = event => {
     start = event.isPrimary ? event : undefined;

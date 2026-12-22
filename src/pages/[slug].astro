@@ -3,9 +3,11 @@
 import Base from '../layouts/Base.astro';
 
 import PageHead from '../components/PageHead.astro';
+import { company, site } from '../data/site';
 
 export function getStaticPaths() {
   const pages = [
+    { slug: 'terms', title: 'Terms of use', description: 'What the information on the Sea Shore Housing website is for, and what to check with us before you rely on it.', note: 'Draft written from facts already on the site. The service owner needs to approve it before release.' },
     { slug: 'privacy', title: 'Privacy notice', description: 'How Sea Shore Housing collects, uses and protects your personal information, and your rights.', note: 'Controller, purposes, lawful basis, retention and rights. Written and approved by the privacy lead (D-05, D-06).' },
     { slug: 'accessibility', title: 'Accessibility statement', description: 'How accessible the Sea Shore Housing website is, and how to ask for information in another format.', note: 'Conformance status against WCAG 2.2 AA based on actual testing, known issues and how to request another format.' },
     { slug: 'cookies', title: 'Cookies', description: 'The cookies the Sea Shore Housing website uses. We set no tracking cookies.', note: 'The site sets no tracking cookies. List any essential cookies once the final build is known.' },
@@ -19,6 +21,22 @@ const { title, description, slug } = Astro.props;
   <div class="sec">
     <div class="wrap">
       <div class="reading">
+        {slug === 'terms' && <section>
+          {import.meta.env.PUBLIC_PREVIEW !== '0' && <p class="placeholder">Draft wording. The service owner needs to approve it before release.</p>}
+          <h2>Who runs this website</h2>
+          <p>{company.name} runs this website under the name {site.name.value}. Our company number is <a href={company.register} rel="noreferrer">{company.number}</a>.</p>
+          <h2>What the information is for</h2>
+          <p>These pages give general information about our supported housing in Birmingham. They are not an offer of a room, and nothing you enter here decides whether you can apply. Call <a href={site.phone.href}>{site.phone.value}</a> to check rooms, costs and anything else before you rely on it.</p>
+          <p>If you live with us, your signed agreement sets out the conditions of your stay.</p>
+          <h2>Pictures and distances</h2>
+          <p>Room photos are examples from different homes. The scenes at the top of the home page are illustrations. Distances are straight lines from the middle of each area, so journeys will be longer.</p>
+          <h2>Other organisations</h2>
+          <p>We link to other websites and list phone lines that we do not run. Check with each organisation for its current details.</p>
+          <h2>In an emergency</h2>
+          <p>Do not use this website to report an emergency. If someone is in immediate danger, call <a href="tel:999">999</a>. For emergency or out-of-hours repairs, call <a href={site.urgent.href}>{site.urgent.value}</a>.</p>
+          <h2>Your information</h2>
+          <p>Our <a href="/privacy/">privacy notice</a> explains how we use personal information.</p>
+        </section>}
         {slug === 'accessibility' && <p>Use the keyboard to move through links and controls. The site follows your device’s reduced motion setting. <a href="/policies/#formats-h">Request documents in another format</a>.</p>}
         {slug === 'privacy' && <section>
           <h2>Using your information</h2>

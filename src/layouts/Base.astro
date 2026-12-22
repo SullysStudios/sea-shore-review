@@ -49,17 +49,7 @@ const share = indexable && await getImage({ src: lounge, width: 1200, height: 63
       </>
     ) : <meta name="robots" content="noindex" />}
     {Astro.slots.has('safety') && <meta name="referrer" content="no-referrer" />}
-    <meta name="theme-color" content="#2c398b" />
-    {path.startsWith('/accommodation/') && (
-      <style is:inline>
-        /* FORMA Smooth view change, native MPA opt-in on both ends only. */
-        @media (prefers-reduced-motion: no-preference) {
-          @view-transition { navigation: auto; }
-          ::view-transition-group(*) { animation-duration: var(--settle); animation-timing-function: var(--ease); }
-          ::view-transition-group(root) { animation-duration: 140ms; }
-        }
-      </style>
-    )}
+    <meta name="theme-color" content="#12395f" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
   <body id="top">

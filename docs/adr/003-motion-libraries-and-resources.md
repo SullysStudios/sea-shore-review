@@ -13,6 +13,8 @@ The owner supplied a list of animation libraries, scroll libraries, UI kits, res
 
 It was also judged against the Impeccable guidance in `animate.md`: *"Do not add a dependency for an effect the existing stack can express cleanly"*.
 
+**Update, 22 December 2026:** Lucide has been removed. Controls now use words, so the site has no icon set. See `DESIGN.md`.
+
 ## Adopted now
 
 | Item | How it is used | Why |

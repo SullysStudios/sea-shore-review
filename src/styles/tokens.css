@@ -2,27 +2,20 @@
   /* Arial matches the lettering in the Sea Shore logo. */
   --body: Arial, Helvetica, sans-serif;
 
-  --indigo: #2c398b;
-  --deep: #171d49;
-  --blue: #00699a;
-  --cyan: #00abed;
-  --foam: #72e2ff;
-  --ink: #1c2140;
-  --muted: #50566f;
-  --mist: #f0f5fa;
-  --white: #fff;
-  --error: #a21c37;
-  --blush: #fff1ec;
-  --rust: #882b22;
-  --draft: #fbf0cf;
-  --shadow: rgb(23 29 73 / .12);
+  /* Sea blues from the logo on a cool stone page. No pure white, neon or pastels. */
+  --navy: #12395f;
+  --deep: #0b2540;
+  --blue: #0b5c8a;
+  --ink: #16222d;
+  --muted: #4a5661;
+  --paper: #eceeec;
+  --stone: #dbdfdd;
+  --field: #f7f8f7;
+  --light: #f3f5f4;
+  --error: #9c1c32;
+  --rust: #84291f;
 
   --edge-min: 6.4vw;
   --gutter: max(var(--edge-min), (100% - 80rem) / 2);
   --section: clamp(3.5rem, 7vw, 7rem);
-  --radius: .5rem;
-
-  --quick: 200ms;
-  --settle: 480ms;
-  --ease: cubic-bezier(.33, 0, .2, 1);
 }

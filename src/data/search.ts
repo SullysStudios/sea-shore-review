@@ -14,6 +14,7 @@ export const indexablePaths = [
   '/faqs/',
   '/help/',
   '/policies/',
+  '/terms/',
   '/privacy/',
   '/accessibility/',
   '/cookies/',

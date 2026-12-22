@@ -2,17 +2,16 @@
 name: Sea Shore Housing
 description: Supported housing in Birmingham, shown through its real rooms.
 colors:
-  ink: "#1c2140"
-  indigo: "#2c398b"
-  deep: "#171d49"
-  blue: "#00699a"
-  cyan: "#00abed"
-  mist: "#f0f5fa"
-  paper: "#ffffff"
-  muted: "#50566f"
-  focus: "#72e2ff"
-  urgent: "#882b22"
-  error: "#a21c37"
+  ink: "#16222d"
+  navy: "#12395f"
+  deep: "#0b2540"
+  blue: "#0b5c8a"
+  paper: "#eceeec"
+  stone: "#dbdfdd"
+  light: "#f3f5f4"
+  muted: "#4a5661"
+  urgent: "#84291f"
+  error: "#9c1c32"
 typography:
   display:
     fontFamily: "Arial, Helvetica, sans-serif"
@@ -28,19 +27,22 @@ typography:
 
 # Sea Shore Housing
 
-Indigo page heads, white pages and one pale blue tint. Tokens are in `src/styles/tokens.css`. Shared styles are in `src/styles/global.css`. The homepage tour is in `src/styles/home.css`.
+Navy page heads on a cool stone page. Tokens are in `src/styles/tokens.css`. Shared styles are in `src/styles/global.css`. The homepage tour is in `src/styles/home.css`.
 
 ## Rules
 
-- Separate things with space and type. Do not add divider lines, borders round text, wave or skyline drawings, or numbers in circles.
-- Do not lay content out as three equal cards or columns. Use a sentence, a list, or a heading with its content beside it.
-- Buttons and photos share one corner radius (`--radius`). Links are underlined text without arrows.
-- No small capital labels above headings, no text joined with middle dots and no icons used as decoration.
-- Use the pale blue tint for one section on a page at most, plus the footer. Red is only for urgent help and errors.
+- Separate things with space and type. No divider lines, coloured side stripes, progress lines, wave or skyline drawings, or numbers in circles.
+- No rows of three. That covers cards, tabs, link rows, buttons and footer columns. Use a list, a sentence, or a heading with its content beside it.
+- Square corners. No drop shadows, glass effects, glows, dot patterns or bento grids.
+- No icon set. Controls use words such as Previous, Next and Copy.
+- No pure white page, purple, neon or pastel panels. Urgent help is solid dark red.
+- No small capital labels above headings, middle dots, em dashes or emoji. Avoid “it’s not this, it’s that” phrasing.
+- No fades, reveals or hover movement. Hover only changes colour or underline.
+- No invented testimonials, figures or claims.
 
 ## Homepage tour
 
-The owner has approved the scroll-driven tour and its pictures. Keep its scenes, pictures and motion as they are. The pictures are labelled “Illustrative scenes”. The room gallery below it uses real photos.
+The owner has approved the scroll-driven tour and its pictures. Keep its scenes, pictures and picture motion as they are. The pictures are labelled “Illustrative scenes”. The room gallery below it uses real photos.
 
 ## Photography
 
@@ -52,7 +54,7 @@ Housing seekers, professionals and residents get equal routes from the homepage.
 
 ## Motion
 
-Page photos settle once on load, questions open smoothly and pages dissolve into each other. All of it stops under reduced motion.
+The tour is the only motion. Its pictures move with the scroll and its text switches without fading. Reduced motion turns the picture movement off.
 
 ## Service information
 

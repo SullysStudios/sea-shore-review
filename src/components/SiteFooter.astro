@@ -1,6 +1,5 @@
 ---
 import Fact from './Fact.astro';
-import Logo from './Logo.astro';
 import { footerLegalLinks, footerSections, site } from '../data/site';
 interface Props { bare?: boolean }
 const { bare = false } = Astro.props;
@@ -10,14 +9,12 @@ const year = new Date().getUTCFullYear();
 <footer class="site-footer">
   <div class="wrap">
     {!bare && (
-      <div class="footer-main">
-        <div>
-          <a class="footer-logo" href="/" aria-label="Sea Shore Housing, home"><Logo id="footer-logo" /></a>
+      <>
+        <div class="footer-call">
           <p>Supported housing in Birmingham</p>
-          <a class="footer-phone" href={site.phone.href}>{site.phone.value}</a>
-          <p class="footer-danger">If someone is in immediate danger, call <a href="tel:999">999</a>.</p>
+          <a href={site.phone.href}>{site.phone.value}</a>
         </div>
-        {footerSections.map(({ title, links }) => (
+        {[...footerSections, { title: 'This website', links: footerLegalLinks }].map(({ title, links }) => (
           <nav aria-label={title}>
             <h2>{title}</h2>
             <ul>
@@ -25,38 +22,28 @@ const year = new Date().getUTCFullYear();
             </ul>
           </nav>
         ))}
-      </div>
+      </>
     )}
-    {bare && <p>If someone is in immediate danger, call <a href="tel:999">999</a>.</p>}
-    <div class="footer-legal">
-      <p>© {year} {site.name.value}{!site.legalEntity.placeholder && <>. <Fact fact={site.legalEntity} />.</>}</p>
-      {!bare && (
-        <nav aria-label="Website information">
-          <ul>
-            {footerLegalLinks.map(({ href, label }) => <li><a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a></li>)}
-          </ul>
-        </nav>
-      )}
-    </div>
+    <p class="footer-end">If someone is in immediate danger, call <a href="tel:999">999</a>.</p>
+    <p>© {year} {site.name.value}{!site.legalEntity.placeholder && <>. <Fact fact={site.legalEntity} />.</>}</p>
   </div>
 </footer>
 
 <style>
-  .footer-main { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 3fr) minmax(0, 3fr); gap: 2.5rem 4vw; }
-  .footer-logo { display: block; width: 12rem; margin-bottom: 1rem; mix-blend-mode: multiply; }
-  .footer-phone { display: inline-block; padding-block: .3rem; font-size: clamp(1.7rem, 2.8vw, 2.4rem); letter-spacing: -.03em; text-decoration: none; }
-  .footer-phone:hover { text-decoration: underline; text-decoration-thickness: 2px; }
-  .footer-danger { margin-top: .75rem; }
-  h2 { margin-bottom: .5rem; font-size: 1rem; font-weight: 700; letter-spacing: 0; line-height: 1.6; }
-  ul { list-style: none; padding: 0; }
-  .site-footer nav a { display: inline-block; padding-block: .3rem; color: var(--ink); text-decoration: none; }
-  .site-footer nav a:is(:hover, [aria-current]) { color: var(--indigo); text-decoration: underline; }
-  .footer-legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; margin-top: clamp(2.5rem, 4vw, 4rem); font-size: .93rem; color: var(--muted); }
-  .footer-legal ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
-  .footer-legal nav a { color: var(--muted); }
+  .footer-call { margin-bottom: clamp(2rem, 4vw, 3.5rem); }
+  .footer-call a { display: inline-block; font-size: clamp(2.2rem, 5vw, 4.5rem); letter-spacing: -.04em; line-height: 1.2; text-decoration: none; }
+  .footer-call a:hover { text-decoration: underline; text-decoration-thickness: 3px; }
+  /* Each group is a line of links beside its name, not another column. */
+  nav { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: 0 2rem; margin-top: .75rem; }
+  h2 { margin: 0; padding-block: .3rem; font-size: 1rem; font-weight: 700; letter-spacing: 0; line-height: 1.6; color: inherit; }
+  ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0 1.75rem; }
+  nav a { display: inline-block; padding-block: .3rem; text-decoration: none; }
+  nav a:is(:hover, [aria-current]) { text-decoration: underline; }
+  .footer-end { margin-top: clamp(2rem, 4vw, 3.5rem); }
+  .footer-end + p { margin-top: .25rem; }
   @media (max-width: 48rem) {
-    .footer-main { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .footer-main > div { grid-column: 1 / -1; }
-    .site-footer nav a { padding-block: .6rem; }
+    nav { grid-template-columns: minmax(0, 1fr); margin-top: 1.5rem; }
+    ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    nav a { padding-block: .55rem; }
   }
 </style>

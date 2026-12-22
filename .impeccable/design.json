@@ -1,14 +1,14 @@
 {
   "name": "Sea Shore Housing",
   "tokens": "src/styles/tokens.css",
-  "motion": "src/styles/global.css",
+  "motion": "src/styles/home.css",
   "composer": "docs/forma/sea-shore.json",
   "palette": {
-    "indigo": "#2c398b",
-    "cyan": "#00abed",
-    "highlight": "#72e2ff",
-    "paper": "#ffffff",
-    "ink": "#1c2140"
+    "navy": "#12395f",
+    "deep": "#0b2540",
+    "paper": "#eceeec",
+    "stone": "#dbdfdd",
+    "ink": "#16222d"
   },
   "typography": {
     "display": "Arial",

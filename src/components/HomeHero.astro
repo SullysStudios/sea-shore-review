@@ -1,5 +1,4 @@
 ---
-import Icon from './Icon.astro';
 import Logo from './Logo.astro';
 import { site } from '../data/site';
 import street from '../assets/tour/street.webp';
@@ -40,7 +39,7 @@ const steps = ['Welcome', 'How it works', 'Rooms', 'Next step'];
         <h1>A place to<br /> call home.</h1>
         <p>Shared supported housing for adults in Birmingham.</p>
         <div class="walk-actions">
-          <a class="walk-primary" href="#how-it-works">How it works <Icon name="up" size={20} /></a>
+          <a class="walk-primary" href="#how-it-works">How it works</a>
           <a href="#homes-h">Skip to photos</a>
         </div>
         <p class="walk-start">You can also go straight to <a href="/find-housing/">finding housing</a>, <a href="/refer-someone/">referring someone</a> or <a href="/residents/">help for residents</a>.</p>
@@ -73,7 +72,7 @@ const steps = ['Welcome', 'How it works', 'Rooms', 'Next step'];
           {rooms.map(({ name }) => <button type="button">{name}</button>)}
         </div>
         <div class="walk-actions">
-          <a class="walk-primary" href="#homes-h">See real photos <Icon name="arrow" size={20} /></a>
+          <a class="walk-primary" href="#homes-h">See real photos</a>
         </div>
       </div>
     </div>
@@ -93,13 +92,13 @@ const steps = ['Welcome', 'How it works', 'Rooms', 'Next step'];
     </div>
 
     <nav class="walk-rail" aria-label="Housing guide" hidden>
-      <span class="walk-count" aria-live="polite" aria-atomic="true"></span>
+      <span class="walk-count visually-hidden" aria-live="polite" aria-atomic="true"></span>
       <div class="walk-steps">
-        {steps.map((step, i) => <button type="button" aria-label={`Step ${i + 1}: ${step}`}><span>{step}</span></button>)}
+        {steps.map((step, i) => <button type="button" aria-label={`Step ${i + 1}: ${step}`}><b aria-hidden="true">{i + 1}</b><span>{step}</span></button>)}
       </div>
       <span class="walk-note">Illustrative scenes</span>
-      <button type="button" class="walk-prev" aria-label="Previous step"><Icon name="arrow" size={21} /></button>
-      <button type="button" class="walk-next" aria-label="Next step"><Icon name="arrow" size={21} /></button>
+      <button type="button" class="walk-prev" aria-label="Previous step">Previous</button>
+      <button type="button" class="walk-next" aria-label="Next step">Next</button>
     </nav>
   </div>
 </section>
