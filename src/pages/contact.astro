@@ -1,12 +1,11 @@
 ---
-import { whatsappNumber } from '../data/site';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import PageHead from '../components/PageHead.astro';
 import ContactRoutes from '../components/ContactRoutes.astro';
 ---
-<Base title="Contact the housing team in Birmingham" description="Find the right phone number for housing enquiries, referrals and emergency repairs. Current residents can also contact the team by email.">
-  <PageHead title="Contact us" lede="Choose the right number for your enquiry or repair." />
+<Base title="Contact the housing team in Birmingham" description="Find the right phone number for housing enquiries, referrals and emergency repairs. You can also email, text or use WhatsApp.">
+  <PageHead title="Contact us" lede="Choose the right contact for your enquiry or repair." />
   <section class="band">
     <div class="wrap split" style="align-items:start">
       <ContactRoutes heading="Phone, email and urgent help" />
@@ -17,7 +16,6 @@ import ContactRoutes from '../components/ContactRoutes.astro';
             <p>Check who we can help, what to ask about costs and how an assessment works.</p>
           </div>
           <a class="button" href="/find-housing/#check-h">Check before you call <Icon name="arrow" size={20} /></a>
-          {whatsappNumber && <a class="button" href={'https://wa.me/' + whatsappNumber}>Message us on WhatsApp</a>}
         </div>
         <h2 style="margin-top:2rem">More ways to get help</h2>
         <p><a class="text-link" href="/refer-someone/">Refer someone for housing <Icon name="arrow" size={18} /></a></p>

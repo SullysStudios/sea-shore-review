@@ -2,8 +2,6 @@ import { areaNames } from './areas';
 // Verified contacts include their link destinations.
 export type Fact = { value: string; placeholder: boolean; handbook?: string; href?: string };
 
-export const whatsappNumber = '';
-
 export const company = {
   name: 'SEA SHORE LTD',
   number: '10290052',
@@ -17,7 +15,9 @@ export const site = {
   enquiries: { value: 'info@seashorehousing.co.uk', href: 'mailto:info@seashorehousing.co.uk', placeholder: false }, // business and general enquiries
   tenants: { value: 'tenants@seashorehousing.co.uk', href: 'mailto:tenants@seashorehousing.co.uk', placeholder: false }, // current tenants only
   urgent: { value: '07309 246744', href: 'tel:07309246744', placeholder: false },
-  textRelay: { value: 'Accessible alternative contact to confirm', placeholder: true },
+  // For people who cannot phone. The same phone as urgent repairs, by text or WhatsApp.
+  text: { value: '07309 246744', href: 'sms:07309246744', placeholder: false },
+  whatsapp: { value: 'Message us on WhatsApp', href: 'https://wa.me/447309246744', placeholder: false },
   area: { value: 'Birmingham: ' + areaNames, placeholder: false }, // confirmed by owner 9 Dec 2026
   serviceCharge: { value: 'weekly', placeholder: false }, // paid by every resident for electricity, gas, water and wifi. The amount is given on enquiry, not shown (decided 23 Dec 2026)
   legalEntity: { value: `${company.name} · Company number ${company.number}`, placeholder: false, href: company.register }, // D-05

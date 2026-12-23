@@ -105,6 +105,7 @@ Pick a quiet time when someone can test email.
 - [ ] That every resident pays a weekly service charge for electricity, gas, water and wifi. The website now says this and asks people to call for the amount; the handbook says only some residents may pay one
 - [ ] That applicants must claim Universal Credit, which they can do just before moving in, and receive Housing Benefit. The website now says this
 - [ ] That someone reads both mailboxes: info@ for general and business enquiries, tenants@ for current tenants
+- [ ] That someone reads texts and WhatsApp messages sent to 07309 246744
 - [ ] Repair targets, referral and appeal times, and house rules
 - [ ] The privacy notice
 
