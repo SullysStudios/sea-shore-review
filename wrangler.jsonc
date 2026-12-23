@@ -17,7 +17,12 @@
   // Production alternate URLs could bypass hostname controls (implementation plan).
   "workers_dev": false,
   "preview_urls": false,
-  "observability": { "enabled": true },
+  // Keep our own log lines (event and field names only). Cloudflare's automatic
+  // per-request logs can hold visitors' IP addresses, so they are off.
+  "observability": {
+    "enabled": true,
+    "logs": { "enabled": true, "invocation_logs": false }
+  },
   "upload_source_maps": true,
   "env": {
     // Review copy on a workers.dev address. Build without PUBLIC_PREVIEW=0 so
