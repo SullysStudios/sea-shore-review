@@ -1,0 +1,29 @@
+---
+// FORMA Wave Loom + Liquid Divide. One set of contour lines, fitted to
+// each band. No canvas, timers or pointer tracking.
+interface Props { dark?: boolean }
+const { dark = false } = Astro.props;
+---
+<svg class:list={['waterlines', { dark }]} viewBox="0 0 1200 96" preserveAspectRatio="none" aria-hidden="true" fill="none">
+  {Array.from({ length: 12 }, (_, i) => (
+    <path d={`M-1 ${23 + i*5} C310 ${156 - i*6} 450 ${-68 + i*15} 770 ${49+i*2} S1050 ${70-i*7} 1201 ${8+i*6}`}
+      stroke="currentColor" vector-effect="non-scaling-stroke" stroke-opacity={.12 + i * .016} />
+  ))}
+</svg>
+<style>
+  .waterlines {
+    display: block; pointer-events: none; width: 100%; height: clamp(2rem, 4vw, 4.5rem);
+    color: var(--cyan); position: absolute; bottom: 0; left: 0;
+    mask-image: linear-gradient(to right, transparent 18%, black 90%);
+  }
+  .waterlines.dark { position: static; height: clamp(2.5rem, 6vw, 6rem); color: var(--foam); mask-image: none; }
+  @media (max-width: 48rem) {
+    .waterlines:not(.dark) { height: 1.4rem; mask-image: linear-gradient(to right, transparent, black); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .dark path { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
+      @keyframes rise { from { translate: 0 48px; opacity: .15; } }
+    }
+  }
+</style>

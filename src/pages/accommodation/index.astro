@@ -1,22 +1,30 @@
 ---
 // All published homes (drafts too when running `pnpm dev`). Content: src/content/properties.
+import { CigaretteOff, Sparkles, Trash, Volume1 } from '@lucide/astro';
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import Section from '../../components/Section.astro';
 import RoomIndex from '../../components/RoomIndex.astro';
 import AreaMap from '../../components/AreaMap.astro';
-import MapSources from '../../components/MapSources.astro';
 import HomeIndex from '../../components/HomeIndex.astro';
+import Icon from '../../components/Icon.astro';
+import Fact from '../../components/Fact.astro';
 import { site, vacancies } from '../../data/site';
 import { getProperties } from '../../lib/properties';
 
 const homes = await getProperties();
 ---
 <Base title="Photos of shared homes in Birmingham" description="See photos of bedrooms, kitchens and shared spaces in our Birmingham homes. Read the house rules and ask about a viewing.">
-  <PageHead title="Our homes" lede="Real rooms in our shared homes across Birmingham. Call to ask about a suitable room, the support you need and how to arrange a viewing.">
+  <PageHead title="Our homes" lede="Explore real rooms in our shared homes across Birmingham. We keep home addresses private." />
+
+  <Section labelledby="vacancies-h" class="availability">
+    <div>
+    <h2 id="vacancies-h">Room availability</h2>
     {vacancies && <p>{vacancies.update} Last checked <time datetime={vacancies.checked}>{vacancies.checked}</time>.</p>}
-    <div class="actions"><a class="button" href={site.phone.href}>Call {site.phone.value}</a></div>
-  </PageHead>
+    <p>Call to ask about a suitable room, the support you need and how to arrange a viewing.</p>
+    </div>
+    <a class="button" href={site.phone.href}><Icon name="phone" size={19} />Call {site.phone.value}</a>
+  </Section>
 
   <Section labelledby="homes-h">
     {homes.length
@@ -26,32 +34,33 @@ const homes = await getProperties();
           <HomeIndex homes={homes} />
         </>
       )
-      : <RoomIndex />}
+      : (
+        <RoomIndex />
+      )}
   </Section>
 
-  <Section labelledby="areas-h" tone="mist">
-    <div class="columns homes-map">
-      <div>
-        <h2 id="areas-h">Where we have homes</h2>
-        <p>Choose an area to see its transport, health services and parks. The map shows the middle of each area. We keep home addresses private.</p>
-        <MapSources />
-      </div>
-      <AreaMap />
-    </div>
+  <Section labelledby="rules-h" class="rules" tone="navy">
+    <h2 id="rules-h">Living in a shared home</h2>
+    <p><a href="/residents/#rules">Read the house rules</a>, including the rules on visitors, pets and alcohol.</p>
+    <ul>
+      <li><CigaretteOff aria-hidden="true" />No smoking.</li>
+      <li><Sparkles aria-hidden="true" />Clean up after yourself and keep shared areas tidy.</li>
+      <li><Trash aria-hidden="true" />Use the bins provided.</li>
+      <li><Volume1 aria-hidden="true" />Keep noise and music down.</li>
+    </ul>
   </Section>
 
-  <Section labelledby="rules-h">
-    <div class="columns">
-      <h2 id="rules-h">Living in a shared home</h2>
+  <Section labelledby="areas-h">
+    <AreaMap />
+  </Section>
+
+  <Section labelledby="cta-h" tone="sand">
+    <div class="prop-cta">
       <div>
-        <p class="lead">No smoking. Clean up after yourself, use the bins provided, and keep noise and music down.</p>
-        <p>There are also rules on visitors, pets and alcohol. <a href="/residents/#rules">Read the house rules</a>.</p>
+        <h2 id="cta-h">Interested in one of our homes?</h2>
+        <p>Call us on <Fact fact={site.phone} /> to ask about costs or arrange a viewing.</p>
       </div>
+      <a class="button" href={site.phone.href}>Call {site.phone.value} <Icon name="arrow" size={20} /></a>
     </div>
   </Section>
 </Base>
-<style>
-  .homes-map { align-items: center; }
-  .homes-map :global(.map) { max-width: 30rem; justify-self: center; }
-  .homes-map :global(.note) { margin-top: 1.5rem; }
-</style>

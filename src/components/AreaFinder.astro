@@ -2,32 +2,39 @@
 // Render all links in distance order. The form only reorders them on this device.
 import { locations } from '../data/areas';
 import { areaSlug } from '../data/nearby';
+import Icon from './Icon.astro';
 const onHome = Astro.url.pathname === '/';
 ---
-<div class="finder columns" data-finder>
+<div class="finder" data-finder>
   <div>
     <h2 id="finder-h">{onHome ? 'Find your area' : 'Which area is closest?'}</h2>
     <form hidden novalidate>
-      <label class="label" for="finder-input">Postcode of a place you want to be near</label>
-      <p class="hint" id="finder-hint">Enter a Birmingham postcode or its first half. We measure from the centre of the district, even for a full postcode.</p>
+      <label for="finder-input">Postcode of a place you want to be near</label>
+      <p class="hint" id="finder-hint">Enter a Birmingham postcode or its first half. We use the centre of the district, even for a full postcode.</p>
       <div class="finder__row">
         <input id="finder-input" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="16" aria-describedby="finder-hint finder-privacy finder-message" />
         <button class="button" type="submit">Sort areas</button>
       </div>
-      <p class="hint" id="finder-privacy">What you type stays on this device.</p>
+      <p class="hint" id="finder-privacy"><Icon name="shield" size={18} />Your entry stays on this device.</p>
       <p id="finder-message" role="status"></p>
     </form>
-    <noscript><p>Choose a guide from the list. Sorting by postcode needs JavaScript.</p></noscript>
-    {onHome && <a class="text-link" href="/areas/#compare-h">Compare transport and services</a>}
+    <noscript><p>Choose a guide below. Sorting by postcode needs JavaScript.</p></noscript>
+    <a class="text-link" href={onHome ? '/areas/' : '#compare-h'}>Compare transport and services <Icon name="arrow" size={18} /></a>
   </div>
-  <div class="finder__list">
-    <h3 id="distance-origin">Miles from Birmingham city centre</h3>
+  <div>
+    <h3 id="distance-origin">From Birmingham city centre</h3>
     <ol class="finder__results" role="list" aria-labelledby="distance-origin">
       {locations.map((l) => (
-        <li><a href={`/areas/${areaSlug(l.name)}/`}><span>{l.name}</span><b>{l.miles.toFixed(1)} mi</b></a></li>
+        <li>
+          <a href={`/areas/${areaSlug(l.name)}/`}>
+            <span>{l.name}</span>
+            <b>{l.miles.toFixed(1)} mi</b>
+            <Icon name="arrow" size={17} />
+          </a>
+        </li>
       ))}
     </ol>
-    <p class="hint" style="margin-top:1rem">Straight-line distances to the middle of each area.</p>
+    <p class="hint">Straight-line distances to area centres. Select an area for its guide.</p>
   </div>
 </div>
 <script>
@@ -75,7 +82,7 @@ const onHome = Astro.url.pathname === '/';
         miles: Math.hypot(area.east - east, area.north - north) / 1609.344,
       })).sort((a, b) => a.miles - b.miles);
       display(ranked);
-      heading.textContent = `Miles from the centre of ${result.district}`;
+      heading.textContent = `From the centre of ${result.district}`;
       const first = ranked[0];
       status.textContent = `${first.name} is closest, about ${first.miles.toFixed(1)} miles in a straight line.`;
     });

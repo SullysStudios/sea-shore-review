@@ -1,0 +1,6 @@
+---
+// Marks a passage that needs approved wording from the Sea Shore editor (D-03, D-04).
+interface Props { note: string }
+const { note } = Astro.props;
+---
+<p class="ph-block"><strong>Copy to come:</strong> {note}</p>

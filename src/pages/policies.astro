@@ -4,6 +4,7 @@
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import Section from '../components/Section.astro';
+import Icon from '../components/Icon.astro';
 import { policies, policyGroups } from '../data/policies';
 
 const groups = (Object.keys(policyGroups) as (keyof typeof policyGroups)[]).map((key) => ({
@@ -18,31 +19,39 @@ const groups = (Object.keys(policyGroups) as (keyof typeof policyGroups)[]).map(
 >
   <PageHead
     title="Policies and procedures"
-    lede="Read a summary here or open the full document as a PDF."
+    lede="Open a summary or download the full policy as a PDF. Ask us if you need one in large print, another language or another format."
   />
 
+  <p class="wrap">Some documents list older office contacts. Use our <a href="/contact/">current phone numbers</a> for enquiries and repairs.</p>
+  <nav class="wrap topic-links" aria-label="Policy categories">
+    {groups.map(group => <a href={`#docs-${group.key}`}>{group.label}</a>)}
+  </nav>
   {groups.map((g, gi) => (
-    <Section labelledby={`docs-${g.key}`} class={gi ? 'sec--follow' : undefined}>
-      <h2 id={`docs-${g.key}`}>{g.label}</h2>
-      <ul class="documents">
+    <Section labelledby={`docs-${g.key}`} tone={gi % 2 ? 'sand' : 'paper'}>
+      <div class="sec__head">
+        <h2 id={`docs-${g.key}`}>{g.label}</h2>
+      </div>
+      <div class="edition" data-fx="journal-edition">
         {g.docs.map(d => (
-          <li>
-            <a href={`/documents/${d.file}`}>{d.title}</a>
-            <p>{d.summary}</p>
-            <p class="small">PDF, {d.pages} pages, {d.kb} KB</p>
-          </li>
+          <article>
+            <details>
+              <summary>{d.title}</summary>
+              <p>{d.summary}</p>
+            </details>
+            <a href={`/documents/${d.file}`} download aria-label={`Download ${d.title}, PDF, ${d.pages} pages, ${d.kb} KB`}>
+              <Icon name="download" size={19} /> PDF ({d.pages} pages, {d.kb} KB)
+            </a>
+          </article>
         ))}
-      </ul>
+        <output class="visually-hidden"></output>
+      </div>
     </Section>
   ))}
 
-  <Section labelledby="formats-h" class="sec--follow">
-    <div class="columns">
-      <h2 id="formats-h">Other formats</h2>
-      <p><a href="/contact/">Contact us</a> if you need a document in large print, another language or another format. Some documents list older office contacts, so use the <a href="/contact/">phone numbers on our contact page</a>.</p>
+  <Section labelledby="formats-h">
+    <div class="sec__head">
+      <h2 id="formats-h">Need a document in another format?</h2>
+      <p><a href="/contact/">Contact us</a> to ask about other formats.</p>
     </div>
   </Section>
 </Base>
-<style>
-  h2 { margin-bottom: 2rem; }
-</style>

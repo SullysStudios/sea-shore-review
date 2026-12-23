@@ -1,0 +1,23 @@
+---
+// Icon set: Lucide (ISC licence, https://lucide.dev), rendered to inline SVG at
+// build time, so no client JavaScript. Decorative only: always aria-hidden.
+// Names stay local so pages don't depend on the library's naming.
+import {
+  House, Users, KeyRound, Phone, MessageCircle, Calendar, Wrench, TriangleExclamationPoint,
+  ShieldCheck, Heart, Clock, MapPin, Check, ArrowRight, ArrowUp, Briefcase, Mail, PoundSterling, BedDouble,
+  FileText, Download,
+} from '@lucide/astro';
+
+const map = {
+  home: House, people: Users, key: KeyRound, phone: Phone, chat: MessageCircle, calendar: Calendar,
+  wrench: Wrench, alert: TriangleExclamationPoint, shield: ShieldCheck, heart: Heart, clock: Clock,
+  pin: MapPin, check: Check, arrow: ArrowRight, up: ArrowUp, briefcase: Briefcase, mail: Mail, pound: PoundSterling, bed: BedDouble,
+  file: FileText, download: Download,
+} as const;
+export type IconName = keyof typeof map;
+
+interface Props { name: IconName; size?: number; class?: string }
+const { name, size = 24, class: cls } = Astro.props;
+const Glyph = map[name];
+---
+<Glyph class:list={['icon', cls]} size={size} stroke-width={1.8} aria-hidden="true" focusable="false" />

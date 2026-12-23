@@ -1,12 +1,14 @@
 ---
 // Shared layout: one title pattern; canonical on the production host or noindex, never both.
 import '../styles/global.css';
+import '../styles/coast.css';
 import { isPreview } from '../data/search';
 import { homeSchema, jsonLd } from '../lib/search';
 import { getImage } from 'astro:assets';
 import lounge from '../assets/rooms/lounge-2.jpg';
 import Logo from '../components/Logo.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import Icon from '../components/Icon.astro';
 import { site, nav } from '../data/site';
 
 interface Props {
@@ -49,20 +51,30 @@ const share = indexable && await getImage({ src: lounge, width: 1200, height: 63
       </>
     ) : <meta name="robots" content="noindex" />}
     {Astro.slots.has('safety') && <meta name="referrer" content="no-referrer" />}
-    <meta name="theme-color" content="#12395f" />
+    <meta name="theme-color" content="#2c398b" />
+    {path.startsWith('/accommodation/') && (
+      <style is:inline>
+        /* FORMA Smooth view change, native MPA opt-in on both ends only. */
+        @media (prefers-reduced-motion: no-preference) {
+          @view-transition { navigation: auto; }
+          ::view-transition-group(*) { animation-duration: var(--settle); animation-timing-function: var(--ease); }
+          ::view-transition-group(root) { animation-duration: 140ms; }
+        }
+      </style>
+    )}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
   <body id="top">
     <a class="skip" href="#main">Skip to main content</a>
     {preview && (
-      <div class="preview-banner" role="region" aria-label="Preview status" data-nosnippet><p class="wrap">Preview. Service information is awaiting final checks.</p></div>
+      <div class="preview-banner" role="region" aria-label="Preview status" data-nosnippet><div class="wrap"><strong>Preview.</strong> Service information is awaiting final checks.</div></div>
     )}
     <header class="site-header">
       <div class="wrap">
         <slot name="safety">
-          <a class="urgent-link" href="/residents/#urgent">Urgent help</a>
+          <a class="urgent-link" href="/residents/#urgent"><Icon name="phone" size={17} />Urgent help</a>
         </slot>
-        <a class="brand" href="/" aria-label="Sea Shore Housing, home">
+        <a class="brand brand--logo" href="/" aria-label="Sea Shore Housing, home">
           <Logo id="header-logo" />
         </a>
         {!bare && (
@@ -75,11 +87,11 @@ const share = indexable && await getImage({ src: lounge, width: 1200, height: 63
               </ul>
             </nav>
             <details class="menu">
-              <summary>Menu</summary>
+              <summary><span class="bars" aria-hidden="true"></span> Menu</summary>
               <nav class="menu-panel" aria-label="Main">
                 <ul>
                   {nav.map((n) => (
-                    <li><a href={n.href} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a></li>
+                    <li><a href={n.href} aria-current={path === n.href ? 'page' : undefined}>{n.label}<Icon name="arrow" size={20} /></a></li>
                   ))}
                 </ul>
                 <ul>
@@ -98,6 +110,7 @@ const share = indexable && await getImage({ src: lounge, width: 1200, height: 63
       <slot />
     </main>
     <SiteFooter bare={bare} />
+    <script is:inline src="/forma/essentials.js" defer></script>
     <script>
       import '../scripts/scroll';
       import '../scripts/navigation';

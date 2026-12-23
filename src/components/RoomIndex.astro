@@ -1,6 +1,7 @@
 ---
 import { Picture } from 'astro:assets';
 import PhotoViewer from './PhotoViewer.astro';
+import Icon from './Icon.astro';
 import bedroom from '../assets/rooms/bedroom-3.jpg';
 import kitchen from '../assets/rooms/kitchen.jpg';
 import lounge from '../assets/rooms/lounge-2.jpg';
@@ -13,18 +14,19 @@ const rooms = [
   ['Bathroom', bathroom, 'Bath with a screen and overhead shower'],
 ] as const;
 ---
-<div class="intro">
+<div class="sec__head">
   <h2 id="homes-h">A look inside</h2>
-  <p>These examples come from different homes. Choose a room to enlarge the photo.</p>
+  <p>Choose a room to enlarge the photo. These examples come from different homes.</p>
 </div>
-<ol class="rooms" data-rooms>
+<ol class="prop-index" data-rooms>
   {rooms.map(([name, file, alt], i) => (
     <li>
       <a href={file.src}>
-        <span class="photo">
+        <span class="prop-index__photo">
           <Picture src={file} widths={[440, 800, 1200]} sizes="(min-width: 56rem) 42vw, 90vw" formats={['avif', 'webp']} alt={alt} loading={i ? 'lazy' : 'eager'} />
         </span>
-        <span class="rooms__name">{name}</span>
+        <span class="prop-index__body"><span class="prop-index__title">{name}</span></span>
+        <Icon name="arrow" class="prop-index__arrow" />
       </a>
     </li>
   ))}

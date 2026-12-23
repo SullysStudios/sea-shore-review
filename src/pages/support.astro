@@ -1,29 +1,50 @@
 ---
+import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import Section from '../components/Section.astro';
+import Icon from '../components/Icon.astro';
 import { handbook, moveOn, movingIn, movingOut, supportAreas } from '../data/handbook';
+import { site } from '../data/site';
 import kitchen from '../assets/rooms/kitchen.jpg';
+import '../styles/areas.css';
 ---
 <Base title="Housing support, moving in and moving on" description="See how a support worker can help with budgeting, benefits, appointments and moving on. Use the checklist to prepare for a move.">
-  <PageHead title="Support" lede="Get help with everyday tasks, prepare to move in and plan your next home." photo={{ src: kitchen, alt: 'A shared kitchen with dark units, a wooden worktop and a freestanding cooker.', note: 'Example shared kitchen', position: '50% 62%' }} />
+  <PageHead title="Support" lede="Get help with everyday tasks, prepare to move in and plan your next home." />
+
+  <nav class="wrap topic-links" aria-label="On this page">
+    <a href="#worker-h">Your support</a>
+    <a href="#moving-in">Moving in</a>
+    <a href="#moving-on">Moving on</a>
+  </nav>
 
   <Section labelledby="worker-h">
-    <div class="columns">
-      <h2 id="worker-h">Your support worker</h2>
+    <div class="split-photo">
       <div>
-        <p class="lead">You will have a support worker. You agree realistic goals together, write them into a support plan and review it as things change.</p>
-        <p style="margin-top:1.5rem">Please take part in planned sessions, and tell your support worker early if you cannot make one. You can ask questions about your support, or raise a concern, at any time.</p>
+        <h2 id="worker-h">Your support worker</h2>
+        <p>You will have a support worker. You agree realistic goals together, write them into a support plan and review it as things change.</p>
+        <p>Please take part in planned sessions, and tell your support worker early if you cannot make one. You can ask questions about your support, or raise a concern, at any time.</p>
         <p>If you need help reading or understanding paperwork, tell your support worker which parts are unclear.</p>
-        <h3 id="can-h" style="margin-top:2.5rem">What support can include</h3>
-        <p>It depends on what you need.</p>
-        <ul class="bullets" style="margin-top:1rem">{supportAreas.map((s) => <li>{s}</li>)}</ul>
       </div>
+      <figure class="split-photo__fig">
+        <div class="frame frame--deep"><Picture src={kitchen} alt="A shared kitchen" formats={['avif', 'webp']} widths={[500, 800, 1100]} sizes="(min-width: 92rem) 600px, (min-width: 48rem) 42vw, 92vw" loading="eager" decoding="async" /></div>
+        <figcaption class="fig">Example shared kitchen</figcaption>
+      </figure>
     </div>
   </Section>
 
-  <Section labelledby="in-h" tone="mist">
-    <div id="moving-in" class="columns">
+  <Section labelledby="can-h" tone="sand">
+    <div class="index-split index-split--tight">
+      <div>
+        <h2 id="can-h">What support can include</h2>
+        <p>It depends on what you need.</p>
+      </div>
+      <ul class="ticks">{supportAreas.map((s) => <li><Icon name="check" size={18} />{s}</li>)}</ul>
+    </div>
+  </Section>
+
+  <Section labelledby="in-h">
+    <div id="moving-in" class="index-split index-split--tight">
       <div>
         <h2 id="in-h">Moving in checklist</h2>
         <p>Tick things off as you go. Ticks are not saved, so print the page if you want to keep it.</p>
@@ -35,21 +56,29 @@ import kitchen from '../assets/rooms/kitchen.jpg';
     </div>
   </Section>
 
-  <Section labelledby="on-h">
-    <div id="moving-on" class="columns">
+  <Section labelledby="on-h" tone="sand">
+    <div id="moving-on" class="index-split index-split--tight">
       <div>
         <h2 id="on-h">Moving on</h2>
         <p>Supported housing is a step towards living more independently. We plan the move at a pace that suits your circumstances.</p>
-        <p>The <a href={handbook}>customer handbook (PDF)</a> covers support and moving in more detail.</p>
+        <ul class="ticks">{moveOn.map((s) => <li><Icon name="check" size={18} />{s}</li>)}</ul>
       </div>
       <div>
-        <h3>How we can help</h3>
-        <ul class="bullets" style="margin-top:.75rem">{moveOn.map((s) => <li>{s}</li>)}</ul>
-        <h3 style="margin:2.75rem 0 1.25rem">When you move out</h3>
-        <dl class="terms terms--two">
+        <h3>When you move out</h3>
+        <dl class="targets">
           {movingOut.map(([title, text]) => <div><dt>{title}</dt><dd>{text}</dd></div>)}
         </dl>
       </div>
+    </div>
+  </Section>
+
+  <Section labelledby="cta-h">
+    <div class="prop-cta">
+      <div>
+        <h2 id="cta-h">Questions about support?</h2>
+        <p><a href={handbook}>Read the customer handbook (PDF)</a>. For general enquiries, use the number on this page.</p>
+      </div>
+      <a class="button" href={site.phone.href}>Call {site.phone.value} <Icon name="arrow" size={20} /></a>
     </div>
   </Section>
 </Base>

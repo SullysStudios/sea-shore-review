@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 import Logo from './Logo.astro';
 import { site } from '../data/site';
 import street from '../assets/tour/street.webp';
@@ -14,10 +15,10 @@ const rooms = [
   { name: 'Bedroom', image: bedroom },
 ];
 const routes = [
-  { href: '/find-housing/', title: 'I need housing' },
-  { href: '/refer-someone/', title: 'Refer someone' },
-  { href: '/residents/', title: 'I live here' },
-];
+  { href: '/find-housing/', title: 'I need housing', icon: 'home' },
+  { href: '/refer-someone/', title: 'Refer someone', icon: 'people' },
+  { href: '/residents/', title: 'I live here', icon: 'key' },
+] as const;
 const steps = ['Welcome', 'How it works', 'Rooms', 'Next step'];
 ---
 <section class="walk" aria-label="Explore Sea Shore Housing" data-walk>
@@ -36,13 +37,16 @@ const steps = ['Welcome', 'How it works', 'Rooms', 'Next step'];
         </div>
       </div>
       <div class="walk-copy">
+        <span class="walk-label"><Icon name="pin" size={17} /> Birmingham</span>
         <h1>A place to<br /> call home.</h1>
         <p>Shared supported housing for adults in Birmingham.</p>
         <div class="walk-actions">
-          <a class="walk-primary" href="#how-it-works">How it works</a>
+          <a class="walk-primary" href="#how-it-works">How it works <Icon name="up" size={20} /></a>
           <a href="#homes-h">Skip to photos</a>
         </div>
-        <p class="walk-start">You can also go straight to <a href="/find-housing/">finding housing</a>, <a href="/refer-someone/">referring someone</a> or <a href="/residents/">help for residents</a>.</p>
+        <nav class="quick-routes" aria-label="Housing services">
+          {routes.map(route => <a href={route.href}>{route.title}</a>)}
+        </nav>
       </div>
     </div>
 
@@ -72,7 +76,7 @@ const steps = ['Welcome', 'How it works', 'Rooms', 'Next step'];
           {rooms.map(({ name }) => <button type="button">{name}</button>)}
         </div>
         <div class="walk-actions">
-          <a class="walk-primary" href="#homes-h">See real photos</a>
+          <a class="walk-primary" href="#homes-h">See real photos <Icon name="arrow" size={20} /></a>
         </div>
       </div>
     </div>
@@ -85,20 +89,20 @@ const steps = ['Welcome', 'How it works', 'Rooms', 'Next step'];
         <h2>Your next step.</h2>
         <nav class="walk-routes" aria-label="Choose what you need">
           {routes.map(route => (
-            <a href={route.href}>{route.title}</a>
+            <a href={route.href}><Icon name={route.icon} size={22} />{route.title}<Icon name="arrow" size={20} /></a>
           ))}
         </nav>
       </div>
     </div>
 
     <nav class="walk-rail" aria-label="Housing guide" hidden>
-      <span class="walk-count visually-hidden" aria-live="polite" aria-atomic="true"></span>
+      <span class="walk-count" aria-live="polite" aria-atomic="true"></span>
       <div class="walk-steps">
-        {steps.map((step, i) => <button type="button" aria-label={`Step ${i + 1}: ${step}`}><b aria-hidden="true">{i + 1}</b><span>{step}</span></button>)}
+        {steps.map((step, i) => <button type="button" aria-label={`Step ${i + 1}: ${step}`}><span>{step}</span></button>)}
       </div>
       <span class="walk-note">Illustrative scenes</span>
-      <button type="button" class="walk-prev" aria-label="Previous step">Previous</button>
-      <button type="button" class="walk-next" aria-label="Next step">Next</button>
+      <button type="button" class="walk-prev" aria-label="Previous step"><Icon name="arrow" size={21} /></button>
+      <button type="button" class="walk-next" aria-label="Next step"><Icon name="arrow" size={21} /></button>
     </nav>
   </div>
 </section>

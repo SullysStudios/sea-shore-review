@@ -1,61 +1,47 @@
 ---
 name: Sea Shore Housing
-description: Supported housing in Birmingham, shown through its real rooms.
+description: Supported housing in Birmingham, with real interiors and a drawn city skyline.
 colors:
-  ink: "#16222d"
-  navy: "#12395f"
-  deep: "#0b2540"
-  blue: "#0b5c8a"
-  paper: "#eceeec"
-  stone: "#dbdfdd"
-  light: "#f3f5f4"
-  muted: "#4a5661"
-  urgent: "#84291f"
-  error: "#9c1c32"
+  ink: "#121324"
+  indigo: "#191858"
+  cyan: "#00abec"
+  paper: "#ffffff"
+  cream: "#faf6eb"
+  mist: "#eef9ff"
+  muted: "#464859"
+  focus: "#72e2ff"
+  error: "#a21c37"
 typography:
   display:
-    fontFamily: "Arial, Helvetica, sans-serif"
-    fontSize: "clamp(2.6rem, 5.4vw, 5rem)"
-    fontWeight: 400
-    lineHeight: 1.06
+    fontFamily: "DM Sans, Arial, sans-serif"
+    fontSize: "clamp(3.55rem, 5.45vw, 5.5rem)"
+    fontWeight: 580
+    lineHeight: 1.05
   body:
-    fontFamily: "Arial, Helvetica, sans-serif"
+    fontFamily: "DM Sans, Arial, sans-serif"
     fontSize: "1.125rem"
     fontWeight: 400
-    lineHeight: 1.6
+    lineHeight: 1.55
 ---
 
 # Sea Shore Housing
 
-Navy page heads on a cool stone page. Tokens are in `src/styles/tokens.css`. Shared styles are in `src/styles/global.css`. The homepage tour is in `src/styles/home.css`.
-
-## Rules
-
-- Separate things with space and type. No divider lines, coloured side stripes, progress lines, wave or skyline drawings, or numbers in circles.
-- No rows of three. That covers cards, tabs, link rows, buttons and footer columns. Use a list, a sentence, or a heading with its content beside it.
-- Square corners. No drop shadows, glass effects, glows, dot patterns or bento grids.
-- No icon set. Controls use words such as Previous, Next and Copy.
-- No pure white page, purple, neon or pastel panels. Urgent help is solid dark red.
-- No small capital labels above headings, middle dots, em dashes or emoji. Avoid “it’s not this, it’s that” phrasing.
-- No fades, reveals or hover movement. Hover only changes colour or underline.
-- No invented testimonials, figures or claims.
-
-## Homepage tour
-
-The owner has approved the scroll-driven tour and its pictures. Keep its scenes, pictures and picture motion as they are. The pictures are labelled “Illustrative scenes”. The room gallery below it uses real photos.
-
-## Photography
-
-Use only Sea Shore Housing photos to show rooms. A page head can carry one room photo with a short caption. Area pages show a map there instead. Photos in the gallery open in a keyboard-accessible viewer.
+Use the original blue logo, indigo headings, cyan highlights and white backgrounds. Cream picks out resident help. The custom skyline connects the service directory to the page headers.
 
 ## Finding help
 
-Housing seekers, professionals and residents get equal routes from the homepage. Keep urgent help outside the mobile menu, and keep links and disclosures working without JavaScript.
+Give housing seekers, professionals and residents equally prominent paths from the homepage. Keep urgent help outside the mobile menu. Keep links and disclosures useful without JavaScript.
 
-## Motion
+## Photography
 
-The tour is the only motion. Its pictures move with the scroll and its text switches without fading. Reduced motion turns the picture movement off.
+[Chris Johnson’s street photograph](https://unsplash.com/photos/red-brick-townhouses-in-london-xdd2lZsuExU) shows London terraces. The homepage reverses the composition to leave space for text. The photo credits identify its location and [Unsplash licence](https://unsplash.com/license). Use only SSH photography to show the actual rooms.
+
+The homepage opens on a still image. Visitors can switch to room photos with the arrow buttons. The room gallery uses a continuous strip on desktop and swipeable photos on phones. Each photo opens in a keyboard-accessible dialog and also has a direct link to its original file.
+
+## Motion and type
+
+The site hosts DM Sans locally. Edit colours and typography in src/styles/tokens.css. Use FORMA Calm timings for short transitions and honour reduced motion.
 
 ## Service information
 
-The customer handbook and policies inform the preview summaries. Keep sensitive case details out of callback requests. The server prototype validates inputs without storing a request.
+The customer handbook and policies inform the preview summaries. Contact details from page 12 stay labelled pending review. Keep sensitive case details out of callback requests. The server prototype validates inputs without storing a request.

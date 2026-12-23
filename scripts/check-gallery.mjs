@@ -33,14 +33,14 @@ try {
     await kitchen.click();
     const viewer = page.getByRole('dialog');
     const caption = viewer.locator('figcaption');
-    await expect(caption).toHaveText('Kitchen, 2 of 5');
+    await expect(caption).toHaveText('Kitchen · 2 of 5');
     await page.keyboard.press('ArrowLeft');
     await page.keyboard.press('ArrowLeft');
     await page.keyboard.press('ArrowRight');
-    await expect(caption).toHaveText('Skylight bedroom, 1 of 5');
+    await expect(caption).toHaveText('Skylight bedroom · 1 of 5');
     await expect(viewer.locator('.face')).toHaveCount(1);
     await viewer.getByRole('button', { name: 'Next' }).click();
-    await expect(caption).toHaveText('Kitchen, 2 of 5');
+    await expect(caption).toHaveText('Kitchen · 2 of 5');
     await page.keyboard.press('Escape');
     await expect(viewer).toBeHidden();
     await expect(kitchen).toBeFocused();

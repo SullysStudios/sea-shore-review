@@ -2,51 +2,61 @@
 import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import '../styles/home.css';
+import Icon from '../components/Icon.astro';
+import Skyline from '../components/Skyline.astro';
 import HomeHero from '../components/HomeHero.astro';
 import RoomGallery from '../components/RoomGallery.astro';
 import Section from '../components/Section.astro';
 import AreaFinder from '../components/AreaFinder.astro';
+import '../styles/areas.css';
 import kitchen2 from '../assets/rooms/kitchen-2.jpg';
 ---
 <Base title="Supported housing for adults in Birmingham" description="Looking for supported housing in Birmingham? Explore eight areas, see real rooms, check how to apply or refer someone to Sea Shore Housing.">
   <HomeHero />
 
-  <Section labelledby="homes-h">
-    <div class="intro">
+  <section class="wrap visit" aria-labelledby="homes-h">
+    <div class="visit-copy">
       <h2 id="homes-h" tabindex="-1">Inside our homes</h2>
-      <p>These are real photos from different Sea Shore homes. Choose one to enlarge it.</p>
+      <Skyline />
+      <a class="text-link" href="/areas/"><Icon name="pin" size={21} /> Explore Birmingham areas</a>
     </div>
+    <p class="gallery-intro">Real photos from different Sea Shore homes. Choose a photo to enlarge it.</p>
     <RoomGallery />
-  </Section>
+  </section>
 
-  <Section labelledby="finder-h" tone="mist">
+  <Section labelledby="finder-h">
     <AreaFinder />
   </Section>
 
-  <section class="bleed home-support" aria-labelledby="support-h">
-    <figure>
-      <Picture src={kitchen2} alt="A long shared kitchen with grey units, a gas hob and a glazed door at the far end." formats={['avif', 'webp']} widths={[500, 800, 1100, 1600]} sizes="(min-width: 56rem) 50vw, 100vw" loading="lazy" decoding="async" />
-      <figcaption class="photo-note">Example shared kitchen</figcaption>
-    </figure>
-    <div>
-      <h2 id="support-h">Living with support</h2>
-      <p>You will have a support worker. You agree goals together, and they can help with budgeting, benefits, appointments and planning your next move.</p>
-      <a class="text-link" href="/support/">How support works</a>
-    </div>
-  </section>
-
-  <Section labelledby="help-h">
-    <div class="columns">
+  <Section labelledby="help-h" tone="sand">
+    <div class="index-split">
       <div>
-        <h2 id="help-h">Already live with us?</h2>
+        <h2 id="help-h">Help with your home</h2>
         <p>Find out who to contact about your tenancy or a problem at home.</p>
+        <a class="text-link" href="/help/#homeless">Nowhere to stay tonight? <Icon name="arrow" size={18} /></a>
       </div>
-      <ul class="big-links">
-        <li><a href="/residents/#repairs">Report a repair</a></li>
-        <li><a href="/residents/#urgent">Get urgent help</a></li>
-        <li><a href="/residents/#safeguarding">Tell someone you’re worried about a person’s safety</a></li>
-        <li><a href="/residents/#complaints">Make a complaint</a></li>
+      <ul class="link-index">
+        <li class="link-index--urgent"><a href="/residents/#urgent"><Icon name="alert" /> Urgent help <Icon name="arrow" class="link-index__arrow" /></a></li>
+        <li><a href="/residents/#repairs"><Icon name="wrench" /> Report a repair <Icon name="arrow" class="link-index__arrow" /></a></li>
+        <li><a href="/residents/#safeguarding"><Icon name="shield" /> Worried about someone <Icon name="arrow" class="link-index__arrow" /></a></li>
+        <li><a href="/residents/#complaints"><Icon name="chat" /> Make a complaint <Icon name="arrow" class="link-index__arrow" /></a></li>
       </ul>
+    </div>
+  </Section>
+
+  <Section labelledby="support-h">
+    <div class="split-photo support-photo">
+      <div>
+        <h2 id="support-h">Living with support</h2>
+        <p>We help you understand moving paperwork, including ending an old tenancy and sorting out Universal Credit and Housing Benefit.</p>
+        <a class="text-link" href="/support/">See how support works <Icon name="arrow" size={18} /></a>
+      </div>
+      <figure class="split-photo__fig">
+        <div class="frame frame--deep">
+          <Picture src={kitchen2} alt="A long shared kitchen with grey units, a gas hob and a glazed door at the far end." formats={['avif', 'webp']} widths={[500, 800, 1100]} sizes="(min-width: 56rem) 34vw, 100vw" loading="lazy" decoding="async" />
+        </div>
+        <figcaption class="fig">Example shared kitchen</figcaption>
+      </figure>
     </div>
   </Section>
 </Base>

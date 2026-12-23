@@ -58,6 +58,7 @@ function mount(root: HTMLElement) {
     selectedRoom = room;
     const still = reduced.matches;
     if (chapter !== active) {
+      if (chapter >= 0) root.dataset.moved = '';
       const moveFocus = copies.some(el => el.contains(document.activeElement));
       chapter = active;
       scenes.forEach((scene, i) => {
@@ -65,9 +66,9 @@ function mount(root: HTMLElement) {
         if (i === active) steps[i].setAttribute('aria-current', 'step');
         else steps[i].removeAttribute('aria-current');
       });
-      one('.walk-count').textContent = 'Step ' + (active + 1) + ' of 4, ' + steps[active].querySelector('span')!.textContent;
+      one('.walk-count').textContent = (active + 1) + '/4  ' + steps[active].textContent;
       prev.disabled = active === 0;
-      next.setAttribute('aria-label', active === 3 ? 'Next: real photos' : 'Next step');
+      next.setAttribute('aria-label', active === 3 ? 'Go to real photos' : 'Next step');
       if (moveFocus || focusScene) {
         copies[active].tabIndex = -1;
         copies[active].focus({ preventScroll: true });
@@ -76,6 +77,12 @@ function mount(root: HTMLElement) {
     picker.forEach((button, i) => {
       if (button.ariaPressed !== String(i === room)) button.ariaPressed = String(i === room);
     });
+    steps.forEach((step, i) => {
+      const end = stops[i + 1] ?? 4;
+      const f = i < active ? 1 : i > active ? 0 : .24 + .76 * clamp((t - stops[i]) / (end - stops[i] || 1));
+      step.style.setProperty('--fill', String(active === 3 ? 1 : f));
+    });
+
     const entry = still ? Number(active > 1) : ramp(1.48, 1.94, t);
     const exit = still ? Number(active === 3) : ramp(3.23, 3.87, t);
     // A standalone call plate can replace the shared street/door composition.

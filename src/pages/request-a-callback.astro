@@ -55,7 +55,7 @@ const cls = (f: FieldName) => (errors[f] ? 'field has-error' : 'field');
 const describedBy = (f: FieldName, hint?: string) => [hint, errors[f] ? `${f}-error` : undefined].filter(Boolean).join(' ') || undefined;
 ---
 <Base title={reference ? 'Preview complete' : `${hasErrors ? 'Error: ' : ''}Request a callback`} description="Ask Sea Shore Housing to call you back at a time that is safe for you." noindex>
-  <div class="sec">
+  <div class="band band--sea" style="padding-top:2rem">
   <div class="wrap narrow">
   <div class="form-card">
     {reference ? (
@@ -64,7 +64,7 @@ const describedBy = (f: FieldName, hint?: string) => [hint, errors[f] ? `${f}-er
           <h1>Preview complete</h1>
           <p>Test reference<br /><span class="ref">{reference}</span></p>
         </div>
-        <p class="placeholder"><strong>Test complete.</strong> No request was saved or sent to the Housing Team. You will not receive a call.</p>
+        <p class="ph-block"><strong>Test complete.</strong> No request was saved or sent to the Housing Team. You will not receive a call.</p>
         <h2>Speak to the Housing Team</h2>
         <p>Call <Fact fact={site.phone} />.</p>
         <p>If someone is in immediate danger, call 999.</p>
@@ -79,7 +79,7 @@ const describedBy = (f: FieldName, hint?: string) => [hint, errors[f] ? `${f}-er
           </div>
         )}
         <h1>Request a callback</h1>
-        <p class="placeholder"><strong>Test form only.</strong> Use fictional details. This form checks your answers without saving them or requesting a call.</p>
+        <p class="ph-block"><strong>Test form only.</strong> Use fictional details. This form checks your answers without saving them or requesting a call.</p>
         <p>You can also call <Fact fact={site.phone} />.</p>
 
         <form method="post" action="/request-a-callback/" novalidate>
@@ -133,9 +133,9 @@ const describedBy = (f: FieldName, hint?: string) => [hint, errors[f] ? `${f}-er
             <label class="choice"><input type="radio" id="leaveMessage-no" name="leaveMessage" value="no" checked={values.leaveMessage === 'no'} /> No</label>
           </fieldset>
 
-          <p class="placeholder"><strong>Privacy wording to come:</strong> how we use these details and how long we keep them (D-06). <a href="/privacy/">Privacy notice</a></p>
+          <p class="ph-block"><strong>Privacy wording to come:</strong> how we use these details and how long we keep them (D-06). <a href="/privacy/">Privacy notice</a></p>
 
-          <button class="button" type="submit">Check test details</button>
+          <button class="button" type="submit" data-fx="submit-states" data-manual>Check test details</button>
           <span role="status" class="visually-hidden"></span>
         </form>
       </>
@@ -147,14 +147,16 @@ const describedBy = (f: FieldName, hint?: string) => [hint, errors[f] ? `${f}-er
 {hasErrors && <script is:inline>document.getElementById('error-summary')?.focus();</script>}
 <script>
   const form = document.querySelector<HTMLFormElement>('form[action="/request-a-callback/"]');
-  const send = form?.querySelector<HTMLButtonElement>('button[type=submit]');
+  const send = form?.querySelector<HTMLButtonElement & { fxState?: (state: string) => void }>('button[type=submit]');
   if (form && send) {
     form.addEventListener('submit', () => {
       send.disabled = true;
+      send.fxState?.('loading');
       send.textContent = 'Checking details…';
     });
     window.addEventListener('pageshow', () => {
       send.disabled = false;
+      send.fxState?.('');
       send.textContent = 'Check test details';
     });
   }

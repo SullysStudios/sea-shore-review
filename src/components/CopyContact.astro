@@ -1,4 +1,5 @@
 ---
+import { Copy, Check } from '@lucide/astro';
 import Fact from './Fact.astro';
 import type { Fact as Contact } from '../data/site';
 interface Props { fact: Contact }
@@ -6,7 +7,9 @@ const { fact } = Astro.props;
 ---
 <span class="recipient">
   <Fact fact={fact} />
-  <button type="button" hidden data-copy={fact.value} aria-label={`Copy ${fact.value}`}>Copy</button>
+  <button type="button" hidden data-copy={fact.value} aria-label={`Copy ${fact.value}`}>
+    <Copy size={17} aria-hidden="true" /><Check size={18} aria-hidden="true" />
+  </button>
   <span role="status"></span>
 </span>
 <script>
@@ -19,6 +22,7 @@ const { fact } = Astro.props;
     button.onclick = async () => {
       try {
         await navigator.clipboard.writeText(button.dataset.copy!);
+        button.classList.add('copied');
         status.textContent = 'Copied';
       } catch {
         status.textContent = 'Select the text to copy it';
@@ -26,6 +30,7 @@ const { fact } = Astro.props;
       clearTimeout(timer);
       timer = window.setTimeout(() => {
         status.textContent = '';
+        button.classList.remove('copied');
       }, 2400);
     };
   }
@@ -33,13 +38,16 @@ const { fact } = Astro.props;
 <style>
   .recipient { position: relative; display: inline-flex; align-items: center; max-width: 100%; gap: .4rem; vertical-align: middle; }
   .recipient :global(a) { overflow-wrap: anywhere; min-width: 0; }
+  .recipient :global(a[href^="mailto"]) { font-size: 1rem; }
   @media (max-width: 23rem) {
     .recipient:has(:global(a[href^="mailto"])) { flex-wrap: wrap; }
   }
-  button { flex: none; min-height: 44px; padding-inline: .5rem; color: var(--muted); font-size: 1rem; letter-spacing: 0; text-decoration: underline; text-underline-offset: .22em; }
-  button:hover { color: var(--ink); }
+  button { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border: 1px solid currentColor; border-radius: 50%; }
+  button:hover, .copied { background: var(--deep); color: white; }
+  button :global(svg) { grid-area: 1/1; transition: scale var(--quick) var(--ease); }
+  button:not(.copied) :global(svg:last-child), button.copied :global(svg:first-child) { scale: 0; }
   [role=status]:not(:empty) {
-    position: absolute; bottom: 100%; right: 0; background: var(--deep); color: var(--light);
-    letter-spacing: 0; padding: .32rem .7rem; font-size: .88rem; z-index: 1;
+    position: absolute; bottom: 100%; right: 0; background: var(--deep); color: white;
+    padding: .32rem .7rem; border-radius: .6rem; font-size: .88rem; z-index: 1;
   }
 </style>

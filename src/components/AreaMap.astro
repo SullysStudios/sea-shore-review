@@ -1,29 +1,132 @@
 ---
-// The eight areas on a map of Birmingham. Each name links to its guide.
-// Markers are area centres, never homes.
 import { centre, locations } from '../data/areas';
-import { areaSlug } from '../data/nearby';
 import { outline } from '../data/outline';
-// Names sit on the side of the marker with the most room.
-const before = ['Tyseley', 'Billesley', 'Ward End'];
-const below = ['Harborne', 'Northfield'];
+import Icon from './Icon.astro';
+const first = locations[0];
 ---
-<figure class="map">
-  <svg viewBox="-16 0 372 450" role="group" aria-label="Map of the eight Birmingham areas and the city centre">
-    <path d={outline} class="map__land" />
-    <circle cx={centre.x} cy={centre.y} r="4.5" class="centre" />
-    <text x={centre.x - 11} y={centre.y + 5} text-anchor="end">City centre</text>
-    {locations.map(({ name, x, y }) => {
-      const at = below.includes(name) ? { x, y: y + 21, 'text-anchor': 'middle' } as const
-        : before.includes(name) ? { x: x - 11, y: y + 5, 'text-anchor': 'end' } as const
-        : { x: x + 11, y: y + 5 };
-      return (
-        <a href={`/areas/${areaSlug(name)}/`}>
-          <circle cx={x} cy={y} r="13" fill="transparent" />
-          <circle cx={x} cy={y} r="6" class="place" />
-          <text {...at}>{name}</text>
-        </a>
-      );
-    })}
-  </svg>
-</figure>
+<div class="atlas" data-atlas>
+  <div>
+    <h2 id="areas-h">Where we have homes</h2>
+    <p><span data-instructions hidden>Choose an area to find it on the map. </span>Distances are measured in a straight line from Victoria Square in Birmingham city centre to the centre of each area.</p>
+    <ul class="fx-bars" data-fx="bar-reveal" aria-label="Approximate distance from Victoria Square in miles">
+      {locations.map(({ name, miles }) => (
+        <li style={`--v:${100 * miles / locations.at(-1)!.miles}%`}>
+          <span class="value"><span>{name}</span> <b>{miles.toFixed(1)} mi</b></span>
+        </li>
+      ))}
+    </ul>
+    {Astro.url.pathname === '/areas/'
+      ? <a class="text-link" href="#finder-h">Back to area guides <Icon name="up" size={18} /></a>
+      : <a class="text-link" href="/areas/">See what is near each area <Icon name="arrow" size={18} /></a>}
+  </div>
+  <figure>
+    <div class="plot">
+      <svg viewBox="-16 0 372 450" role="img" aria-label="Birmingham district with the city centre and eight service areas. Locations are approximate.">
+        <path d={outline} fill="var(--cyan)" fill-opacity=".26" />
+        <line class="sightline" x1={centre.x} y1={centre.y} x2={first.x} y2={first.y} pathLength="1" />
+        <g transform={`translate(${centre.x} ${centre.y})`}>
+          <circle r="7" fill="currentColor" />
+          <text text-anchor="end" x="-10" y="-18">City centre</text>
+        </g>
+        {locations.map(({ name, x, y }) => (
+          <g transform={`translate(${x} ${y})`} data-place={name}>
+            <circle r="10" fill="transparent" />
+            <circle r="14" class="halo" />
+            <circle r="5" class="dot" />
+          </g>
+        ))}
+      </svg>
+      <output hidden aria-live="polite"><span>{first.name}</span><strong>{first.miles.toFixed(1)}</strong> mi</output>
+    </div>
+    <figcaption>Markers show areas, never individual homes.</figcaption>
+    <details>
+      <summary>Map sources</summary>
+      <p>Boundary from <a href="https://github.com/open-innovations/uk-wards-2024">ONS via Open Innovations</a>. Area centres from <a href="https://github.com/alasdairrae/gb-places">OS Open Names via Alasdair Rae</a>. Contains OS and National Statistics data © Crown copyright and database right 2017, 2024. Contains Royal Mail data © Royal Mail copyright and database right 2017. <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence</a>.</p>
+    </details>
+  </figure>
+</div>
+
+<script>
+  for (const atlas of document.querySelectorAll('[data-atlas]')) {
+    const choices = Array.from(atlas.querySelectorAll('.value'), value => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.setAttribute('aria-pressed', 'false');
+      value.replaceWith(button);
+      button.appendChild(value);
+      return button;
+    });
+    const markers = atlas.querySelectorAll<SVGGElement>('[data-place]');
+    const label = atlas.querySelector('output')!;
+    atlas.querySelector('[data-instructions]')!.removeAttribute('hidden');
+    choices[0].setAttribute('aria-pressed', 'true');
+    markers[0].classList.add('selected');
+    label.hidden = false;
+    const line = atlas.querySelector<SVGLineElement>('.sightline')!;
+    let current = 0;
+    function select(i: number) {
+      if (i === current) return;
+      choices[current].setAttribute('aria-pressed', 'false');
+      markers[current].classList.remove('selected');
+      current = i;
+      choices[i].setAttribute('aria-pressed', 'true');
+      markers[i].classList.add('selected');
+      // Waypoint Line uses the same projected coordinates as the distance list.
+      const point = markers[i].transform.baseVal.getItem(0).matrix;
+      line.setAttribute('x2', String(point.e));
+      line.setAttribute('y2', String(point.f));
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        line.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 380, easing: 'ease-out' });
+        label.animate([{ opacity: .65, translate: '0 .3rem' }, { opacity: 1, translate: '0 0' }], { duration: 250 });
+      }
+      label.querySelector('span')!.textContent = markers[i].dataset.place!;
+      label.querySelector('strong')!.textContent = choices[i].querySelector('b')!.textContent!.split(' ')[0];
+    }
+    choices.forEach((choice, i) => {
+      choice.addEventListener('focus', () => select(i));
+      for (const target of [choice, markers[i]]) {
+        target.addEventListener('click', () => select(i));
+        target.addEventListener('pointerenter', event => {
+          if ((event as PointerEvent).pointerType !== 'touch') select(i);
+        });
+      }
+    });
+  }
+</script>
+<style>
+  .atlas { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 7vw; }
+  .atlas p { max-width: 48ch; }
+  .fx-bars { list-style: none; padding: 0; margin: 2rem 0 1.5rem; }
+  li { position: relative; margin-bottom: .28rem; isolation: isolate; }
+  li::before {
+    content: ''; position: absolute; inset: 0; z-index: -1; background: var(--cyan);
+    opacity: .16; transform-origin: left; transform: scaleX(var(--v));
+    transition: transform var(--settle) var(--ease) calc(50ms * var(--i)), opacity var(--quick);
+  }
+  .is-armed:not(.is-in) li::before { transform: scaleX(0); }
+  li:has(:global([aria-pressed=true]))::before { opacity: 1; }
+  li :global(button) { width: 100%; }
+  .value { display: flex; align-items: center; justify-content: space-between; min-height: 46px; padding: .45rem .75rem; width: 100%; font-variant-numeric: tabular-nums; }
+  li :global([aria-pressed=true]) { font-weight: bold; }
+  figure { width: min(100%, 26rem); justify-self: center; }
+  .plot { position: relative; }
+  svg { width: 100%; font-size: 16px; font-weight: bold; }
+  .atlas:has(:global(button)) [data-place] { cursor: pointer; }
+  .sightline { stroke: var(--blue); stroke-width: 2; stroke-dasharray: 1; pointer-events: none; }
+  .halo { opacity: 0; fill: var(--cyan); pointer-events: none; }
+  .selected .halo { opacity: .32; animation: locate .6s var(--ease); transform-origin: center; transform-box: fill-box; }
+  @keyframes locate { from { scale: 1.8; opacity: 0; } }
+  .dot { fill: var(--indigo); transform-box: fill-box; transform-origin: center; transition: transform var(--quick) var(--ease); }
+  .selected .dot { fill: var(--cyan); stroke: var(--ink); stroke-width: 1.3; transform: scale(1.65); }
+  output { position: absolute; top: 8%; left: 0; color: var(--indigo); font-weight: bold; pointer-events: none; }
+  output span { display: block; font-size: clamp(1rem, 2vw, 1.5rem); letter-spacing: -.03em; }
+  output strong { font-size: clamp(3rem, 5.4vw, 5rem); line-height: 1; letter-spacing: -.07em; }
+  figcaption, .atlas details { font-size: .9rem; color: var(--muted); }
+  .atlas details > summary { background: none; padding: .5rem 0; justify-content: start; gap: .65rem; }
+  .atlas details p { padding: 0; }
+  @media (max-width: 48rem) {
+    .atlas { grid-template-columns: 1fr; gap: 2rem; }
+    figure { width: min(100%, 21rem); }
+    .value { font-size: 1rem; padding-inline: .42rem; }
+  }
+</style>

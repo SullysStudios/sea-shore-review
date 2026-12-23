@@ -18,35 +18,32 @@ const credits = (h: (typeof homes)[number]) => [...new Set(h.data.photos.map((p)
   />
 
   <Section labelledby="how-h">
-    <div class="columns">
-    <h2 id="how-h">How we protect residents’ privacy</h2>
-    <ul class="bullets">
+    <div class="sec__head">
+      <h2 id="how-h">How we protect residents’ privacy</h2>
+    </div>
+    <ul class="ruled-list">
       <li>We photograph rooms when they are empty and ready for someone to move in.</li>
       <li>Photos never show residents or their belongings.</li>
       <li>We crop out views through windows that could identify a resident’s home.</li>
       <li>We remove location data from every photo before it goes on the website, and we never publish addresses.</li>
     </ul>
-    </div>
   </Section>
 
-  <Section labelledby="where-h" class="sec--follow">
-    <h2 id="where-h">Where our photos appear</h2>
-    <div style="overflow-x:auto">
-      <table class="credits">
+  <Section labelledby="where-h" tone="sand">
+    <div class="sec__head">
+      <h2 id="where-h">Where our photos appear</h2>
+    </div>
+    <div class="table-scroll">
+      <table class="ruled-table">
         <thead><tr><th scope="col">Page</th><th scope="col">Photos</th><th scope="col">Credit</th></tr></thead>
         <tbody>
-          <tr><td>Home, Our homes, Find housing, Refer someone, Support and About us</td><td>Rooms in our homes</td><td>Sea Shore Housing, own photos</td></tr>
+          <tr><td>Home, Our homes, Find housing, Support and About us</td><td>Rooms in our homes</td><td>Sea Shore Housing, own photos</td></tr>
           {homes.map((h) => (
             <tr><td><a href={`/accommodation/${h.id}/`}>{h.data.name}</a></td><td>{h.data.photos.length}</td><td>{credits(h)}</td></tr>
           ))}
         </tbody>
       </table>
     </div>
-    <p style="margin-top:1.5rem">If you think a photo shows something it should not, <a href="/contact/">tell us</a> and we will take it down.</p>
+    <p>If you think a photo shows something it should not, <a href="/contact/">tell us</a> and we will take it down.</p>
   </Section>
 </Base>
-<style>
-  .credits { width: 100%; border-collapse: collapse; }
-  .credits :is(th, td) { padding: .6rem 1.5rem .6rem 0; text-align: left; vertical-align: top; }
-  .credits th { color: var(--muted); font-weight: 400; }
-</style>

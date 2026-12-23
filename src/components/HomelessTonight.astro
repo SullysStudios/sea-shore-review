@@ -3,4 +3,4 @@ import { homeless, tel } from '../data/helplines';
 const [daytime, adult, young, youthHub] = homeless;
 ---
 <p><strong>Nowhere to stay tonight?</strong> If you’re 24 or under with no children, call St Basils on <a href={tel(youthHub.number)}>{youthHub.number}</a>. Otherwise call Birmingham City Council on <a href={tel(daytime.number)}>{daytime.number}</a> (option 3, weekdays 9am to 5pm).</p>
-<p>In the evening or at the weekend, call <a href={tel(adult.number)}>{adult.number}</a> if you’re 18 or over, or <a href={tel(young.number)}>{young.number}</a> if you’re 17 or under. <a href="/help/#homeless">More help</a></p>
+<p><strong>Out of hours</strong> · 18 or over <a href={tel(adult.number)}>{adult.number}</a> · 17 or under <a href={tel(young.number)}>{young.number}</a>. <a href="/help/#homeless">More help</a></p>

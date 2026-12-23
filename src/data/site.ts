@@ -18,7 +18,7 @@ export const site = {
   urgent: { value: '07309 246744', href: 'tel:07309246744', placeholder: false },
   textRelay: { value: 'Accessible alternative contact to confirm', placeholder: true },
   area: { value: 'Birmingham: ' + areaNames, placeholder: false }, // confirmed by owner 9 Dec 2026
-  legalEntity: { value: `${company.name}, company number ${company.number}`, placeholder: false, href: company.register }, // D-05
+  legalEntity: { value: `${company.name} · Company number ${company.number}`, placeholder: false, href: company.register }, // D-05
 } satisfies Record<string, Fact>;
 
 // Replace null with a verified weekly update. See README.
@@ -60,7 +60,6 @@ export const footerSections = [
 
 export const footerLegalLinks = [
   { href: '/policies/', label: 'Policies' },
-  { href: '/terms/', label: 'Terms of use' },
   { href: '/privacy/', label: 'Privacy notice' },
   { href: '/accessibility/', label: 'Accessibility' },
   { href: '/cookies/', label: 'Cookies' },

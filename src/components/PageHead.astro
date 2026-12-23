@@ -1,33 +1,22 @@
 ---
-// Page title on indigo. A room photograph or a map can fill the right-hand side.
-import { Picture } from 'astro:assets';
-import type { ImageMetadata } from 'astro';
+
 import { isPreview, noindexPaths } from '../data/search';
 import { breadcrumbs, jsonLd } from '../lib/search';
-interface Props {
-  title: string;
-  lede?: string;
-  /** A level between Home and this page. */
-  parent?: { href: string; label: string };
-  photo?: { src: ImageMetadata; alt: string; note: string; position?: string };
-}
-const { title, lede, parent, photo } = Astro.props;
+import Waterlines from './Waterlines.astro';
+import Skyline from './Skyline.astro';
+interface Props { title: string; lede?: string; /** A level between Home and this page. */ parent?: { href: string; label: string } }
+const { title, lede, parent } = Astro.props;
 const showTrail = !isPreview(import.meta.env) && !noindexPaths.some(path => path === Astro.url.pathname);
-const map = Astro.slots.has('map');
 ---
 {showTrail && <script type="application/ld+json" is:inline set:html={jsonLd(breadcrumbs(Astro.site!, title, parent))} />}
-<header class:list={['page-head', (photo || map) && 'page-head--media']}>
-  <div class="page-head__copy">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> {parent && <><a href={parent.href}>{parent.label}</a> <span aria-hidden="true">/</span> </>}<span aria-current="page">{title}</span></nav>
-    <h1>{title}</h1>
-    {lede && <p class="lede">{lede}</p>}
-    <slot />
+<header class="page-head">
+  <div class="wrap page-head__inner">
+    <div>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> {parent && <><a href={parent.href}>{parent.label}</a> <span aria-hidden="true">/</span> </>}<span aria-current="page">{title}</span></nav>
+      <h1>{title}</h1>
+      {lede && <p class="lede">{lede}</p>}
+    </div>
+    <Skyline />
   </div>
-  {photo && (
-    <figure class="page-head__media">
-      <Picture src={photo.src} alt={photo.alt} formats={['avif', 'webp']} widths={[480, 800, 1200, 1500]} sizes="(min-width: 56rem) 50vw, 100vw" loading="eager" fetchpriority="high" decoding="async" style={photo.position && `object-position: ${photo.position}`} />
-      <figcaption class="photo-note">{photo.note}</figcaption>
-    </figure>
-  )}
-  {map && <div class="page-head__map"><slot name="map" /></div>}
+  <Waterlines />
 </header>

@@ -1,13 +1,15 @@
 ---
 // Accordion built on <details>: works without JavaScript and with keyboards.
-interface Props { items: { q: string; a: string }[] }
+interface Props { items: { q: string; a?: string }[] }
 const { items } = Astro.props;
 ---
-<div class="faq">
+<div class="faq" data-fx="accordion">
   {items.map((i) => (
     <details>
       <summary>{i.q}</summary>
-      <div class="faq-body"><p>{i.a}</p></div>
+      <div class="faq-body">
+        {i.a ? <p>{i.a}</p> : <p class="ph-block"><strong>Answer to come</strong> from the Sea Shore editor, signed off by the service lead.</p>}
+      </div>
     </details>
   ))}
 </div>

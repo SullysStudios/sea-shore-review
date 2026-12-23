@@ -3,6 +3,7 @@
 // except on age, which the referral policy fixes at 18. Answers stay in the
 // page: nothing is sent or saved. Hidden without JavaScript; the page text
 // states the same rules.
+import Icon from './Icon.astro';
 import HomelessTonight from './HomelessTonight.astro';
 import { site } from '../data/site';
 
@@ -19,20 +20,20 @@ const questions = [
     {questions.map((q) => (
       <fieldset>
         <legend>{q.text}</legend>
-        <label class="choice"><input type="radio" name={q.key} value="yes" required /> Yes</label>
-        <label class="choice"><input type="radio" name={q.key} value="no" /> No</label>
-        {q.unsure && <label class="choice"><input type="radio" name={q.key} value="unsure" /> Not sure</label>}
+        <label class="pill"><input type="radio" name={q.key} value="yes" required /> <span>Yes</span></label>
+        <label class="pill"><input type="radio" name={q.key} value="no" /> <span>No</span></label>
+        {q.unsure && <label class="pill"><input type="radio" name={q.key} value="unsure" /> <span>Not sure</span></label>}
       </fieldset>
     ))}
-    <div class="actions">
+    <div class="button-row">
       <button class="button" type="submit">Show my answer</button>
-      <button class="button button--quiet" type="reset">Start again</button>
+      <button class="clear-search" type="reset">Start again</button>
     </div>
     <p class="hint">Your answers stay on this device. They are not sent to us or saved.</p>
   </form>
 
   <div class="check__result" role="region" aria-label="Your next steps" tabindex="-1" hidden>
-    <div class="urgent" data-when="tonight">
+    <div class="urgent tonight" data-when="tonight">
       <HomelessTonight />
     </div>
     <div data-when="young">
@@ -45,14 +46,14 @@ const questions = [
     </div>
     <div data-when="talk">
       <h3>What to discuss when you call</h3>
-      <ul class="bullets">
+      <ul class="check__notes">
         <li data-when="costs">Ask which benefits you may need to claim and what help is available with housing costs.</li>
         <li data-when="link">Explain why you need housing in Birmingham. A local connection is one factor we consider.</li>
         <li data-when="need">We provide housing with support. If you are not sure that is what you need, we can talk it through.</li>
         <li data-when="unsure">“Not sure” is fine. We can check with you on the phone.</li>
       </ul>
     </div>
-    <a class="button" data-when="adult" href={site.phone.href}>Call {site.phone.value}</a>
+    <a class="button" data-when="adult" href={site.phone.href}><Icon name="phone" size={19} />Call {site.phone.value}</a>
   </div>
 </div>
 <script>

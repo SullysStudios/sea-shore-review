@@ -1,0 +1,59 @@
+---
+const path = Astro.url.pathname;
+const homes = path.startsWith('/accommodation/') || path === '/find-housing/';
+const light = ['/residents/', '/contact/', '/support/'].includes(path);
+const bridge = ['/refer-someone/', '/about/'].includes(path);
+---
+<svg viewBox="0 0 440 226" aria-hidden="true" class="coast-mark">
+  <defs>
+    <g id="house">
+      <path fill="#c6efff" d="M0 0V-68L39 -100L78 -68V0Z"/>
+      <path fill="#0096dc" d="M39 -100H92L131 -68H78Z"/>
+      <path fill="var(--brand-shade)" d="M78 -68H131V0H78Z"/>
+      <path fill="#232a35" d="M24 0V-38A15 15 0 0 1 54 -38V0ZM91 -51H101V-28H91ZM112 -51H122V-28H112Z"/>
+    </g>
+    <path id="pine" d="M0 0Q-22 -6 0 -117Q20 -12 0 0" fill="var(--brand-shade)"/>
+    <path id="bird" d="M0 0Q15 -6 24 4Q33 -7 48 -9Q33 -2 24 10Q15 2 0 0" fill="#232a35"/>
+  </defs>
+  <circle cx={light ? 288 : 275} cy="100" r="88" fill="#87d8fa"/>
+  <use href="#bird" transform="translate(64 65) rotate(-12)"/>
+  <use href="#bird" transform="translate(123 36) scale(.63)"/>
+  <use href="#bird" transform="translate(120 81) scale(.48)"/>
+  <path fill="#87d8fa" d="M49 168Q90 141 168 148L232 138L386 152L423 178L315 211L90 204Z"/>
+  {homes ? (
+    <g>
+      <use href="#pine" transform="translate(329 170) scale(1.25)"/>
+      <use href="#house" transform="translate(196 154) scale(.87)"/>
+      <use href="#house" transform="translate(96 192)"/>
+      <use href="#pine" transform="translate(249 179)"/>
+      <use href="#pine" transform="translate(354 192) scale(.82)"/>
+      <path fill="#0096dc" d="M192 199Q277 105 422 175L364 205Z"/>
+    </g>
+  ) : light ? (
+    <g>
+      <path fill="var(--brand-shade)" d="M179 185L235 138L310 135L363 184Z"/>
+      <path fill="#f2fbff" d="M240 149L252 51H285L298 149Z"/>
+      <path fill="var(--brand-shade)" d="M245 107L248 83H289L293 107ZM239 150L243 127H295L299 150Z"/>
+      <path fill="#232a35" d="M242 53V44H249V22L268 8L288 22V44H295V53Z"/>
+      <path fill="#c6efff" d="M255 26H282V43H255Z"/>
+      <path fill="#f2fbff" d="M255 26L96 11L242 42Z"/>
+    </g>
+  ) : bridge ? (
+    <g>
+      <use href="#pine" transform="translate(350 175) scale(1.15)"/>
+      <path fill="var(--brand-shade)" d="M64 185V100H377V185H345V163A49 49 0 0 0 247 163V185H202V163A49 49 0 0 0 104 163V185Z"/>
+      <path fill="#00abec" d="M64 100L82 88H393L377 100Z"/>
+      <path fill="#232a35" d="M377 100L393 88V190H377Z"/>
+      <use href="#pine" transform="translate(83 183) scale(.67)"/>
+    </g>
+  ) : (
+    <g>
+      <path fill="var(--brand-shade)" d="M234 163L306 163L290 177H247Z"/>
+      <path fill="#f2fbff" d="M263 66V157H206Z"/>
+      <path fill="var(--brand-shade)" d="M269 82V157H313Z"/>
+    </g>
+  )}
+  <path fill="var(--brand-shade)" d="M6 194Q86 150 172 178T313 180Q380 159 436 181Q402 209 320 212H68Z"/>
+  <path fill="#232a35" d="M5 194Q54 213 145 198Q209 185 301 203Q365 211 436 181Q396 221 302 221H124Q45 220 5 194Z"/>
+  <path fill="#f2fbff" d="M68 183Q120 173 167 189Q119 180 68 183ZM283 196Q360 173 401 184Q364 180 283 196Z"/>
+</svg>

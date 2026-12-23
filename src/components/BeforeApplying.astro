@@ -1,0 +1,15 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+---
+<aside class="wrap essentials" aria-label="Before applying">
+  <div>
+    <Icon name="check" />
+    <p><strong>Who can apply</strong>Adults aged 18 or over who need housing with support in Birmingham.</p>
+  </div>
+  <div>
+    <Icon name="pound" />
+    <p><strong>Before you decide</strong>Ask about rent, benefits and any weekly service charge.</p>
+  </div>
+  <a class="button" href={site.phone.href}><Icon name="phone" size={19} />Call {site.phone.value}</a>
+</aside>
