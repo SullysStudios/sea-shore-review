@@ -26,11 +26,22 @@ function mount(root: HTMLElement) {
   const prev = one<HTMLButtonElement>('.walk-prev');
   const next = one<HTMLButtonElement>('.walk-next');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  // Matches the media query in home.css: too small to pin a scene without cutting off its text.
+  const cramped = matchMedia('(max-width: 480px) and (max-height: 360px)');
   const header = document.querySelector<HTMLElement>('.site-header')!;
   const banner = document.querySelector<HTMLElement>('.preview-banner');
   const gallery = document.getElementById('homes-h')!;
-  // Decode the later scenes once the visitor starts moving through the tour.
+  // Fetch the later scenes after the page loads, or as soon as the visitor starts the tour.
   let prepared = false;
+  function prepare() {
+    if (prepared) return;
+    prepared = true;
+    root.dataset.later = '';
+    for (const image of all<HTMLImageElement>('.walk-plate img')) {
+      image.loading = 'eager';
+      image.decode().catch(() => {});
+    }
+  }
   let chapter = -1;
   let start = 0;
   let unit = 1;
@@ -52,15 +63,11 @@ function mount(root: HTMLElement) {
 
   function draw() {
     frame = 0;
+    if (cramped.matches) return;
     const t = 4 * clamp((scrollY - start) / (4 * unit));
     if (last === t || leavingTour) return;
     last = t;
-    if (!prepared && t > 0) {
-      prepared = true;
-      for (const image of all<HTMLImageElement>('.walk-plate img')) {
-        image.decode().catch(() => {});
-      }
-    }
+    if (t > 0) prepare();
     const active = t < .5 ? 0 : t < 1.5 ? 1 : t < 3.55 ? 2 : 3;
     const room = t < 2.275 ? 0 : t < 2.825 ? 1 : 2;
     selectedRoom = room;
@@ -107,7 +114,29 @@ function mount(root: HTMLElement) {
     if (!windowPlate.hidden) windowPlate.style.transform = `translateX(${(rooms.length - position) * 100}%)`;
   }
 
+  function setPinned(pinned: boolean) {
+    if (pinned === ('ready' in root.dataset)) return;
+    if (pinned) root.dataset.ready = '';
+    else delete root.dataset.ready;
+    one('.walk-rail').hidden = !pinned;
+    picker.forEach(button => button.hidden = !pinned);
+    callPlate.hidden = pinned;
+    if (pinned) return;
+    // Undo what draw() set, so every scene reads as an ordinary section.
+    chapter = -1;
+    interrupt();
+    scenes.forEach(scene => scene.inert = false);
+    for (const plate of [streetPlate, windowPlate, ...rooms]) {
+      plate.hidden = false;
+      plate.style.transform = '';
+    }
+    if (street) street.style.transform = '';
+    if (door) door.style.transform = '';
+  }
+
   function measure() {
+    setPinned(!cramped.matches);
+    if (cramped.matches) return;
     const top = header.offsetHeight + (banner?.offsetHeight ?? 0);
     document.documentElement.style.setProperty('--notice', (banner?.offsetHeight ?? 0) + 'px');
     document.documentElement.style.setProperty('--top', top + 'px');
@@ -150,6 +179,7 @@ function mount(root: HTMLElement) {
   }
 
   function advance(direction: number) {
+    if (cramped.matches) return;
     const sequence = [0, 1, ...roomStops, 4];
     const position = destination ?? (chapter === 2 ? roomStops[selectedRoom] : stops[chapter]);
     const i = sequence.indexOf(position) + direction;
@@ -159,12 +189,8 @@ function mount(root: HTMLElement) {
     } else if (i >= 0) go(sequence[i]);
   }
 
-  callPlate.hidden = true;
-  root.dataset.ready = '';
-  one('.walk-rail').hidden = false;
-  picker.forEach(button => button.hidden = false);
   one('a[href="#how-it-works"]').onclick = event => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (cramped.matches || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     go(1);
   };
@@ -192,7 +218,7 @@ function mount(root: HTMLElement) {
   prev.onclick = () => advance(-1);
   next.onclick = () => advance(1);
   root.addEventListener('keydown', e => {
-    if (e.altKey || e.metaKey || e.ctrlKey) return;
+    if (cramped.matches || e.altKey || e.metaKey || e.ctrlKey) return;
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
       e.preventDefault();
       if (picker.includes(document.activeElement as HTMLButtonElement)) {
@@ -224,8 +250,10 @@ function mount(root: HTMLElement) {
   window.addEventListener('resize', measure);
   reduced.addEventListener('change', () => { interrupt(); measure(); });
   measure();
-  if (location.hash === '#how-it-works') go(1);
-  if (location.hash === '#help-start') go(4);
+  if (document.readyState === 'complete') prepare();
+  else window.addEventListener('load', prepare);
+  if (!cramped.matches && location.hash === '#how-it-works') go(1);
+  if (!cramped.matches && location.hash === '#help-start') go(4);
 }
 
 const walk = document.querySelector<HTMLElement>('[data-walk]');

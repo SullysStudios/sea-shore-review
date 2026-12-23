@@ -1,12 +1,16 @@
 ---
+import { getImage } from 'astro:assets';
 import Icon from './Icon.astro';
 import Logo from './Logo.astro';
 import { site } from '../data/site';
-import street from '../assets/tour/street.webp';
+import streetPlate from '../assets/tour/street.webp';
 import lounge from '../assets/tour/lounge.webp';
 import kitchen from '../assets/tour/kitchen.webp';
 import bedroom from '../assets/tour/bedroom.webp';
 import windowView from '../assets/tour/window.webp';
+
+// Half the download of the source plate, with no visible difference.
+const street = await getImage({ src: streetPlate, format: 'webp', quality: 78 });
 
 // The street is fictional. Interior illustrations are separate from the real gallery.
 const rooms = [
@@ -26,9 +30,9 @@ const steps = [['Welcome', 'Start'], ['How it works', 'Call'], ['Rooms', 'Rooms'
   <div class="walk-stage">
     <div class="walk-scene" data-scene="welcome">
       <div class="walk-plate" aria-hidden="true">
-        <img class="threshold" fetchpriority="low" src={lounge.src} alt="" decoding="async" />
+        <img class="threshold" loading="lazy" fetchpriority="low" src={lounge.src} alt="" decoding="async" />
         <div class="walk-street">
-          <img class="street-view" src={street.src} width={street.width} height={street.height} alt="" fetchpriority="high" />
+          <img class="street-view" src={street.src} width={streetPlate.width} height={streetPlate.height} alt="" fetchpriority="high" />
           <div class="doorway">
             <div class="door-leaf">
               <img src={street.src} alt="" />
@@ -69,7 +73,7 @@ const steps = [['Welcome', 'Start'], ['How it works', 'Call'], ['Rooms', 'Rooms'
 
     <div class="walk-scene" data-scene="rooms">
       <div class="walk-plate" aria-hidden="true">
-        {rooms.map(({ image }) => <img src={image.src} alt="" decoding="sync" fetchpriority="low" />)}
+        {rooms.map(({ image }) => <img src={image.src} alt="" loading="lazy" decoding="sync" fetchpriority="low" />)}
       </div>
       <div class="walk-copy">
         <h2>Room to<br /> settle in.</h2>
@@ -83,7 +87,7 @@ const steps = [['Welcome', 'Start'], ['How it works', 'Call'], ['Rooms', 'Rooms'
 
     <div class="walk-scene" data-scene="next" id="help-start">
       <div class="walk-plate" aria-hidden="true">
-        <img src={windowView.src} alt="" decoding="sync" fetchpriority="low" />
+        <img src={windowView.src} alt="" loading="lazy" decoding="sync" fetchpriority="low" />
       </div>
       <div class="walk-copy">
         <h2>Your next step.</h2>

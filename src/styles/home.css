@@ -23,6 +23,8 @@ body:has(.walk) .site-header { position: sticky; top: var(--notice); }
 }
 .walk-plate > :is(img, video, canvas) { object-position: 66% 50%; }
 .walk:not([data-ready]) .walk-plate > img + img { display: none; }
+/* Fetch the room behind the closed door after the street. */
+.walk:not([data-later]) .threshold { display: none; }
 .walk-scene::after, .walk[data-ready] .walk-stage::after {
   content: ''; z-index: 1;
   background: linear-gradient(90deg, rgb(11 23 48 / .83) 0%, rgb(18 28 59 / .65) 44%, rgb(16 16 32 / .06) 73%),
@@ -182,6 +184,16 @@ body:has(.walk) .site-header { position: sticky; top: var(--notice); }
   .walk-routes svg:last-child { display: none; }
   .walk-routes a { padding-block: 0; min-height: 44px; }
   .room-picker { margin: 0; }
+}
+
+/* Browser zoom near 400% leaves no room for the pinned tour. home-walk.ts shows
+   the same scenes as a plain document, so release the header as well. */
+@media (max-width: 480px) and (max-height: 360px) {
+  body:has(.walk) :is(.preview-banner,.site-header) { position: static; }
+  .walk-copy { max-width: 100%; }
+  .walk-routes { grid-template-columns: 1fr; }
+  .walk-scene { padding-block: 2rem; }
+  .room-picker { grid-template-columns: 1fr; }
 }
 
 .walk-steps .step-short { display: none; }
