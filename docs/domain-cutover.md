@@ -43,7 +43,7 @@ So email moves first with the website unchanged. The website is switched only on
 
 ## Stage 2. Put a review copy online
 
-Use Node 26.14 and pnpm, in a checkout of the branch in pull request #11 (or `main` once that is merged).
+Use Node 26.14 and pnpm, in a checkout of the branch in the open website pull request in this repository (or `main` once that is merged).
 
 ```bash
 pnpm install
@@ -93,7 +93,7 @@ Pick a quiet time when someone can test email.
 - [ ] Repair targets, referral and appeal times, and house rules
 - [ ] The privacy notice
 
-Fix any differences and merge pull request #11 first. Then, from an up-to-date `main`:
+Fix any differences and merge the website pull request first. Then, from an up-to-date `main`:
 
 ```bash
 pnpm install && pnpm test
@@ -123,7 +123,7 @@ Everything should pass. Also open the site on a phone using mobile data, tap the
 
 - Check email again after 24 and 48 hours.
 - Turn on DNSSEC in Cloudflare after a week without problems, and add the DS record it gives you at GoDaddy.
-- After a month without certificate problems, raise `max-age` in `public/_headers` and `src/lib/security-headers.ts` to `31536000`. Do not add `includeSubDomains` or `preload`: `notify` belongs to another service.
+- After a month without certificate problems, raise `max-age` in `public/_headers` and `src/lib/security-headers.ts` to `31536000`. Do not add `includeSubDomains` or `preload`: they would affect every subdomain and are hard to undo.
 - Set up Google Search Console and submit the sitemap: `docs/search-and-indexing.md`.
 - Keep GoDaddy auto-renew on. The domain expires on 13 September 2027.
 - From now on, change DNS **in Cloudflare**. Changes made in GoDaddy's DNS page no longer have any effect.
