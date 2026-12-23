@@ -144,8 +144,8 @@ const describedBy = (f: FieldName, hint?: string) => [hint, errors[f] ? `${f}-er
   </div>
   </div>
 </Base>
-{hasErrors && <script is:inline>document.getElementById('error-summary')?.focus();</script>}
 <script>
+  document.getElementById('error-summary')?.focus();
   const form = document.querySelector<HTMLFormElement>('form[action="/request-a-callback/"]');
   const send = form?.querySelector<HTMLButtonElement & { fxState?: (state: string) => void }>('button[type=submit]');
   if (form && send) {

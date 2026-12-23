@@ -109,6 +109,7 @@ Then in Cloudflare:
 3. **SSL/TLS > Edge Certificates:** turn on **Always Use HTTPS**.
 4. Turn off **Email Address Obfuscation**. It rewrites email links so they need JavaScript.
 5. If you are offered a managed `robots.txt`, leave it off. The site has its own.
+6. Leave Rocket Loader and automatic Web Analytics off. The site's Content-Security-Policy blocks scripts it does not host.
 
 Allow a few minutes for the certificate, then run:
 
@@ -122,6 +123,7 @@ Everything should pass. Also open the site on a phone using mobile data, tap the
 
 - Check email again after 24 and 48 hours.
 - Turn on DNSSEC in Cloudflare after a week without problems, and add the DS record it gives you at GoDaddy.
+- After a month without certificate problems, raise `max-age` in `public/_headers` and `src/lib/security-headers.ts` to `31536000`. Do not add `includeSubDomains` or `preload`: `notify` belongs to another service.
 - Set up Google Search Console and submit the sitemap: `docs/search-and-indexing.md`.
 - Keep GoDaddy auto-renew on. The domain expires on 13 September 2027.
 - From now on, change DNS **in Cloudflare**. Changes made in GoDaddy's DNS page no longer have any effect.

@@ -15,6 +15,8 @@ export default defineConfig({
   // binding that `wrangler deploy` would auto-provision.
   session: false,
   integrations: [unlinkedPhotos()],
+  // Keep scripts in files: the Content-Security-Policy blocks inline ones.
+  vite: { build: { assetsInlineLimit: (file) => (/\.m?js$/.test(file) ? false : undefined) } },
   adapter: cloudflare({
     // Optimise images at build time; avoids needing an Images binding.
     imageService: 'compile',
