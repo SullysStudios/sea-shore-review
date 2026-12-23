@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import cloudflare from '@astrojs/cloudflare';
+import unlinkedPhotos from './src/integrations/unlinked-photos';
 
 // Pages are pre-rendered by default (output: 'static'). Routes that need the
 // Workers runtime opt in with `export const prerender = false`.
@@ -13,6 +14,7 @@ export default defineConfig({
   // The public site has no sessions; without this the adapter adds a SESSION KV
   // binding that `wrangler deploy` would auto-provision.
   session: false,
+  integrations: [unlinkedPhotos()],
   adapter: cloudflare({
     // Optimise images at build time; avoids needing an Images binding.
     imageService: 'compile',
