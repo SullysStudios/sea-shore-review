@@ -94,7 +94,7 @@ Pick a quiet time when someone can test email.
 
 - [x] The emergency repairs number is 07309 246744, on the website and in the handbook. Confirmed
 - [ ] That Housing Benefit usually covers residents’ rent. The website now says this; the handbook says rent or a licence fee is payable
-- [ ] That every resident pays the £25 weekly service charge, for electricity, gas, water and wifi. The website now says this; the handbook says only some residents may pay one
+- [ ] That every resident pays the £25 weekly service charge, for electricity, gas, water and wifi, and that the amount can be shown. The website now says this; the handbook says only some residents may pay one
 - [ ] That applicants must claim Universal Credit, which they can do just before moving in, and receive Housing Benefit. The website now says this
 - [ ] That someone reads both mailboxes: info@ for general and business enquiries, tenants@ for current tenants
 - [ ] Repair targets, referral and appeal times, and house rules

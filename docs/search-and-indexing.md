@@ -74,7 +74,7 @@ Owner steps unless marked otherwise. Nothing here has been submitted or created.
 **Before the DNS change**
 
 1. Set up the Search Console Domain property and add its TXT record (section 2). Export the old site's indexed and clicked URLs, and give each one a redirect or leave it to return 404.
-2. Fill the launch gaps: opening days, an accessible contact route, the privacy notice and the accessibility statement.
+2. Fill the launch gaps: an accessible contact route, the privacy notice and the accessibility statement.
 3. Build with `PUBLIC_PREVIEW=0` and no draft flag, then run `node scripts/check-search.mjs release` (developer).
 
 **Once the new site is live**

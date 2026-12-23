@@ -18,6 +18,7 @@ pnpm install
 - Never commit secrets. Keep local values in `.dev.vars` or `.env`, both of which are git-ignored.
 - Public copy and photographs must be approved first. See `docs/backlog.md` and `docs/search-and-indexing.md`.
 - `seashorehousing.co.uk` stays off this deployment until staging is accepted and the release is authorised. The steps are in `docs/domain-cutover.md`.
+- To move this version to the client's own repository, follow `docs/handover.md`.
 
 ## Properties
 
