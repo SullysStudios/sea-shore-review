@@ -50,7 +50,7 @@ const steps = [
     <ol class="steps">
       {steps.map((s, i) => (
         <li class="steps__item">
-          <span class="steps__n">{String(i + 1).padStart(2, '0')}</span>
+          <span class="steps__n">{i + 1}.</span>
           <div><h3>{s.title}</h3><p>{s.text}</p></div>
         </li>
       ))}
@@ -78,7 +78,7 @@ const steps = [
       <h2 id="area-h">Which area fits?</h2>
       <p>Appointments, family and safety can all matter. Compare trains, Jobcentres and more for each area.</p>
     </div>
-    <ul class="chips">
+    <ul class="area-links">
       {areaGuides.map((g) => <li><a href={`/areas/${g.slug}/`}>{g.name}</a></li>)}
     </ul>
     <p style="margin-top:1.5rem"><a class="text-link" href="/areas/">Sort areas by a postcode <Icon name="arrow" size={18} /></a></p>

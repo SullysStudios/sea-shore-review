@@ -13,7 +13,7 @@ const left = here.x < centre.x;
     <line x1={centre.x} y1={centre.y} x2={here.x} y2={here.y} class="locator__line" />
     <circle cx={centre.x} cy={centre.y} r="7" fill="var(--ink)" />
     <text x={centre.x} y={centre.y - 16} text-anchor="middle">City centre</text>
-    <circle cx={here.x} cy={here.y} r="20" fill="var(--cyan)" opacity=".35" />
+    <circle cx={here.x} cy={here.y} r="18" fill="var(--cyan)" opacity=".35" />
     <circle cx={here.x} cy={here.y} r="9" fill="var(--indigo)" />
     <text x={here.x} y={here.y + 40} text-anchor={left ? 'start' : 'end'} dx={left ? -24 : 24} class="locator__name">{name}</text>
   </svg>

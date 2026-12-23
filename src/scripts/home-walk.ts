@@ -15,7 +15,7 @@ function mount(root: HTMLElement) {
   const scenes = all('.walk-scene');
   const copies = all('.walk-copy');
   const streetPlate = one('[data-scene="welcome"] .walk-plate');
-  const callPlate = one('[data-scene="call"] .walk-plate');
+  const callPlate = one('[data-shared-street]');
   const street = streetPlate.querySelector<HTMLElement>('.walk-street');
   const door = street?.querySelector<HTMLElement>('.door-leaf');
   const threshold = streetPlate.querySelector<HTMLElement>('.threshold');
@@ -29,6 +29,8 @@ function mount(root: HTMLElement) {
   const header = document.querySelector<HTMLElement>('.site-header')!;
   const banner = document.querySelector<HTMLElement>('.preview-banner');
   const gallery = document.getElementById('homes-h')!;
+  // Decode the later scenes once the visitor starts moving through the tour.
+  let prepared = false;
   let chapter = -1;
   let start = 0;
   let unit = 1;
@@ -53,12 +55,17 @@ function mount(root: HTMLElement) {
     const t = 4 * clamp((scrollY - start) / (4 * unit));
     if (last === t || leavingTour) return;
     last = t;
+    if (!prepared && t > 0) {
+      prepared = true;
+      for (const image of all<HTMLImageElement>('.walk-plate img')) {
+        image.decode().catch(() => {});
+      }
+    }
     const active = t < .5 ? 0 : t < 1.5 ? 1 : t < 3.55 ? 2 : 3;
     const room = t < 2.275 ? 0 : t < 2.825 ? 1 : 2;
     selectedRoom = room;
     const still = reduced.matches;
     if (chapter !== active) {
-      if (chapter >= 0) root.dataset.moved = '';
       const moveFocus = copies.some(el => el.contains(document.activeElement));
       chapter = active;
       scenes.forEach((scene, i) => {
@@ -66,7 +73,7 @@ function mount(root: HTMLElement) {
         if (i === active) steps[i].setAttribute('aria-current', 'step');
         else steps[i].removeAttribute('aria-current');
       });
-      one('.walk-count').textContent = (active + 1) + '/4  ' + steps[active].textContent;
+      one('.walk-count').textContent = (active + 1) + '/4  ' + steps[active].dataset.title;
       prev.disabled = active === 0;
       next.setAttribute('aria-label', active === 3 ? 'Go to real photos' : 'Next step');
       if (moveFocus || focusScene) {
@@ -77,40 +84,27 @@ function mount(root: HTMLElement) {
     picker.forEach((button, i) => {
       if (button.ariaPressed !== String(i === room)) button.ariaPressed = String(i === room);
     });
-    steps.forEach((step, i) => {
-      const end = stops[i + 1] ?? 4;
-      const f = i < active ? 1 : i > active ? 0 : .24 + .76 * clamp((t - stops[i]) / (end - stops[i] || 1));
-      step.style.setProperty('--fill', String(active === 3 ? 1 : f));
-    });
-
-    const entry = still ? Number(active > 1) : ramp(1.48, 1.94, t);
-    const exit = still ? Number(active === 3) : ramp(3.23, 3.87, t);
-    // A standalone call plate can replace the shared street/door composition.
-    const call = callPlate.hasAttribute('data-shared-street') ? 0 : still ? Number(active === 1) : ramp(.2, .8, t);
-    streetPlate.style.opacity = String(entry === 1 ? 0 : 1 - call);
-    callPlate.style.opacity = String(call * (1 - entry));
-    if (street && door && threshold) {
-      street.style.opacity = String(1 - entry);
+    // Keep the lounge behind the real opening throughout the door swing.
+    // Move the camera through it, then pan the room plates edge to edge.
+    const entered = still ? active > 1 : t >= 1.94;
+    streetPlate.hidden = entered;
+    if (street && door && threshold && !entered) {
       const open = still ? 0 : ramp(.88, 1.48, t);
-      const push = still ? (active ? 1.55 : 1) : 1 + .69 * ramp(0, 1.1, t) + 1.17 * ramp(1.2, 1.95, t);
-      street.style.transform = `translate3d(0,0,0) scale(${push})`;
+      const approach = still ? (active ? 1.55 : 1) : 1 + .69 * ramp(0, 1.1, t) + .4 * ramp(1.2, 1.5, t);
+      // The opening covers 10.78% of the street and is centred at 71.47%.
+      const push = approach + (14 - approach) * ramp(1.48, 1.94, t);
+      street.style.transform = `scale(${push})`;
       door.style.transform = `rotateY(${open * 90}deg)`;
       door.style.setProperty('--swing', String(open));
     }
-    // Composite each incoming layer over the previous opaque layer.
+    const position = still ? (active === 3 ? rooms.length : room) :
+      ramp(2.08, 2.47, t) + ramp(2.63, 3.02, t) + ramp(3.23, 3.87, t);
     rooms.forEach((plate, i) => {
-      const fade = i === 0 ? entry : ramp(roomStops[i] - .47, roomStops[i] - .08, t);
-      const covered = i === 2 ? exit === 1 : t >= roomStops[i + 1];
-      // The same lounge already fills the opening. Fade only the facade.
-      const behindDoor = i === 0 && threshold && entry < 1;
-      const opacity = covered || behindDoor ? 0 : fade;
-      plate.style.opacity = String(still ? Number(active === 2 && room === i) : opacity);
-      const depth = clamp((t - roomStops[i] + .5) / 1.2);
-      plate.style.transform = still ? '' : `translate3d(${-2 * depth}%,0,0) scale(${1 + depth * .13})`;
-      if (i === 0 && threshold) threshold.style.transform = plate.style.transform;
+      plate.hidden = !entered || Math.abs(i - position) >= 1;
+      if (!plate.hidden) plate.style.transform = `translateX(${(i - position) * 100}%)`;
     });
-    windowPlate.style.opacity = String(exit);
-    windowPlate.style.transform = still ? '' : `scale(${1 + .19 * (1 - ramp(3.16, 4, t))})`;
+    windowPlate.hidden = position <= rooms.length - 1;
+    if (!windowPlate.hidden) windowPlate.style.transform = `translateX(${(rooms.length - position) * 100}%)`;
   }
 
   function measure() {
@@ -165,9 +159,10 @@ function mount(root: HTMLElement) {
     } else if (i >= 0) go(sequence[i]);
   }
 
+  callPlate.hidden = true;
   root.dataset.ready = '';
   one('.walk-rail').hidden = false;
-  one('.room-picker').hidden = false;
+  picker.forEach(button => button.hidden = false);
   one('a[href="#how-it-works"]').onclick = event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();

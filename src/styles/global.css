@@ -96,9 +96,9 @@ nav ul, .steps, .steps-grid, .prop-index, .link-index, .prop-spec-list { list-st
 .link-index__arrow { margin-left: auto; }
 .link-index a:hover { color: var(--blue); }
 .link-index a:hover .link-index__arrow { transform: translateX(.35rem); }
-.topic-links { display: flex; gap: .65rem 2rem; flex-wrap: wrap; padding-top: 2rem; }
-.topic-links a { padding: .75rem 0; font-size: 1rem; font-weight: 700; }
-.topic-links a[aria-current], .topic-links a:hover { color: var(--blue); text-decoration-color: var(--cyan); text-decoration-thickness: 3px; }
+.topic-links { display: flex; gap: .65rem 2rem; flex-wrap: wrap; padding-block: 1.2rem; }
+.topic-links a { padding: .75rem 0; font-size: 1rem; font-weight: 600; text-decoration: none; }
+.topic-links a[aria-current], .topic-links a:hover { color: var(--blue); text-decoration: underline; }
 
 .lost .topic-links { max-width: 36rem; }
 
@@ -188,8 +188,8 @@ details:not(.menu) > p, .faq-body { margin: 0; padding: 1.1rem; overflow: hidden
 .tour > p { margin-bottom: 1.5rem; }
 .edition article { display: grid; grid-template-columns: 1fr auto; align-items: start; gap: 1.5rem; padding-block: .55rem; }
 .edition details { margin: 0; }
-.edition summary { font-size: clamp(1.125rem,1.65vw,1.45rem); line-height: 1.3; }
 .sec--sand details:not(.menu):not([open]) summary { background: var(--white); }
+.edition summary { font-size: clamp(1.125rem,1.65vw,1.45rem); line-height: 1.3; }
 .edition a { display: flex; align-items: center; gap: .5rem; font-size: .95rem; font-weight: bold; padding-block: 1.1rem; min-width: 14rem; }
 .table-scroll { overflow: auto; }
 th, td { text-align: left; padding: 1rem; vertical-align: top; }
@@ -247,23 +247,19 @@ input:not([type=radio],[type=hidden]), select { display: block; width: 100%; fon
 .faq + a, .reading > a { margin-top: 1.5rem; }
 
 .button, .urgent-link, .clear-search, .enlarge::after,
-[data-rooms] + .area-preview .prop-index__photo::after { border-radius: 2rem; }
+[data-rooms] + .area-preview .prop-index__photo::after { border-radius: var(--curve); }
 .button { padding: .95rem 1.65rem; font-weight: 600; font-size: 1.05rem; }
 .button:hover, .urgent-link:hover { background: var(--cyan); color: var(--deep); }
 .button-row { display: flex; flex-wrap: wrap; gap: 1rem; }
 .frame, .split picture, .prop-index__photo, .prop-cover img, .contact-card,
 .cta-band, .panel-success, .form-card, .notice, .urgent, .error-summary { border-radius: var(--curve); }
-input:not([type=radio]), select, details:not(.menu) summary { border-radius: .55rem; }
-.link-index li, .prop-index li, .ruled-table tr { border-bottom: 1px solid var(--rule); }
-.link-index li:first-child, .prop-index li:first-child { border-top: 1px solid var(--rule); }
+input:not([type=radio]), select, details:not(.menu) summary { border-radius: var(--curve); }
+.ruled-table tr:nth-child(even) { background: var(--mist); }
 .link-index--urgent a { color: var(--rust); }
 .link-index a { padding-block: 1rem; font-weight: 555; }
-.topic-links { padding-block: 1.2rem; border-bottom: 1px solid var(--rule); }
-.topic-links a { font-weight: 600; }
 .crumbs { color: var(--muted); }
 .steps__n { font-family: var(--display); font-weight: 660; }
 .contact-card dt, .hint { color: var(--muted); }
-.contact-card dl > div { border-top: 1px solid var(--rule); padding-top: 1rem; }
 .ruled-table { border-collapse: collapse; width: 100%; margin-bottom: 2rem; }
 .ruled-table th { background: var(--mist); }
 .choice { width: fit-content; }
@@ -278,11 +274,7 @@ input:not([type=radio]), select, details:not(.menu) summary { border-radius: .55
 }
 
 .page-head__inner { display: flex; justify-content: space-between; align-items: center; gap: 2rem; }
-.resident-guide h2:not(:first-child) { margin-top: 2.1rem; padding-top: 2.1rem; border-top: 1px solid var(--rule); }
-.steps { gap: 0; }
-.steps__item { padding-block: 1.5rem; border-top: 1px solid var(--rule); }
-.steps__item:last-child { border-bottom: 1px solid var(--rule); }
-.edition article + article { border-top: 1px solid var(--rule); }
+.resident-guide h2:not(:first-child) { margin-top: 3rem; }
 .edition article a { font-weight: 550; }
 @media (max-width: 46rem) {
   .page-head .lede { max-width: 100%; }

@@ -1,6 +1,5 @@
 ---
 import { Picture } from 'astro:assets';
-import BeforeApplying from '../components/BeforeApplying.astro';
 import Base from '../layouts/Base.astro';
 import Fact from '../components/Fact.astro';
 
@@ -29,7 +28,6 @@ const steps = [
   <PageHead title="Find housing" lede="Find out who can apply for supported housing in Birmingham and how to get started." />
 
   <aside class="wrap tonight" aria-label="Nowhere to stay tonight"><HomelessTonight /></aside>
-  <BeforeApplying />
   <nav class="wrap topic-links" aria-label="On this page">
     <a href="#who-h">Who we help</a>
     <a href="#check-h">Check before you call</a>
@@ -43,6 +41,7 @@ const steps = [
       <div>
         <h2 id="who-h">Who we can help</h2>
         <p>We assess adults aged 18 and over in Birmingham who need support with housing. This can include people facing homelessness or finding it difficult to live independently.</p>
+        <p>Unsure if you can apply? Call <Fact fact={site.phone} />.</p>
         <h3 style="margin-top:2rem">Where we have homes</h3>
         <p>Our homes are in <Fact fact={site.area} />. We do not publish property addresses.</p>
         <p><a href="/areas/">Compare all eight Birmingham areas</a> or <a href="/accommodation/">see photos of our rooms</a>.</p>
@@ -88,7 +87,7 @@ const steps = [
     <ol class="steps">
       {steps.map((s, i) => (
         <li class="steps__item">
-          <span class="steps__n">{String(i + 1).padStart(2, '0')}</span>
+          <span class="steps__n">{i + 1}.</span>
           <div><h3>{s.title}</h3><p>{s.text}</p></div>
         </li>
       ))}

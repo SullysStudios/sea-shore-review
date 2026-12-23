@@ -2,9 +2,9 @@
 name: Sea Shore Housing
 description: Supported housing in Birmingham, with real interiors and a drawn city skyline.
 colors:
-  ink: "#121324"
-  indigo: "#191858"
-  cyan: "#00abec"
+  ink: "#1f2937"
+  indigo: "#2c398b"
+  cyan: "#00abed"
   paper: "#ffffff"
   cream: "#faf6eb"
   mist: "#eef9ff"
@@ -13,12 +13,12 @@ colors:
   error: "#a21c37"
 typography:
   display:
-    fontFamily: "DM Sans, Arial, sans-serif"
-    fontSize: "clamp(3.55rem, 5.45vw, 5.5rem)"
-    fontWeight: 580
-    lineHeight: 1.05
+    fontFamily: "Arial, Helvetica, sans-serif"
+    fontSize: "clamp(3rem, min(7vw, 12dvh), 8rem)"
+    fontWeight: 600
+    lineHeight: 0.99
   body:
-    fontFamily: "DM Sans, Arial, sans-serif"
+    fontFamily: "Arial, Helvetica, sans-serif"
     fontSize: "1.125rem"
     fontWeight: 400
     lineHeight: 1.55
@@ -32,15 +32,13 @@ Use the original blue logo, indigo headings, cyan highlights and white backgroun
 
 Give housing seekers, professionals and residents equally prominent paths from the homepage. Keep urgent help outside the mobile menu. Keep links and disclosures useful without JavaScript.
 
-## Photography
+## Tour and photography
 
-[Chris Johnson’s street photograph](https://unsplash.com/photos/red-brick-townhouses-in-london-xdd2lZsuExU) shows London terraces. The homepage reverses the composition to leave space for text. The photo credits identify its location and [Unsplash licence](https://unsplash.com/license). Use only SSH photography to show the actual rooms.
+Open the homepage with the illustrated street and “A place to call home”. Keep the four scroll chapters, opening door and direct link to real room photos. The same tour is available at /tour/. Use the original Sea Shore photography for the gallery and identify the illustrations separately.
 
-The homepage opens on a still image. Visitors can switch to room photos with the arrow buttons. The room gallery uses a continuous strip on desktop and swipeable photos on phones. Each photo opens in a keyboard-accessible dialog and also has a direct link to its original file.
+## Layout and motion
 
-## Motion and type
-
-The site hosts DM Sans locally. Edit colours and typography in src/styles/tokens.css. Use FORMA Calm timings for short transitions and honour reduced motion.
+Use Arial with Helvetica as a fallback. Keep the original colour values in src/styles/tokens.css. Limit corners to 3px. Separate sections with space or colour, without decorative rules or rows of three cards. Preserve keyboard focus indicators. Pan between rooms without fading and honour reduced motion.
 
 ## Service information
 

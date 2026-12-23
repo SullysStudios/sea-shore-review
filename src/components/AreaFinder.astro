@@ -2,32 +2,37 @@
 // Render all links in distance order. The form only reorders them on this device.
 import { locations } from '../data/areas';
 import { areaSlug } from '../data/nearby';
+import GuideMap from './GuideMap.astro';
 import Icon from './Icon.astro';
 const onHome = Astro.url.pathname === '/';
 ---
 <div class="finder" data-finder>
   <div>
     <h2 id="finder-h">{onHome ? 'Find your area' : 'Which area is closest?'}</h2>
+    {onHome && <p>Explore eight Birmingham areas or search by postcode.</p>}
     <form hidden novalidate>
-      <label for="finder-input">Postcode of a place you want to be near</label>
-      <p class="hint" id="finder-hint">Enter a Birmingham postcode or its first half. We use the centre of the district, even for a full postcode.</p>
+      <label for="finder-input">Birmingham postcode</label>
+      <p class="hint" id="finder-hint">Enter a full postcode or its first half. Distances start at the district centre.</p>
       <div class="finder__row">
         <input id="finder-input" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="16" aria-describedby="finder-hint finder-privacy finder-message" />
-        <button class="button" type="submit">Sort areas</button>
+        <button class="button" type="submit">Find nearest</button>
       </div>
       <p class="hint" id="finder-privacy"><Icon name="shield" size={18} />Your entry stays on this device.</p>
       <p id="finder-message" role="status"></p>
     </form>
-    <noscript><p>Choose a guide below. Sorting by postcode needs JavaScript.</p></noscript>
-    <a class="text-link" href={onHome ? '/areas/' : '#compare-h'}>Compare transport and services <Icon name="arrow" size={18} /></a>
+    <noscript><p>Sorting by postcode needs JavaScript. Choose an area on the map or from the list.</p></noscript>
+    <button class="map-switch" type="button" hidden aria-controls="area-distances">Show distances</button>
+    <a class="text-link" href={onHome ? '/areas/#compare-h' : '#compare-h'}>Compare transport and services <Icon name="arrow" size={18} /></a>
   </div>
-  <div>
+  <GuideMap />
+  <div id="area-distances">
     <h3 id="distance-origin">From Birmingham city centre</h3>
     <ol class="finder__results" role="list" aria-labelledby="distance-origin">
       {locations.map((l) => (
-        <li>
+        <li style={`--distance:${100 * l.miles / locations.at(-1)!.miles}%`}>
           <a href={`/areas/${areaSlug(l.name)}/`}>
             <span>{l.name}</span>
+            <i class="distance-bar" aria-hidden="true"></i>
             <b>{l.miles.toFixed(1)} mi</b>
             <Icon name="arrow" size={17} />
           </a>
@@ -51,8 +56,23 @@ const onHome = Astro.url.pathname === '/';
     const rows = Array.from(list.children);
     const original = locations.map(({ miles }, i) => ({ miles, row: rows[i] }));
 
+    const map = root.querySelector<HTMLElement>('.guide-map')!;
+    const results = root.querySelector<HTMLElement>('#area-distances')!;
+    const toggle = root.querySelector<HTMLButtonElement>('.map-switch')!;
+    function showResults(active: boolean) {
+      map.hidden = active;
+      results.hidden = !active;
+      toggle.textContent = active ? 'Show map' : 'Show distances';
+      toggle.setAttribute('aria-expanded', String(active));
+    }
+    showResults(false);
+    toggle.hidden = false;
+    toggle.onclick = () => showResults(results.hasAttribute('hidden'));
+
     function display(items: typeof original) {
+      const max = Math.max(...items.map(item => item.miles));
       for (const { row, miles } of items) {
+        (row as HTMLElement).style.setProperty('--distance', (100 * miles / max) + '%');
         row.querySelector('b')!.textContent = `${miles.toFixed(1)} mi`;
         list.appendChild(row);
       }
@@ -82,6 +102,7 @@ const onHome = Astro.url.pathname === '/';
         miles: Math.hypot(area.east - east, area.north - north) / 1609.344,
       })).sort((a, b) => a.miles - b.miles);
       display(ranked);
+      showResults(true);
       heading.textContent = `From the centre of ${result.district}`;
       const first = ranked[0];
       status.textContent = `${first.name} is closest, about ${first.miles.toFixed(1)} miles in a straight line.`;

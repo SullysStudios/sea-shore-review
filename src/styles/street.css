@@ -13,8 +13,18 @@
 .visit .gallery { margin-top: 0; }
 .visit .gallery__track { --slide: 100%; padding: 0; scroll-padding-left: 0; scrollbar-width: none; }
 .visit .gallery__item { position: relative; }
-.visit .fig { position: absolute; bottom: 1rem; left: 1rem; color: var(--ink); padding: .5rem 1rem; background: var(--paper); border-radius: 2rem; pointer-events: none; }
+.visit .fig { position: absolute; bottom: 1rem; left: 1rem; color: var(--ink); padding: .5rem 1rem; background: var(--paper); border-radius: var(--curve); pointer-events: none; }
 .visit .gallery-controls { justify-content: center; margin-top: .7rem; }
+.gallery-picks { display: none; }
+@media (width < 56rem) {
+  .gallery-picks {
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: .55rem; max-width: 28rem; margin: 1rem auto 0;
+  }
+  .gallery-picks button { min-height: 44px; }
+  .gallery-picks img { width: 100%; height: 100%; object-fit: cover; }
+  .gallery-picks [aria-pressed=true] { outline: 2px solid var(--blue); outline-offset: 2px; }
+}
 
 @media (max-width: 56rem) {
   .visit-copy { margin-bottom: 1.4rem; }
@@ -43,7 +53,7 @@
 
 @media (min-width: 48.01rem) {
   .support-photo > figure { grid-row: 1; grid-column: 1; }
-  .support-photo .frame { border-radius: 0 7rem 0 0; }
+  .support-photo .frame { border-radius: var(--curve); }
 }
 
 /* Carry the gallery press and reveal through to its entry points. */

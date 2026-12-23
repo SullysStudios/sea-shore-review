@@ -18,8 +18,9 @@ const routes = [
   { href: '/find-housing/', title: 'I need housing', icon: 'home' },
   { href: '/refer-someone/', title: 'Refer someone', icon: 'people' },
   { href: '/residents/', title: 'I live here', icon: 'key' },
+  { href: '/help/#homeless', title: 'Help tonight', icon: 'alert' },
 ] as const;
-const steps = ['Welcome', 'How it works', 'Rooms', 'Next step'];
+const steps = [['Welcome', 'Start'], ['How it works', 'Call'], ['Rooms', 'Rooms'], ['Next step', 'Help']];
 ---
 <section class="walk" aria-label="Explore Sea Shore Housing" data-walk>
   <div class="walk-stage">
@@ -37,6 +38,7 @@ const steps = ['Welcome', 'How it works', 'Rooms', 'Next step'];
         </div>
       </div>
       <div class="walk-copy">
+        <noscript><small>Illustrations of example homes</small></noscript>
         <span class="walk-label"><Icon name="pin" size={17} /> Birmingham</span>
         <h1>A place to<br /> call home.</h1>
         <p>Shared supported housing for adults in Birmingham.</p>
@@ -45,7 +47,7 @@ const steps = ['Welcome', 'How it works', 'Rooms', 'Next step'];
           <a href="#homes-h">Skip to photos</a>
         </div>
         <nav class="quick-routes" aria-label="Housing services">
-          {routes.map(route => <a href={route.href}>{route.title}</a>)}
+          {routes.map(route => <a href={route.href}><Icon name={route.icon} size={18} />{route.title}</a>)}
         </nav>
       </div>
     </div>
@@ -57,7 +59,7 @@ const steps = ['Welcome', 'How it works', 'Rooms', 'Next step'];
       <div class="walk-copy">
         <h2>Start with<br /> a call.</h2>
         <p>Tell us what you need help with and where in Birmingham you want to live.</p>
-        <p>Ask about benefits, housing costs and the next step.</p>
+        <p>Ask about benefits and costs, or <a href="/find-housing/#check-h">check before you call</a>.</p>
         <div class="walk-actions">
           <a class="walk-primary" href={site.phone.href}>Call {site.phone.value}</a>
           <a href="/refer-someone/">Make a referral</a>
@@ -67,23 +69,21 @@ const steps = ['Welcome', 'How it works', 'Rooms', 'Next step'];
 
     <div class="walk-scene" data-scene="rooms">
       <div class="walk-plate" aria-hidden="true">
-        {rooms.map(({ image }) => <img src={image.src} alt="" decoding="async" fetchpriority="low" />)}
+        {rooms.map(({ image }) => <img src={image.src} alt="" decoding="sync" fetchpriority="low" />)}
       </div>
       <div class="walk-copy">
         <h2>Room to<br /> settle in.</h2>
         <p>Choose a room to explore.</p>
-        <div class="room-picker" hidden>
-          {rooms.map(({ name }) => <button type="button">{name}</button>)}
-        </div>
-        <div class="walk-actions">
-          <a class="walk-primary" href="#homes-h">See real photos <Icon name="arrow" size={20} /></a>
+        <div class="room-picker" role="group" aria-label="Choose a room to look around">
+          {rooms.map(({ name }) => <button type="button" hidden>{name}</button>)}
+          <a href="#homes-h">See real photos</a>
         </div>
       </div>
     </div>
 
     <div class="walk-scene" data-scene="next" id="help-start">
       <div class="walk-plate" aria-hidden="true">
-        <img src={windowView.src} alt="" decoding="async" fetchpriority="low" />
+        <img src={windowView.src} alt="" decoding="sync" fetchpriority="low" />
       </div>
       <div class="walk-copy">
         <h2>Your next step.</h2>
@@ -96,9 +96,14 @@ const steps = ['Welcome', 'How it works', 'Rooms', 'Next step'];
     </div>
 
     <nav class="walk-rail" aria-label="Housing guide" hidden>
-      <span class="walk-count" aria-live="polite" aria-atomic="true"></span>
+      <span class="walk-count visually-hidden" aria-live="polite" aria-atomic="true"></span>
       <div class="walk-steps">
-        {steps.map((step, i) => <button type="button" aria-label={`Step ${i + 1}: ${step}`}><span>{step}</span></button>)}
+        {steps.map(([title, short], i) => (
+          <button type="button" data-title={title}>
+            <span class="visually-hidden">Step {i + 1}: </span>
+            <span class="step-full">{title}</span><span class="step-short">{short}</span>
+          </button>
+        ))}
       </div>
       <span class="walk-note">Illustrative scenes</span>
       <button type="button" class="walk-prev" aria-label="Previous step"><Icon name="arrow" size={21} /></button>

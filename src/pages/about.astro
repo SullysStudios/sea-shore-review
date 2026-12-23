@@ -42,7 +42,7 @@ import '../styles/areas.css';
 
   <Section labelledby="where-h">
     <div class="sec__head"><h2 id="where-h">Where we work</h2><p>Eight areas of Birmingham. We never publish property addresses.</p></div>
-    <ul class="chips">{areaGuides.map((g) => <li><a href={`/areas/${g.slug}/`}>{g.name}</a></li>)}</ul>
+    <ul class="area-links">{areaGuides.map((g) => <li><a href={`/areas/${g.slug}/`}>{g.name}</a></li>)}</ul>
   </Section>
 
   <Section labelledby="standards-h" tone="sand">

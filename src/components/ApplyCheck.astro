@@ -20,9 +20,9 @@ const questions = [
     {questions.map((q) => (
       <fieldset>
         <legend>{q.text}</legend>
-        <label class="pill"><input type="radio" name={q.key} value="yes" required /> <span>Yes</span></label>
-        <label class="pill"><input type="radio" name={q.key} value="no" /> <span>No</span></label>
-        {q.unsure && <label class="pill"><input type="radio" name={q.key} value="unsure" /> <span>Not sure</span></label>}
+        <label><input type="radio" name={q.key} value="yes" required /> <span>Yes</span></label>
+        <label><input type="radio" name={q.key} value="no" /> <span>No</span></label>
+        {q.unsure && <label><input type="radio" name={q.key} value="unsure" /> <span>Not sure</span></label>}
       </fieldset>
     ))}
     <div class="button-row">

@@ -5,7 +5,6 @@ import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import Section from '../../components/Section.astro';
 import AreaLocator from '../../components/AreaLocator.astro';
-import BeforeApplying from '../../components/BeforeApplying.astro';
 import Icon, { type IconName } from '../../components/Icon.astro';
 import { locations } from '../../data/areas';
 import { areaGuides, checkedOn, type AreaGuide, type Place } from '../../data/nearby';
@@ -22,46 +21,40 @@ const homes = (await getProperties()).filter((p) => p.data.area.startsWith(`${gu
 const [station, ...otherStations] = guide.rail;
 const distance = (place: Place) => `${place.miles.toFixed(1)} mi`;
 const cards: { icon: IconName; label: string; place: Place; note?: string }[] = [
-  { icon: 'pin', label: 'Nearest train station', place: station, note: otherStations.map((s) => `Also ${s.name}, ${distance(s)}.`).join(' ') },
+  { icon: 'train', label: 'Nearest train station', place: station, note: otherStations.map((s) => `Also ${s.name}, ${distance(s)}.`).join(' ') },
   { icon: 'briefcase', label: 'Jobcentre Plus', place: guide.jobcentre, note: 'Yours depends on your exact address. This is the DWP’s answer for the middle of the area.' },
-  { icon: 'heart', label: 'Doctor (GP)', place: guide.gp, note: 'Practices only register people who live in their catchment area.' },
-  { icon: 'shield', label: 'Pharmacy', place: guide.pharmacy },
-  { icon: 'file', label: 'Library', place: guide.library, note: guide.slug === 'acocks-green' ? 'Acocks Green Library was listed as closed on 22 December 2026.' : undefined },
-  { icon: 'home', label: 'Green space', place: guide.park },
+  { icon: 'medical', label: 'Doctor (GP)', place: guide.gp, note: 'Practices only register people who live in their catchment area.' },
+  { icon: 'pharmacy', label: 'Pharmacy', place: guide.pharmacy },
+  { icon: 'library', label: 'Library', place: guide.library },
+  { icon: 'park', label: 'Green space', place: guide.park },
 ];
+cards.sort((a, b) => a.place.miles - b.place.miles);
 const journey = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(`${guide.name}, Birmingham`)}&travelmode=transit`;
 ---
 <Base title={`Supported housing in ${guide.name}`} description={`Explore ${guide.name}, Birmingham. Check distances from the area centre to ${station.name} station, ${guide.park.name} and other local services.`}>
-  <PageHead title={guide.name} lede={`Supported housing in ${guide.name}, Birmingham. Find nearby transport, health services and green spaces.`} parent={{ href: '/areas/', label: 'Areas' }} />
-
-  <div class="wrap">
-    <p class="source">Distances are straight lines from the centre of {guide.name}. Routes from individual homes will vary.</p>
-    <dl class="stats">
-      <div><dt>To the city centre</dt><dd>{miles.toFixed(1)} <small>miles</small></dd></div>
-      <div><dt>To {station.name} station</dt><dd>{station.miles.toFixed(1)} <small>miles</small></dd></div>
-      <div><dt>Bus stops within ¼ mile</dt><dd>{guide.busStops}</dd></div>
-    </dl>
-  </div>
+  <PageHead title={guide.name} lede={`${guide.name} is about ${miles.toFixed(1)} miles from Birmingham city centre in a straight line.`} parent={{ href: '/areas/', label: 'Areas' }} />
 
   <Section labelledby="near-h">
     <div class="near">
       <div>
-        <h2 id="near-h">What is nearby</h2>
+        <h2 id="near-h">What’s nearby?</h2>
+        <p class="bus"><Icon name="bus" /> <strong>{guide.busStops} bus stops</strong> within ¼ mile</p>
+        <p class="hint">Straight-line distances from the centre of {guide.name}. Your route may be longer.</p>
         <ul class="places">
-          {cards.map(({ icon, label, place, note }) => (
+          {cards.map(({ icon, label, place }) => (
             <li>
-              <Icon name={icon} />
-              <div>
-                <span class="places__label">{label}</span>
-                <strong>{place.href ? <a href={place.href} rel="noreferrer">{place.name}</a> : place.name}</strong>
-                {place.detail && <span>{place.detail}</span>}
-                {note && <span class="places__note">{note}</span>}
-              </div>
-              <b>{distance(place)}</b>
+              <div class="place-symbol"><Icon name={icon} size={32} /><b>{distance(place)}</b></div>
+              <strong>{label}</strong>
+              <span>{place.href ? <a href={place.href} rel="noreferrer">{place.name}</a> : place.name}</span>
+              {icon === 'library' && guide.slug === 'acocks-green' && <small>Listed as closed on 22 December 2026</small>}
             </li>
           ))}
         </ul>
-        <p class="source">Local services and distances checked <time datetime={checkedOn.iso}>{checkedOn.label}</time>. <a href="/areas/#compare-h">Sources and comparison</a>.</p>
+        <details>
+          <summary>Service details and sources</summary>
+          {cards.filter(item => item.note).map(item => <p><strong>{item.label}</strong> {item.note}</p>)}
+          <p class="source">Checked <time datetime={checkedOn.iso}>{checkedOn.label}</time>. <a href="/areas/#compare-h">Sources and comparison</a>.</p>
+        </details>
         <p><a class="text-link" href={journey} rel="noreferrer">Plan a bus or train journey from {guide.name} <Icon name="arrow" size={18} /></a><br /><span class="source">Opens Google Maps.</span></p>
       </div>
       <AreaLocator name={guide.name} />
@@ -71,7 +64,7 @@ const journey = `https://www.google.com/maps/dir/?api=1&origin=${encodeURICompon
   <Section labelledby="homes-h" tone="sand">
     <div class="sec__head">
       <h2 id="homes-h">Our homes in {guide.name}</h2>
-      <p>We keep home addresses private. Speak with us about the area and the support you need.</p>
+      <p>Call <a href={site.phone.href}>{site.phone.value}</a> to ask about support and costs in {guide.name}. We keep home addresses private.</p>
     </div>
     {homes.length > 0
       ? (
@@ -94,11 +87,9 @@ const journey = `https://www.google.com/maps/dir/?api=1&origin=${encodeURICompon
       : <p><a class="text-link" href="/accommodation/">See example rooms from across Birmingham <Icon name="arrow" size={18} /></a></p>}
   </Section>
 
-  <BeforeApplying />
-
   <Section labelledby="more-h">
     <h2 id="more-h">Explore other areas</h2>
-    <ul class="chips">
+    <ul class="area-links">
       {areaGuides.filter((g) => g.slug !== guide.slug).map((g) => <li><a href={`/areas/${g.slug}/`}>{g.name}</a></li>)}
     </ul>
     <p style="margin-top:1.5rem"><a class="text-link" href="/find-housing/#check-h">Check before you call <Icon name="arrow" size={18} /></a></p>
