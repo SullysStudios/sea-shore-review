@@ -31,7 +31,7 @@ const cards: { icon: IconName; label: string; place: Place; note?: string }[] = 
 cards.sort((a, b) => a.place.miles - b.place.miles);
 const journey = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(`${guide.name}, Birmingham`)}&travelmode=transit`;
 ---
-<Base title={`Supported housing in ${guide.name}`} description={`Explore ${guide.name}, Birmingham. Check distances from the area centre to ${station.name} station, ${guide.park.name} and other local services.`}>
+<Base title={`Supported housing in ${guide.name}, Birmingham`} description={`Supported housing for adults in ${guide.name}. See what is nearby, including ${station.name} station and ${guide.park.name}, and how to ask about a home.`}>
   <PageHead title={guide.name} lede={`${guide.name} is about ${miles.toFixed(1)} miles from Birmingham city centre in a straight line.`} parent={{ href: '/areas/', label: 'Areas' }} />
 
   <Section labelledby="near-h">

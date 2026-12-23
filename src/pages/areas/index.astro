@@ -14,7 +14,7 @@ import '../../styles/areas.css';
 const rows = locations.map((l) => ({ miles: l.miles, ...areaGuides.find((g) => g.slug === areaSlug(l.name))! }));
 const near = (place: { name: string; miles: number }) => `${place.name}, ${place.miles.toFixed(1)} mi`;
 ---
-<Base title="Birmingham area guides for supported housing" description="Compare eight areas of Birmingham by distance to the city centre, trains, buses, libraries and parks. Find the areas closest to a postcode district.">
+<Base title="Supported housing areas in Birmingham" description="Compare eight Birmingham areas where we have supported housing: trains, buses, libraries, parks and distance to the city centre.">
   <PageHead title="Find your area" lede="Explore eight Birmingham neighbourhoods and compare local services." />
 
   <Section labelledby="finder-h">

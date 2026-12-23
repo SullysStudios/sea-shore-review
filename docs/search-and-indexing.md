@@ -67,6 +67,36 @@ Don't submit the new sitemap until the new site is live on the domain. Submittin
 4. Confirm that old URLs show as *Page with redirect* and not as errors.
 5. Log each problem in the problems log below, one row per problem. Each problem gets an owner and becomes a GitHub issue once the repo exists.
 
+## 4. Launch-day list (B-20, B-21)
+
+Owner steps unless marked otherwise. Nothing here has been submitted or created.
+
+**Before the DNS change**
+
+1. Set up the Search Console Domain property and add its TXT record (section 2). Export the old site's indexed and clicked URLs, and give each one a redirect or leave it to return 404.
+2. Fill the launch gaps: opening hours, an accessible contact route, the privacy notice and the accessibility statement.
+3. Build with `PUBLIC_PREVIEW=0` and no draft flag, then run `node scripts/check-search.mjs release` (developer).
+
+**Once the new site is live**
+
+4. Check `/robots.txt` names the sitemap and does not block the site, and that `/sitemap.xml` lists the pages (developer).
+5. Check `http://` and `www.` redirect to `https://seashorehousing.co.uk/` (developer).
+6. In Search Console, submit `https://seashorehousing.co.uk/sitemap.xml`.
+7. Request indexing for `/`, `/find-housing/`, `/refer-someone/`, `/residents/`, `/contact/` and `/help/`.
+8. Add the site to Bing Webmaster Tools. It can import the Search Console property.
+
+**Business listings**
+
+Use the same name (Sea Shore Housing), phone (0121 798 3198) and website everywhere. Never list a resident home or a property address.
+
+9. Google Business Profile: only if Sea Shore meets people at a staffed office or travels to them. If people should not visit, set a service area and hide the address. See [Google's eligibility rules](https://support.google.com/business/answer/3038177).
+10. [Homeless England](https://homeless.org.uk/homeless-england/) (Homeless Link's directory): ask how to be listed.
+11. Ask Birmingham City Council's supported exempt accommodation team which council or partner directories accept providers.
+
+**One week later**
+
+12. Recheck **Indexing > Pages** and log problems below.
+
 ## Problems log
 
 | Date | URL | Problem (Search Console wording) | Likely cause | Fix | Owner | Status |
