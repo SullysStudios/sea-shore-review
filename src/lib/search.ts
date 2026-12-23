@@ -19,10 +19,12 @@ export function homeSchema(origin: URL) {
         sameAs: [company.register],
         logo: new URL('/brand/sea-shore-supported-living.png', home).href,
         telephone: site.phone.href.replace('tel:0', '+44'),
+        email: site.enquiries.value,
         contactPoint: {
           '@type': 'ContactPoint',
           contactType: 'Housing enquiries and referrals',
           telephone: site.phone.href.replace('tel:0', '+44'),
+          email: site.enquiries.value,
           areaServed: 'GB',
           availableLanguage: 'en-GB',
         },

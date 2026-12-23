@@ -13,11 +13,13 @@ export const company = {
 export const site = {
   name: { value: 'Sea Shore Housing', placeholder: false }, // D-01: owner's choice 8 Dec 2026, spaced as in the logo and policies from 9 Dec 2026
   phone: { value: '0121 798 3198', href: 'tel:01217983198', placeholder: false },
-  hours: { value: 'Opening hours to confirm', placeholder: true },
-  email: { value: 'tenants@seashorehousing.co.uk', href: 'mailto:tenants@seashorehousing.co.uk', placeholder: false },
+  hours: { value: '9am to 5pm', placeholder: false }, // days not given yet, so no page states them
+  enquiries: { value: 'info@seashorehousing.co.uk', href: 'mailto:info@seashorehousing.co.uk', placeholder: false }, // business and general enquiries
+  tenants: { value: 'tenants@seashorehousing.co.uk', href: 'mailto:tenants@seashorehousing.co.uk', placeholder: false }, // current tenants only
   urgent: { value: '07309 246744', href: 'tel:07309246744', placeholder: false },
   textRelay: { value: 'Accessible alternative contact to confirm', placeholder: true },
   area: { value: 'Birmingham: ' + areaNames, placeholder: false }, // confirmed by owner 9 Dec 2026
+  serviceCharge: { value: '£25', placeholder: false }, // weekly, paid by every resident for electricity, gas, water and wifi; given 23 Dec 2026
   legalEntity: { value: `${company.name} · Company number ${company.number}`, placeholder: false, href: company.register }, // D-05
 } satisfies Record<string, Fact>;
 

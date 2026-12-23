@@ -42,7 +42,7 @@ const steps = [
         <h2 id="who-h">Who we can help</h2>
         <p>We assess adults aged 18 and over in Birmingham who need support with housing. This can include people facing homelessness or finding it difficult to live independently.</p>
         <p>Supported housing is sometimes called supported accommodation.</p>
-        <p>Unsure if you can apply? Call <Fact fact={site.phone} />.</p>
+        <p>Unsure if you can apply? Call <Fact fact={site.phone} /> or email <Fact fact={site.enquiries} />.</p>
         <h3 style="margin-top:2rem">Where we have homes</h3>
         <p>Our homes are in <Fact fact={site.area} />. We do not publish property addresses.</p>
         <p><a href="/areas/">Compare all eight Birmingham areas</a> or <a href="/accommodation/">see photos of our rooms</a>.</p>
@@ -77,9 +77,13 @@ const steps = [
   )}
 
   <Section labelledby="costs-h">
-    <div class="sec__head">
-      <h2 id="costs-h">What to ask about costs</h2>
-      <p>Before you agree to move in, ask for a breakdown of any rent or licence fee, deposit and weekly service charge. Ask what Housing Benefit may cover and what you would pay yourself. Call <Fact fact={site.phone} />.</p>
+    <div class="index-split index-split--tight">
+      <h2 id="costs-h">Costs and benefits</h2>
+      <div>
+        <p>Housing Benefit usually covers your rent. You pay a <Fact fact={site.serviceCharge} /> weekly service charge for electricity, gas, water and wifi.</p>
+        <p>You need to claim Universal Credit and receive Housing Benefit. If you do not have Universal Credit yet, you can claim it just before you move in.</p>
+        <p>Before you agree to move in, ask for a written breakdown of all costs, including any deposit. Call <Fact fact={site.phone} />.</p>
+      </div>
     </div>
   </Section>
 
@@ -105,7 +109,7 @@ const steps = [
       </div>
       <div>
         <Faq items={[
-          { q: 'Who can apply?', a: 'Adults aged 18 or over in Birmingham who need support with housing. Ask us how your benefits affect your application.' },
+          { q: 'Who can apply?', a: 'Adults aged 18 or over in Birmingham who need support with housing. You need to claim Universal Credit and receive Housing Benefit. You can claim Universal Credit just before you move in.' },
           { q: 'Can I see a room first?', a: 'Ask the Housing Team about arranging a visit. You can also browse example rooms on Our homes.' },
           { q: 'How long can I stay?', a: 'Your agreement sets out the conditions of your stay.' },
           { q: 'Can I bring my belongings?', a: 'Check with the Housing Team before you move so you know what is provided and what will fit.' },

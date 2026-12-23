@@ -1,16 +1,18 @@
 ---
 import CopyContact from './CopyContact.astro';
+import Fact from './Fact.astro';
 import Icon from './Icon.astro';
 import { site } from '../data/site';
-interface Props { heading?: string; level?: 2 | 3 }
-const { heading = 'Contact us', level = 2 } = Astro.props;
+interface Props { heading?: string; level?: 2 | 3; residents?: boolean }
+const { heading = 'Contact us', level = 2, residents = false } = Astro.props;
 const id = `contact-${heading.toLowerCase().replace(/[^a-z]+/g, '-')}`;
 ---
 <section class="contact-card" aria-labelledby={id}>
   {level === 2 ? <h2 id={id}>{heading}</h2> : <h3 id={id}>{heading}</h3>}
   <dl>
-    <div><dt><Icon name="phone" /> Enquiries, referrals and routine repairs</dt><dd><CopyContact fact={site.phone} /></dd></div>
-    <div><dt><Icon name="mail" /> Email for current tenants only</dt><dd><CopyContact fact={site.email} /></dd></div>
+    <div><dt><Icon name="phone" /> Enquiries, referrals and routine repairs</dt><dd><CopyContact fact={site.phone} /><br />Open <Fact fact={site.hours} /></dd></div>
+    {!residents && <div><dt><Icon name="mail" /> Email for general and business enquiries</dt><dd><CopyContact fact={site.enquiries} /></dd></div>}
+    <div><dt><Icon name="mail" /> Email for current tenants only</dt><dd><CopyContact fact={site.tenants} /></dd></div>
   </dl>
   <div class="urgent">
     <strong>Emergency and out-of-hours repairs</strong>

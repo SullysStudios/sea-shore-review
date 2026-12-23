@@ -27,7 +27,8 @@ Each folder becomes a page at `/accommodation/<folder-name>/` and a card on
    the photo command, which strips GPS location and camera data. Never use
    outside photos of the building, the front door or the street, as they show
    where the home is.
-5. **No prices.** The site does not advertise rent or charges. Each page asks
+5. **No prices.** Home pages do not show rent or charges. The standard service
+   charge is stated once, in `src/data/site.ts`. Each page asks
    people to call or request a callback instead. A pound sign, "per week" or a
    price line stops the build.
 6. **Facts need checking.** A home can only be published once

@@ -40,7 +40,7 @@ export const supportAreas = [
 ] as const;
 
 export const movingIn = [
-  ['Payments', 'Talk through how any rent or service charge will be paid and set up the agreed method.'],
+  ['Payments', 'Talk through how any rent and your weekly service charge will be paid and set up the agreed method.'],
   ['Documents', 'Bring identification, benefit or income details and anything else needed for your accommodation or Housing Benefit claim.'],
   ['Agreement', 'Read your signed agreement and house rules, and keep a copy.'],
   ['Support', 'Meet your support worker and agree your first support plan and goals.'],

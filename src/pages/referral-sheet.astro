@@ -20,6 +20,7 @@ const rows = locations.map((l) => ({ miles: l.miles, ...areaGuides.find((g) => g
     </header>
 
     <p class="sheet__call">Call <a href={site.phone.href}>{site.phone.value}</a></p>
+    <p style="margin-bottom:1.5rem">General questions: <a href={site.enquiries.href}>{site.enquiries.value}</a>. Do not email case details.</p>
     <button class="button" type="button" hidden data-print>Print or save as PDF</button>
 
     <div class="sheet__cols">
@@ -27,10 +28,14 @@ const rows = locations.map((l) => ({ miles: l.miles, ...areaGuides.find((g) => g
         <h2>Who can apply</h2>
         <ul>
           <li>Adults aged 18 and over in Birmingham who need support with housing.</li>
-          <li>Check benefit requirements with the team.</li>
+          <li>They must claim Universal Credit and receive Housing Benefit. They can claim Universal Credit just before moving in.</li>
         </ul>
         <h2>Cost to the resident</h2>
-        <ul><li>Ask about rent or licence fees, any service charge, deposit and benefit cover.</li></ul>
+        <ul>
+          <li>Housing Benefit usually covers the rent.</li>
+          <li>Residents pay a {site.serviceCharge.value} weekly service charge for electricity, gas, water and wifi.</li>
+          <li>Ask about any deposit.</li>
+        </ul>
       </section>
       <section>
         <h2>How to refer</h2>
