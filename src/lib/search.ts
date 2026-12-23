@@ -1,6 +1,7 @@
 import { areas } from '../data/areas';
 import { company, site } from '../data/site';
 
+// The opening hours here repeat site.hours in the form search engines read.
 export function homeSchema(origin: URL) {
   const home = new URL('/', origin).href;
   const name = site.name.value;
@@ -19,12 +20,20 @@ export function homeSchema(origin: URL) {
         sameAs: [company.register],
         logo: new URL('/brand/sea-shore-supported-living.png', home).href,
         telephone: site.phone.href.replace('tel:0', '+44'),
+        email: site.enquiries.value,
         contactPoint: {
           '@type': 'ContactPoint',
           contactType: 'Housing enquiries and referrals',
           telephone: site.phone.href.replace('tel:0', '+44'),
+          email: site.enquiries.value,
           areaServed: 'GB',
           availableLanguage: 'en-GB',
+          hoursAvailable: {
+            '@type': 'OpeningHoursSpecification',
+            dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+            opens: '09:00',
+            closes: '17:00',
+          },
         },
         areaServed: [
           { '@type': 'City', name: 'Birmingham, England' },
