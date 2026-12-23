@@ -1,6 +1,6 @@
 # Putting the website on seashorehousing.co.uk
 
-Written 22 December 2026 for the owner of Sea Shore Housing and their assistant, Astra, who have access to the GoDaddy account.
+Written 22 December 2026, updated 23 December 2026, for the owner of Sea Shore Housing and their assistant, Astra, who have access to the GoDaddy account.
 
 **Goal:** `https://seashorehousing.co.uk` shows the new website, `www` redirects to it, and email never stops working.
 
@@ -14,14 +14,23 @@ The current website is only the hosting company's blank placeholder, so there is
 | --- | --- |
 | MX, SPF and `NETORGFT...` TXT, `autodiscover`, `email`, `msoid` | Microsoft 365 email, set up through GoDaddy |
 | `sip`, `lyncdiscover`, two SRV records | Microsoft Teams and Skype |
-| `notify` (two NS), `_lovable-email`, `_dmarc` | An app built with Lovable that sends email from `notify.seashorehousing.co.uk` |
+| `_dmarc` | Tells other mail providers how to treat mail that fails checks |
 
 So email moves first with the website unchanged. The website is switched only once email is proven to work.
+
+## What is being scrapped
+
+The owner no longer wants the **Lovable app** or the **old WordPress site**.
+
+- Lovable's records (`notify`, `_lovable-email`) are **not** copied to Cloudflare, so anything it sends from this domain stops at the move.
+- `_dmarc` is kept, without the Lovable report address.
+- Nothing from WordPress moves. The new site replaces it.
+- Deleting either one may be permanent, so back up first and delete last (stage 5).
 
 ## Rules for Astra
 
 1. Do the stages in order. Stop at every **STOP** and get the owner's yes.
-2. Never edit or delete an email record in the table above. Do not "tidy" SPF or DMARC during this move.
+2. Never edit or delete an email record in the table above. The only changes are the ones under "What is being scrapped".
 3. Do not cancel or delete anything at GoDaddy: not the domain, its renewal, Microsoft 365, the old DNS records or the hosting.
 4. Do not transfer the domain. It stays registered at GoDaddy. Only its nameservers change.
 5. Passwords, sign-in codes and API tokens are typed by the owner into the provider's own page. Never put them in chat, a file or GitHub.
@@ -31,13 +40,13 @@ So email moves first with the website unchanged. The website is switched only on
 
 **Owner**
 1. Create a free Cloudflare account at https://dash.cloudflare.com/sign-up. Use an email address that is **not** on seashorehousing.co.uk, so you can still get in if the domain's email has a problem. Turn on two-factor sign-in.
-2. Find out which app sends email from `notify.seashorehousing.co.uk`, and who runs it.
+2. Log in to Lovable. Check nothing you still need is sent by it, and export any data it holds, keeping it private as it may include personal details.
 
 **Astra**
 1. In GoDaddy, open the domain, then **DNS**, then **Actions > Export Zone File**. Give the owner a copy to keep.
-2. Compare the export with `docs/dns/seashorehousing.co.uk.zone`. That file holds the 16 records visible from outside, and public lookups cannot reveal every record. Add anything it lacks, except the NS and SOA records for the bare domain.
+2. Compare the export with `docs/dns/seashorehousing.co.uk.zone`. That file holds the records to keep, and public lookups cannot reveal every record. Add anything it lacks, except the NS and SOA records for the bare domain and the Lovable records.
 3. In GoDaddy, check DNSSEC is off. It was off on 22 December 2026. If it is on, stop.
-4. Run `node scripts/check-domain.mjs`. All 13 email checks should pass. This is the "before" picture.
+4. Run `node scripts/check-domain.mjs`. All 10 email checks should pass. This is the "before" picture.
 
 **STOP.** Show the owner any extra records you found.
 
@@ -61,7 +70,7 @@ This gives a `sea-shore-staging....workers.dev` address with a preview banner, h
 Pick a quiet time when someone can test email.
 
 1. In Cloudflare choose **Onboard a domain**, enter `seashorehousing.co.uk`, and pick the **Free** plan.
-2. Cloudflare scans for records, but its own documentation says the scan can miss some. Under **DNS > Records > Import and Export**, import the completed zone file with **Proxy imported DNS records unticked**. Remove any duplicates.
+2. Cloudflare scans for records, but its own documentation says the scan can miss some. Under **DNS > Records > Import and Export**, import the completed zone file with **Proxy imported DNS records unticked**. Remove any duplicates, and any `notify` or `_lovable-email` records the scan added.
 3. Check every record against the GoDaddy export. Every record must say **DNS only** (grey cloud).
 4. Cloudflare shows two nameservers. Test one before using it. This needs a computer that allows ordinary DNS lookups:
 
@@ -69,18 +78,17 @@ Pick a quiet time when someone can test email.
    node scripts/check-domain.mjs --ns NAME.ns.cloudflare.com
    ```
 
-   All 11 checks must pass. If the lookup is blocked, repeat step 3 with a second person instead.
+   All 10 checks must pass. If the lookup is blocked, repeat step 3 with a second person instead.
 
 **STOP.** Get the owner's yes to change the nameservers.
 
 5. In GoDaddy, open the domain, then **DNS > Nameservers > Change nameservers > I'll use my own nameservers**. Replace `ns73.domaincontrol.com` and `ns74.domaincontrol.com` with the two from Cloudflare, copied exactly. The owner may need to approve a sign-in code.
-6. Wait until Cloudflare shows the domain as **Active**. This can take up to 24 hours. Old and new nameservers give the same answers meanwhile, so email should carry on.
+6. Wait until Cloudflare shows the domain as **Active**. This can take up to 24 hours. Old and new nameservers give the same answers for the Microsoft records meanwhile, so email should carry on.
 7. Run `node scripts/check-domain.mjs` again, then test for real:
    - send an email **to** a Sea Shore address from an outside account
    - send one **from** Sea Shore to an outside account, and check it is not in spam
-   - trigger one email from the Lovable app
 
-**STOP.** Do not go on until all three have arrived.
+**STOP.** Do not go on until both have arrived.
 
 ## Stage 4. Switch the website on
 
@@ -125,7 +133,11 @@ Everything should pass. Also open the site on a phone using mobile data, tap the
 - Set up Google Search Console and submit the sitemap: `docs/search-and-indexing.md`.
 - Keep GoDaddy auto-renew on. The domain expires on 13 September 2027.
 - From now on, change DNS **in Cloudflare**. Changes made in GoDaddy's DNS page no longer have any effect.
-- Only cancel the old web hosting once the owner is sure nothing else uses it.
+
+**Removing the old systems.** Only once the new site is live and email has been tested, and with the owner's yes for each:
+
+1. **WordPress:** download a full backup of the files and database, and check it opens. It holds the old photos and wording, so keep it private. Then check nothing else is on that hosting account, including mailboxes or another website, and only then cancel it.
+2. **Lovable:** in Lovable, remove the email sender for this domain, then delete the project. Cancel any Lovable subscription only if nothing else uses it.
 
 ## If something goes wrong
 
