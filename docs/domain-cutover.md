@@ -86,7 +86,7 @@ Pick a quiet time when someone can test email.
 
 **Do not start until the owner has confirmed these in writing**, because the pages state them as fact:
 
-- [ ] The emergency repairs number: 07309 246744 (website) or 07771 118787 (handbook)
+- [x] The emergency repairs number is 07309 246744, on the website and in the handbook. Confirmed
 - [ ] Whether residents pay any rent. The website says no; the handbook says rent or a licence fee is payable
 - [ ] That the £25 weekly service charge is right for everyone
 - [ ] Whether applicants must already claim Universal Credit
