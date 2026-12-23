@@ -13,11 +13,12 @@ const id = `contact-${heading.toLowerCase().replace(/[^a-z]+/g, '-')}`;
     <div><dt><Icon name="phone" /> Enquiries, referrals and routine repairs</dt><dd><CopyContact fact={site.phone} /><br />Open <Fact fact={site.hours} /></dd></div>
     {!residents && <div><dt><Icon name="mail" /> Email for general and business enquiries</dt><dd><CopyContact fact={site.enquiries} /></dd></div>}
     <div><dt><Icon name="mail" /> Email for current tenants only</dt><dd><CopyContact fact={site.tenants} /></dd></div>
+    <div><dt><Icon name="chat" /> Text or WhatsApp if you cannot phone</dt><dd>Text <CopyContact fact={site.text} /><br /><Fact fact={site.whatsapp} /><br />Please do not send case details or documents this way.</dd></div>
   </dl>
   <div class="urgent">
     <strong>Emergency and out-of-hours repairs</strong>
     <p><CopyContact fact={site.urgent} /></p>
-    <p>Report emergencies straight away. We aim to respond the same day.</p>
+    <p>For an emergency, call straight away if you can. We aim to respond the same day.</p>
     <p>If someone is in immediate danger, call <a href="tel:999">999</a>.</p>
   </div>
 </section>

@@ -52,9 +52,9 @@ The site says residents pay a weekly service charge but does not show the amount
 
 ## Still open before go-live
 
-- [ ] Privacy notice: lawful basis, how long information is kept, who is responsible, and how to complain to the ICO.
+- [ ] Privacy notice: lawful basis, how long information is kept, the ICO registration number, a contact for data protection questions, and how to complain to the ICO.
 - [ ] Accessibility statement: known issues.
-- [ ] A way to contact the office without phoning. Until `textRelay` in `src/data/site.ts` is confirmed, `RELEASE=1 pnpm test` fails on purpose.
+- [ ] Someone reads texts and WhatsApp messages sent to 07309 246744, and WhatsApp is set up on that phone. It is the contact for people who cannot phone.
 - [ ] Updated handbook and policies. The 12 PDFs in `public/documents/` still have old contact details and older wording on rent and charges.
 - [ ] Referral and appeal times, repair targets and house rules checked against the new handbook.
 - [ ] The tour and gallery tried on real iPhone and Android phones.
