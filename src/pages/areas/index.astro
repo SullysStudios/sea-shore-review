@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import Section from '../../components/Section.astro';
 import AreaFinder from '../../components/AreaFinder.astro';
-import AreaMap from '../../components/AreaMap.astro';
+import AreaComparison from '../../components/AreaComparison.astro';
 import Icon from '../../components/Icon.astro';
 import { locations } from '../../data/areas';
 import { areaGuides, areaSlug, checkedOn } from '../../data/nearby';
@@ -14,52 +14,51 @@ import '../../styles/areas.css';
 const rows = locations.map((l) => ({ miles: l.miles, ...areaGuides.find((g) => g.slug === areaSlug(l.name))! }));
 const near = (place: { name: string; miles: number }) => `${place.name}, ${place.miles.toFixed(1)} mi`;
 ---
-<Base title="Birmingham area guides for supported housing" description="Compare eight areas of Birmingham by distance to the city centre, trains, buses, libraries and parks. Find the areas closest to a postcode district.">
-  <PageHead title="Find your area" lede="Compare eight Birmingham neighbourhoods by transport, local services and distance from the city centre." />
+<Base title="Supported housing areas in Birmingham" description="Compare eight Birmingham areas where we have supported housing: trains, buses, libraries, parks and distance to the city centre.">
+  <PageHead title="Find your area in Birmingham" lede="Explore eight Birmingham neighbourhoods and compare local services." />
 
   <Section labelledby="finder-h">
     <AreaFinder />
   </Section>
 
   <Section labelledby="compare-h" tone="sand">
-    <div class="sec__head">
-      <h2 id="compare-h">Compare the areas</h2>
-      <p>Distances are straight lines from the middle of each area. Walking routes will differ. <a href="#areas-h">See the map</a>.</p>
-    </div>
-    <table class="compare" aria-labelledby="compare-h">
-      <thead>
-        <tr>
-          <th scope="col">Area</th>
-          <th scope="col">City centre</th>
-          <th scope="col">Nearest station</th>
-          <th scope="col">Bus stops within ¼ mile</th>
-          <th scope="col">Jobcentre Plus</th>
-          <th scope="col">Library</th>
-          <th scope="col">Park</th>
-        </tr>
-      </thead>
-      <tbody>
-        {rows.map((r) => (
+    <noscript><p>Distances are measured in a straight line from each area centre.</p></noscript>
+    <h2 id="compare-h">Compare the areas</h2>
+    <AreaComparison />
+    <details class="comparisons">
+      <summary>Full comparison table and sources</summary>
+      <table class="compare" aria-labelledby="compare-h">
+        <thead>
           <tr>
-            <th scope="row"><a href={`/areas/${r.slug}/`}>{r.name}</a></th>
-            <td data-label="City centre">{r.miles.toFixed(1)} mi</td>
-            <td data-label="Nearest station">{near(r.rail[0])}</td>
-            <td data-label="Bus stops within ¼ mile">{r.busStops}</td>
-            <td data-label="Jobcentre Plus">{near(r.jobcentre)}</td>
-            <td data-label="Library">{near(r.library)}</td>
-            <td data-label="Park">{near(r.park)}</td>
+            <th scope="col">Area</th>
+            <th scope="col">City centre</th>
+            <th scope="col">Nearest station</th>
+            <th scope="col">Bus stops within ¼ mile</th>
+            <th scope="col">Jobcentre Plus</th>
+            <th scope="col">Library</th>
+            <th scope="col">Park</th>
           </tr>
-        ))}
-      </tbody>
-    </table>
-    <p class="source">Checked <time datetime={checkedOn.iso}>{checkedOn.label}</time>. Stations and bus stops: Department for Transport (NaPTAN). Jobcentres: DWP. Libraries: Birmingham City Council. Parks: OS Open Greenspace. Contains public sector information licensed under the Open Government Licence v3.0. Contains OS data © Crown copyright and database right 2026.</p>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr>
+              <th scope="row"><a href={`/areas/${r.slug}/`}>{r.name}</a></th>
+              <td data-label="City centre">{r.miles.toFixed(1)} mi</td>
+              <td data-label="Nearest station">{near(r.rail[0])}</td>
+              <td data-label="Bus stops within ¼ mile">{r.busStops}</td>
+              <td data-label="Jobcentre Plus">{near(r.jobcentre)}</td>
+              <td data-label="Library">{near(r.library)}</td>
+              <td data-label="Park">{near(r.park)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="source">Checked <time datetime={checkedOn.iso}>{checkedOn.label}</time>. Stations and bus stops: Department for Transport (NaPTAN). Jobcentres: DWP. Libraries: Birmingham City Council. Parks: OS Open Greenspace. Contains public sector information licensed under the Open Government Licence v3.0. Contains OS data © Crown copyright and database right 2026.</p>
+      <p class="source">Boundary from ONS via Open Innovations. Area centres from OS Open Names via Alasdair Rae. Contains OS and National Statistics data © Crown copyright and database right 2017, 2024. Contains Royal Mail data © Royal Mail copyright and database right 2017. <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence</a>.</p>
+    </details>
   </Section>
 
-  <Section labelledby="areas-h">
-    <AreaMap />
-  </Section>
-
-  <Section labelledby="cta-h" tone="sand">
+  <Section labelledby="cta-h">
     <div class="prop-cta">
       <div>
         <h2 id="cta-h">Not sure which area suits you?</h2>

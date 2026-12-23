@@ -1,9 +1,13 @@
 ---
+import Icon from './Icon.astro';
 // For people reading on a phone or computer someone else may check. It swaps
 // this page for a weather page, so Back does not return to it. It cannot clear
 // browser history, and the page says so.
 ---
-<a class="quick-exit" href="https://www.bbc.co.uk/weather" rel="noreferrer" data-quick-exit>Leave this site</a>
+<a class="quick-exit" href="https://www.bbc.co.uk/weather" rel="noreferrer" data-quick-exit aria-describedby="exit-hint">
+  <Icon name="exit" size={18} /> Leave this site
+</a>
+<span class="visually-hidden" id="exit-hint">Quickly opens BBC Weather. Your browser history is still visible.</span>
 <script>
   for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-quick-exit]')) {
     link.addEventListener('click', (event) => {

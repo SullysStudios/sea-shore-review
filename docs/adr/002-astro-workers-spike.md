@@ -45,7 +45,7 @@ Commands: `pnpm test` → 11/11 passed. `pnpm build`, which includes `wrangler t
 
 ## Follow-ups for B-10/B-11 (not done in the trial)
 
-1. The 4 KB size guard trusts `Content-Length`. A chunked body without that header bypasses it, so read the body with a hard byte cap.
+1. Done: the endpoint now reads the body with a hard byte cap and accepts urlencoded forms only (multipart gets 415).
 2. The response is JSON. The real form needs a no-JavaScript HTML response with a GOV.UK-style error summary, which re-renders the form or uses POST-redirect-GET.
 3. Turnstile server-side verification, a per-endpoint rate limit and persistence with an idempotent submission key are not built yet.
 4. The submission key is a fixed placeholder on the trial page. The real form must generate one per page view, on the server.

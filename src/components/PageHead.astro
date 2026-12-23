@@ -2,7 +2,6 @@
 
 import { isPreview, noindexPaths } from '../data/search';
 import { breadcrumbs, jsonLd } from '../lib/search';
-import Waterlines from './Waterlines.astro';
 import Skyline from './Skyline.astro';
 interface Props { title: string; lede?: string; /** A level between Home and this page. */ parent?: { href: string; label: string } }
 const { title, lede, parent } = Astro.props;
@@ -18,5 +17,4 @@ const showTrail = !isPreview(import.meta.env) && !noindexPaths.some(path => path
     </div>
     <Skyline />
   </div>
-  <Waterlines />
 </header>

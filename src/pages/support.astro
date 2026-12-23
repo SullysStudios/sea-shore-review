@@ -14,6 +14,7 @@ import '../styles/areas.css';
 
   <nav class="wrap topic-links" aria-label="On this page">
     <a href="#worker-h">Your support</a>
+    <a href="#can-h">Types of support</a>
     <a href="#moving-in">Moving in</a>
     <a href="#moving-on">Moving on</a>
   </nav>
@@ -34,12 +35,15 @@ import '../styles/areas.css';
   </Section>
 
   <Section labelledby="can-h" tone="sand">
-    <div class="index-split index-split--tight">
-      <div>
-        <h2 id="can-h">What support can include</h2>
-        <p>It depends on what you need.</p>
-      </div>
-      <ul class="ticks">{supportAreas.map((s) => <li><Icon name="check" size={18} />{s}</li>)}</ul>
+    <h2 id="can-h">What support can include</h2>
+    <p>Choose a topic to see how a support worker could help.</p>
+    <div class="support-topics">
+      {supportAreas.map(({icon, title, text}) => (
+        <details>
+          <summary><Icon name={icon} size={26} />{title}</summary>
+          <p>{text}</p>
+        </details>
+      ))}
     </div>
   </Section>
 
@@ -77,8 +81,27 @@ import '../styles/areas.css';
       <div>
         <h2 id="cta-h">Questions about support?</h2>
         <p><a href={handbook}>Read the customer handbook (PDF)</a>. For general enquiries, use the number on this page.</p>
+        <p>Not living with us yet? <a href="/find-housing/">See how to apply</a>.</p>
       </div>
       <a class="button" href={site.phone.href}>Call {site.phone.value} <Icon name="arrow" size={20} /></a>
     </div>
   </Section>
 </Base>
+
+<style>
+  .support-topics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 6vw;
+    margin-top: 1rem;
+    align-items: start;
+  }
+  .support-topics details { margin: 0; }
+  .support-topics details summary { justify-content: start; gap: 1rem; }
+  .support-topics summary::after { margin-left: auto; }
+  .support-topics :global(.icon) { padding: .55rem; width: 44px; height: 44px; color: var(--indigo); background: var(--mist); border-radius: var(--curve); }
+  .support-topics details p { padding-left: calc(44px + 1rem); }
+  @media (max-width: 48rem) {
+    .support-topics { grid-template-columns: 1fr; }
+  }
+</style>

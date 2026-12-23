@@ -5,14 +5,15 @@
 import {
   House, Users, KeyRound, Phone, MessageCircle, Calendar, Wrench, TriangleExclamationPoint,
   ShieldCheck, Heart, Clock, MapPin, Check, ArrowRight, ArrowUp, Briefcase, Mail, PoundSterling, BedDouble,
-  FileText, Download,
+  FileText, Download, LogOut, TrainFront, Bus, Trees, BookOpen, Pill, Stethoscope, GraduationCap, Sprout,
 } from '@lucide/astro';
 
 const map = {
   home: House, people: Users, key: KeyRound, phone: Phone, chat: MessageCircle, calendar: Calendar,
   wrench: Wrench, alert: TriangleExclamationPoint, shield: ShieldCheck, heart: Heart, clock: Clock,
   pin: MapPin, check: Check, arrow: ArrowRight, up: ArrowUp, briefcase: Briefcase, mail: Mail, pound: PoundSterling, bed: BedDouble,
-  file: FileText, download: Download,
+  file: FileText, download: Download, exit: LogOut, train: TrainFront, bus: Bus, park: Trees,
+  library: BookOpen, pharmacy: Pill, medical: Stethoscope, training: GraduationCap, growth: Sprout,
 } as const;
 export type IconName = keyof typeof map;
 

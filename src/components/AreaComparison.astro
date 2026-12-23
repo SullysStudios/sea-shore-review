@@ -1,0 +1,65 @@
+---
+import { areaGuides } from '../data/nearby';
+import Icon from './Icon.astro';
+const options = [
+  { key: 'rail', label: 'Nearest train station', icon: 'train' },
+  { key: 'park', label: 'Green space', icon: 'park' },
+  { key: 'gp', label: 'GP practice', icon: 'medical' },
+  { key: 'pharmacy', label: 'Pharmacy', icon: 'pharmacy' },
+  { key: 'library', label: 'Library', icon: 'library' },
+  { key: 'jobcentre', label: 'Jobcentre Plus', icon: 'briefcase' },
+] as const;
+---
+<div class="index-split" data-comparison hidden>
+  <div>
+    <p>Choose a service to see how far it is from each area centre. Distances are in a straight line.</p>
+    <label for="amenity">Distance to</label>
+    <select id="amenity">
+      {options.map(({key, label}) => <option value={key}>{label}</option>)}
+    </select>
+    <p class="hint">The full table includes bus stops and service names.</p>
+  </div>
+  <div>
+    {options.map(({key, label, icon}, index) => {
+      const ranked = areaGuides.map(g => ({
+        name: g.name, slug: g.slug, miles: (key === 'rail' ? g.rail[0] : g[key]).miles,
+      })).sort((a, b) => a.miles - b.miles);
+      const max = ranked.at(-1)!.miles;
+      return (
+        <div data-chart={key} hidden={index !== 0}>
+          <h3><Icon name={icon} />{label}</h3>
+          {key === 'library' && <p class="hint">Acocks Green Library was listed as closed on 22 December 2026.</p>}
+          {key === 'jobcentre' && <p class="hint">Your assigned Jobcentre depends on your address.</p>}
+          <ol class="finder__results" aria-label={label} role="list">
+            {ranked.map(area => (
+              <li style={`--distance:${100 * area.miles / max}%`}>
+                <a href={`/areas/${area.slug}/`}>
+                  <span>{area.name}</span>
+                  <i class="distance-bar" aria-hidden="true"></i>
+                  <b>{area.miles.toFixed(1)} mi</b>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </div>
+      );
+    })}
+  </div>
+</div>
+<script>
+  const comparison = document.querySelector<HTMLElement>('[data-comparison]')!;
+  const service = comparison.querySelector('select')!;
+  const charts = comparison.querySelectorAll<HTMLElement>('[data-chart]');
+  function update() {
+    for (const chart of charts) chart.hidden = chart.dataset.chart !== service.value;
+  }
+  service.addEventListener('change', update);
+  update();
+  comparison.hidden = false;
+</script>
+<style>
+  label { margin-top: 1.8rem; display: block; font-weight: bold; }
+  select { max-width: 24rem; }
+  h3 { display: flex; align-items: center; gap: .6rem; margin-bottom: .6rem; }
+  .finder__results a { min-height: 46px; }
+</style>

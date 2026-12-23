@@ -1,3 +1,4 @@
+import { areas } from '../data/areas';
 import { company, site } from '../data/site';
 
 export function homeSchema(origin: URL) {
@@ -12,12 +13,23 @@ export function homeSchema(origin: URL) {
         '@id': id,
         name,
         legalName: company.name,
+        description: 'Shared supported housing for adults in Birmingham.',
         identifier: company.number,
         url: home,
         sameAs: [company.register],
         logo: new URL('/brand/sea-shore-supported-living.png', home).href,
         telephone: site.phone.href.replace('tel:0', '+44'),
-        areaServed: { '@type': 'City', name: 'Birmingham, England' },
+        contactPoint: {
+          '@type': 'ContactPoint',
+          contactType: 'Housing enquiries and referrals',
+          telephone: site.phone.href.replace('tel:0', '+44'),
+          areaServed: 'GB',
+          availableLanguage: 'en-GB',
+        },
+        areaServed: [
+          { '@type': 'City', name: 'Birmingham, England' },
+          ...areas.map(([area]) => ({ '@type': 'Place', name: `${area}, Birmingham` })),
+        ],
       },
       { '@type': 'WebSite', name, url: home, publisher: { '@id': id } },
     ],

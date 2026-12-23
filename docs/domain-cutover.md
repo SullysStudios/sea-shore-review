@@ -41,9 +41,15 @@ So email moves first with the website unchanged. The website is switched only on
 
 **STOP.** Show the owner any extra records you found.
 
+> **REMINDER: Google Search Console record.** Google issues a `google-site-verification=...` value to the client's own Google account. Add it in GoDaddy as a TXT record with host `@`, **alongside** the existing TXT records, never replacing one. Then add the same line to `docs/dns/seashorehousing.co.uk.zone` before any import into Cloudflare, so it survives the nameserver move:
+>
+> `@  3600  IN TXT  "google-site-verification=PASTE_GOOGLE_VALUE"`
+>
+> Do not import the placeholder. Never remove the record after verification.
+
 ## Stage 2. Put a review copy online
 
-Use Node 26.14 and pnpm, in a checkout of the branch in pull request #11 (or `main` once that is merged).
+Use Node 26.14 and pnpm, in a checkout of the branch in the open website pull request in this repository (or `main` once that is merged).
 
 ```bash
 pnpm install
@@ -86,14 +92,14 @@ Pick a quiet time when someone can test email.
 
 **Do not start until the owner has confirmed these in writing**, because the pages state them as fact:
 
-- [ ] The emergency repairs number: 07309 246744 (website) or 07771 118787 (handbook)
+- [x] The emergency repairs number is 07309 246744, on the website and in the handbook. Confirmed
 - [ ] Whether residents pay any rent. The website says no; the handbook says rent or a licence fee is payable
 - [ ] That the £25 weekly service charge is right for everyone
 - [ ] Whether applicants must already claim Universal Credit
 - [ ] Repair targets, referral and appeal times, and house rules
 - [ ] The privacy notice
 
-Fix any differences and merge pull request #11 first. Then, from an up-to-date `main`:
+Fix any differences and merge the website pull request first. Then, from an up-to-date `main`:
 
 ```bash
 pnpm install && pnpm test
@@ -109,6 +115,7 @@ Then in Cloudflare:
 3. **SSL/TLS > Edge Certificates:** turn on **Always Use HTTPS**.
 4. Turn off **Email Address Obfuscation**. It rewrites email links so they need JavaScript.
 5. If you are offered a managed `robots.txt`, leave it off. The site has its own.
+6. Leave Rocket Loader and automatic Web Analytics off. The site's Content-Security-Policy blocks scripts it does not host.
 
 Allow a few minutes for the certificate, then run:
 
@@ -122,6 +129,7 @@ Everything should pass. Also open the site on a phone using mobile data, tap the
 
 - Check email again after 24 and 48 hours.
 - Turn on DNSSEC in Cloudflare after a week without problems, and add the DS record it gives you at GoDaddy.
+- After a month without certificate problems, raise `max-age` in `public/_headers` and `src/lib/security-headers.ts` to `31536000`. Do not add `includeSubDomains` or `preload`: they would affect every subdomain and are hard to undo.
 - Set up Google Search Console and submit the sitemap: `docs/search-and-indexing.md`.
 - Keep GoDaddy auto-renew on. The domain expires on 13 September 2027.
 - From now on, change DNS **in Cloudflare**. Changes made in GoDaddy's DNS page no longer have any effect.

@@ -31,13 +31,13 @@ export const repairTargets = [
 ] as const;
 
 export const supportAreas = [
-  'Looking after your home and building a cleaning routine.',
-  'Budgeting, bills and understanding benefit or Housing Benefit requests.',
-  'Getting to a GP, dentist, mental health, substance misuse or other health service.',
-  'Confidence, daily living skills and positive routines.',
-  'Training, volunteering, getting ready for work and community activities.',
-  'Preparing to move on to more independent living.',
-];
+  { icon: 'home', title: 'Looking after your home', text: 'Looking after your home and building a cleaning routine.' },
+  { icon: 'pound', title: 'Bills and benefits', text: 'Budgeting, bills and understanding benefit or Housing Benefit requests.' },
+  { icon: 'medical', title: 'Healthcare', text: 'Getting to a GP, dentist, mental health, substance misuse or other health service.' },
+  { icon: 'growth', title: 'Daily living skills', text: 'Confidence, daily living skills and positive routines.' },
+  { icon: 'training', title: 'Work and training', text: 'Training, volunteering, getting ready for work and community activities.' },
+  { icon: 'key', title: 'Moving on', text: 'Preparing to move on to more independent living.' },
+] as const;
 
 export const movingIn = [
   ['Payments', 'Talk through how any rent or service charge will be paid and set up the agreed method.'],

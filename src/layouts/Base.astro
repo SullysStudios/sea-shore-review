@@ -70,10 +70,11 @@ const share = indexable && await getImage({ src: lounge, width: 1200, height: 63
       <div class="preview-banner" role="region" aria-label="Preview status" data-nosnippet><div class="wrap"><strong>Preview.</strong> Service information is awaiting final checks.</div></div>
     )}
     <header class="site-header">
+      <slot name="safety" />
       <div class="wrap">
-        <slot name="safety">
+        {!Astro.slots.has('safety') && (
           <a class="urgent-link" href="/residents/#urgent"><Icon name="phone" size={17} />Urgent help</a>
-        </slot>
+        )}
         <a class="brand brand--logo" href="/" aria-label="Sea Shore Housing, home">
           <Logo id="header-logo" />
         </a>

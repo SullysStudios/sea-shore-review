@@ -1,0 +1,14 @@
+---
+import RoomGallery from './RoomGallery.astro';
+import Skyline from './Skyline.astro';
+import Icon from './Icon.astro';
+---
+<section class="wrap visit" aria-labelledby="homes-h">
+  <div class="visit-copy">
+    <h2 id="homes-h" tabindex="-1">Inside our homes</h2>
+    <Skyline />
+    <a class="text-link" href="/areas/"><Icon name="pin" size={21} /> Explore Birmingham areas</a>
+  </div>
+  <p class="gallery-intro">Real photos from different Sea Shore homes. Choose a photo to enlarge it.</p>
+  <RoomGallery />
+</section>

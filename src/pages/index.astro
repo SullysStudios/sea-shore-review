@@ -3,26 +3,17 @@ import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import '../styles/home.css';
 import Icon from '../components/Icon.astro';
-import Skyline from '../components/Skyline.astro';
 import HomeHero from '../components/HomeHero.astro';
-import RoomGallery from '../components/RoomGallery.astro';
+import HomePhotos from '../components/HomePhotos.astro';
 import Section from '../components/Section.astro';
 import AreaFinder from '../components/AreaFinder.astro';
 import '../styles/areas.css';
 import kitchen2 from '../assets/rooms/kitchen-2.jpg';
 ---
-<Base title="Supported housing for adults in Birmingham" description="Looking for supported housing in Birmingham? Explore eight areas, see real rooms, check how to apply or refer someone to Sea Shore Housing.">
+<Base title="Supported housing for adults in Birmingham" description="Supported accommodation in Birmingham for adults aged 18 and over. See real rooms, explore eight areas, check how to apply or make a referral.">
   <HomeHero />
 
-  <section class="wrap visit" aria-labelledby="homes-h">
-    <div class="visit-copy">
-      <h2 id="homes-h" tabindex="-1">Inside our homes</h2>
-      <Skyline />
-      <a class="text-link" href="/areas/"><Icon name="pin" size={21} /> Explore Birmingham areas</a>
-    </div>
-    <p class="gallery-intro">Real photos from different Sea Shore homes. Choose a photo to enlarge it.</p>
-    <RoomGallery />
-  </section>
+  <HomePhotos />
 
   <Section labelledby="finder-h">
     <AreaFinder />

@@ -20,7 +20,7 @@ export const indexablePaths = [
 ] as const;
 
 // Never listed: error page, holding page, photo credits, callback form and confirmation.
-export const noindexPaths = ['/404/', '/holding/', '/photo-credits/', '/referral-sheet/', '/request-a-callback/'] as const;
+export const noindexPaths = ['/404/', '/holding/', '/tour/', '/photo-credits/', '/referral-sheet/', '/request-a-callback/'] as const;
 
 /** Draft builds must never advertise their pages, even if a release flag is also set. */
 export const isPreview = (env: Record<string, string | undefined>) => env.PUBLIC_PREVIEW !== '0' || env.PUBLIC_SHOW_DRAFTS === 'true';

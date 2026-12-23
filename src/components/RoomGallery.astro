@@ -1,5 +1,5 @@
 ---
-import { Picture } from 'astro:assets';
+import { Image, Picture } from 'astro:assets';
 import PhotoViewer from './PhotoViewer.astro';
 import type { ImageMetadata } from 'astro';
 import bedroom2 from '../assets/rooms/bedroom-2.jpg';
@@ -43,6 +43,15 @@ const { photos = defaults, label = 'Photos of rooms in our homes' } = Astro.prop
       );
     })}
   </ul>
+  {photos === defaults && (
+    <div class="gallery-picks" role="group" aria-label="Jump to a room photo" hidden>
+      {photos.map(({img, caption}) => (
+        <button type="button" aria-label={caption}>
+          <Image src={img} alt="" width={144} height={108} format="webp" fit="cover" loading="lazy" />
+        </button>
+      ))}
+    </div>
+  )}
   <div class="gallery-controls" hidden>
     <button type="button" data-prev>Previous</button>
     <span aria-live="polite"></span>
@@ -59,6 +68,8 @@ const { photos = defaults, label = 'Photos of rooms in our homes' } = Astro.prop
     const previous = controls.querySelector('button')!;
     const next = controls.querySelector<HTMLButtonElement>('[data-next]')!;
     const count = controls.querySelector('span')!;
+    const picks = gallery.querySelector<HTMLElement>('.gallery-picks');
+    const thumbnails = picks?.querySelectorAll('button');
     let current = 0;
 
     function update() {
@@ -66,6 +77,9 @@ const { photos = defaults, label = 'Photos of rooms in our homes' } = Astro.prop
       const distances = items.map(item => Math.abs(item.getBoundingClientRect().left - start));
       const index = distances.indexOf(Math.min(...distances));
       current = index;
+      thumbnails?.forEach((button, i) => {
+        if (button.ariaPressed !== String(index === i)) button.ariaPressed = String(index === i);
+      });
       const text = String(current + 1) + ' of ' + items.length;
       if (text !== count.textContent) count.textContent = text;
       previous.disabled = current === 0;
@@ -84,6 +98,8 @@ const { photos = defaults, label = 'Photos of rooms in our homes' } = Astro.prop
     });
     if (items.length > 1) {
       controls.hidden = false;
+      if (picks) picks.hidden = false;
+      thumbnails?.forEach((button, i) => button.onclick = () => show(i, true));
       previous.onclick = () => show(current - 1, true);
       next.onclick = () => show(current + 1, true);
       track.addEventListener('scroll', update);

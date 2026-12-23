@@ -1,0 +1,54 @@
+---
+import { centre, locations } from '../data/areas';
+import { areaSlug } from '../data/nearby';
+import { outline } from '../data/outline';
+
+// Label positions only. The points come from the projected area centres.
+const labels = {
+  'Ward End': [268, 156],
+  'Hodge Hill': [295, 221],
+  'Tyseley': [289, 278],
+  'Acocks Green': [273, 332],
+  'Hall Green': [265, 394],
+  'Billesley': [168, 438],
+  'Harborne': [52, 285],
+  'Northfield': [46, 366],
+} as const;
+---
+<figure class="guide-map" id="areas-h">
+  <svg viewBox="-86 0 532 473" role="group" aria-label="Birmingham area guides">
+    <path d={outline} fill="var(--cyan)" fill-opacity=".16" />
+    <g transform={`translate(${centre.x} ${centre.y})`}>
+      <circle r="8" fill="var(--indigo)" />
+      <text text-anchor="middle" y="-20">City centre</text>
+    </g>
+    {locations.map(({name, x, y}) => {
+      const [tx, ty] = labels[name];
+      const left = tx < x;
+      return (
+        <a href={`/areas/${areaSlug(name)}/`} aria-label={name}>
+          <path d={`M${x} ${y} L${tx + (left ? 8 : -8)} ${ty}`} stroke="var(--blue)" stroke-width="1.5" fill="none" />
+          <circle cx={x} cy={y} r="6.5" stroke="var(--indigo)" stroke-width="2.5" fill="var(--foam)" />
+          <rect x={left ? tx - 120 : tx} y={ty - 24} width={left ? 120 : 148} height="48" fill="transparent" />
+          <text x={tx} y={ty + 6} text-anchor={left ? 'end' : 'start'}>{name}</text>
+        </a>
+      );
+    })}
+  </svg>
+  <figcaption>Choose an area to open its guide. Markers show area centres.</figcaption>
+</figure>
+<style>
+  svg { width: 100%; max-width: 34rem; margin: auto; overflow: visible; }
+  text { font: 700 20px var(--body); fill: var(--indigo); }
+  g text { font-size: 17px; fill: var(--ink); }
+  a { text-decoration: none; cursor: pointer; }
+  a:is(:hover, :focus-visible) text { text-decoration: underline; }
+  a:is(:hover, :focus-visible) circle { fill: var(--indigo); }
+  a:focus-visible { outline: none; }
+  a:focus-visible rect { stroke: var(--indigo); stroke-width: 3; }
+  figcaption { text-align: center; font-size: .9rem; color: var(--muted); }
+  @media (max-width: 34rem) {
+    svg { width: 110%; margin-inline: -5%; }
+    text { font-size: 22px; }
+  }
+</style>
