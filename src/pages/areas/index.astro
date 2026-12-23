@@ -15,7 +15,7 @@ const rows = locations.map((l) => ({ miles: l.miles, ...areaGuides.find((g) => g
 const near = (place: { name: string; miles: number }) => `${place.name}, ${place.miles.toFixed(1)} mi`;
 ---
 <Base title="Supported housing areas in Birmingham" description="Compare eight Birmingham areas where we have supported housing: trains, buses, libraries, parks and distance to the city centre.">
-  <PageHead title="Find your area" lede="Explore eight Birmingham neighbourhoods and compare local services." />
+  <PageHead title="Find your area in Birmingham" lede="Explore eight Birmingham neighbourhoods and compare local services." />
 
   <Section labelledby="finder-h">
     <AreaFinder />

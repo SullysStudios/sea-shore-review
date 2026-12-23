@@ -41,6 +41,12 @@ So email moves first with the website unchanged. The website is switched only on
 
 **STOP.** Show the owner any extra records you found.
 
+> **REMINDER: Google Search Console record.** Google issues a `google-site-verification=...` value to the client's own Google account. Add it in GoDaddy as a TXT record with host `@`, **alongside** the existing TXT records, never replacing one. Then add the same line to `docs/dns/seashorehousing.co.uk.zone` before any import into Cloudflare, so it survives the nameserver move:
+>
+> `@  3600  IN TXT  "google-site-verification=PASTE_GOOGLE_VALUE"`
+>
+> Do not import the placeholder. Never remove the record after verification.
+
 ## Stage 2. Put a review copy online
 
 Use Node 26.14 and pnpm, in a checkout of the branch in the open website pull request in this repository (or `main` once that is merged).
