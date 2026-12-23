@@ -46,9 +46,12 @@ The gallery check needs Playwright's browser and a running copy of the site. Sta
 
 The plain build is a preview: it shows a banner and asks search engines to stay away. Build with `PUBLIC_PREVIEW=0` only for launch. Never put a build made with `PUBLIC_SHOW_DRAFTS=true` online.
 
+## Decided
+
+The site says residents pay a weekly service charge but does not show the amount. The team gives it when people enquire. The wording is in `serviceCharge` in `src/data/site.ts` and the pages that use it.
+
 ## Still open before go-live
 
-- [ ] **Owner to confirm showing the £25 weekly service charge**, because on 9 December 2026 they decided not to advertise prices. To hide the amount everywhere, change `serviceCharge` in `src/data/site.ts` from `£25 weekly` to `weekly`.
 - [ ] Privacy notice: lawful basis, how long information is kept, who is responsible, and how to complain to the ICO.
 - [ ] Accessibility statement: known issues.
 - [ ] A way to contact the office without phoning. Until `textRelay` in `src/data/site.ts` is confirmed, `RELEASE=1 pnpm test` fails on purpose.

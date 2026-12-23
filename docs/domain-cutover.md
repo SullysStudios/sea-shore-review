@@ -58,7 +58,7 @@ The owner no longer wants the **Lovable app** or the **old WordPress site**.
 
 ## Stage 2. Put a review copy online
 
-Use Node 26.14 and pnpm, in a checkout of the branch in the open website pull request in this repository (or `main` once that is merged).
+Use Node 26.14 and pnpm, in an up-to-date checkout of `main`.
 
 ```bash
 pnpm install
@@ -102,13 +102,13 @@ Pick a quiet time when someone can test email.
 
 - [x] The emergency repairs number is 07309 246744, on the website and in the handbook. Confirmed
 - [ ] That Housing Benefit usually covers residents’ rent. The website now says this; the handbook says rent or a licence fee is payable
-- [ ] That every resident pays the £25 weekly service charge, for electricity, gas, water and wifi, and that the amount can be shown. The website now says this; the handbook says only some residents may pay one
+- [ ] That every resident pays a weekly service charge for electricity, gas, water and wifi. The website now says this and asks people to call for the amount; the handbook says only some residents may pay one
 - [ ] That applicants must claim Universal Credit, which they can do just before moving in, and receive Housing Benefit. The website now says this
 - [ ] That someone reads both mailboxes: info@ for general and business enquiries, tenants@ for current tenants
 - [ ] Repair targets, referral and appeal times, and house rules
 - [ ] The privacy notice
 
-Fix any differences and merge the website pull request first. Then, from an up-to-date `main`:
+Fix any differences first. Then, from an up-to-date `main`:
 
 ```bash
 pnpm install && pnpm test

@@ -19,7 +19,7 @@ export const site = {
   urgent: { value: '07309 246744', href: 'tel:07309246744', placeholder: false },
   textRelay: { value: 'Accessible alternative contact to confirm', placeholder: true },
   area: { value: 'Birmingham: ' + areaNames, placeholder: false }, // confirmed by owner 9 Dec 2026
-  serviceCharge: { value: '£25 weekly', placeholder: false }, // change to 'weekly' to hide the amount everywhere; paid by every resident for electricity, gas, water and wifi; given 23 Dec 2026
+  serviceCharge: { value: 'weekly', placeholder: false }, // paid by every resident for electricity, gas, water and wifi. The amount is given on enquiry, not shown (decided 23 Dec 2026)
   legalEntity: { value: `${company.name} · Company number ${company.number}`, placeholder: false, href: company.register }, // D-05
 } satisfies Record<string, Fact>;
 
