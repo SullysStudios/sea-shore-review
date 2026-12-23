@@ -42,21 +42,16 @@ const expected = [
   ['CNAME', `sip.${D}`, same, ['sipdir.online.lync.com']],
   ['SRV', `_sip._tls.${D}`, srv, ['100 1 443 sipdir.online.lync.com']],
   ['SRV', `_sipfederationtls._tcp.${D}`, srv, ['100 1 5061 sipfed.online.lync.com']],
-  ['TXT', `_lovable-email.${D}`, txt, ['lovable_email_verify=19c4e9fc8fdfb4981558a31803226a51496afdcaa71cf5d9f7aa0999704ea27a']],
-  ['TXT', `_dmarc.${D}`, txt, ['v=DMARC1; p=none; pct=100; rua=mailto:dmarcreports@lovable.dev']],
+  // Prefix only: the report address is dropped during the move.
+  ['TXT', `_dmarc.${D}`, txt, ['v=DMARC1; p=none']],
 ];
-// Answered by Lovable's own nameservers, so only visible through public DNS.
-if (!nsArg) expected.push(
-  ['NS', `notify.${D}`, same, ['ns5.lovable.cloud', 'ns6.lovable.cloud']],
-  ['MX', `notify.${D}`, mx, ['10 mxa.eu.mailgun.org', '10 mxb.eu.mailgun.org']],
-);
 
 if (!nsArg) console.log(`Nameservers: ${(await overHttps(D, 'NS').catch((e) => [e.message])).sort().join(', ')}\n`);
 const clean = (s) => s.toLowerCase().replace(/\.$/, '');
 await Promise.all(expected.map(async ([type, name, read, want]) => {
   try {
     const got = (direct ? read(await direct.resolve(name, type)) : await overHttps(name, type)).map(clean);
-    const missing = want.filter((w) => !got.includes(clean(w)));
+    const missing = want.filter((w) => !got.some((g) => (name.startsWith('_dmarc.') ? g.startsWith(clean(w)) : g === clean(w))));
     // A second SPF or MX record breaks mail as surely as a missing one.
     const extra = type === 'MX' ? got.length > want.length : got.filter((g) => g.startsWith('v=spf1')).length > 1;
     report(!missing.length && !extra, `${type} ${name}`, missing.length ? `missing ${missing.join(' | ')}` : extra ? `unexpected extra: ${got.join(' | ')}` : '');

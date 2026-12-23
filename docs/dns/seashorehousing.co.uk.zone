@@ -22,8 +22,7 @@ sip                     3600  IN CNAME  sipdir.online.lync.com.
 _sip._tls               3600  IN SRV    100 1 443 sipdir.online.lync.com.
 _sipfederationtls._tcp  3600  IN SRV    100 1 5061 sipfed.online.lync.com.
 
-; Lovable: an app sends email from notify.seashorehousing.co.uk. Do not change.
-notify                  3600  IN NS     ns5.lovable.cloud.
-notify                  3600  IN NS     ns6.lovable.cloud.
-_lovable-email          600   IN TXT    "lovable_email_verify=19c4e9fc8fdfb4981558a31803226a51496afdcaa71cf5d9f7aa0999704ea27a"
-_dmarc                  600   IN TXT    "v=DMARC1; p=none; pct=100; rua=mailto:dmarcreports@lovable.dev"
+; DMARC, reporting address removed. The Lovable records seen on 22 December
+; (notify NS x2 and _lovable-email) are left out on purpose: the owner no longer
+; wants Lovable. Do not add them back from the GoDaddy export.
+_dmarc                  600   IN TXT    "v=DMARC1; p=none; pct=100"
